@@ -2,45 +2,133 @@
 import math
 
 
+# ==========================================
+# 1. 건물 및 격자 설정
+# ==========================================
+
+# build_collapsed_building.py에서 가져온 1층 좌표 범위
+X0 = 4.0
+X1 = 22.0
+Y0 = -6.0
+Y1 = 6.0
+
+# 격자 한 칸의 크기 (m)
+GRID_SIZE = 0.1
+
+# X, Y 방향 격자 개수
+GRID_WIDTH = round((X1 - X0) / GRID_SIZE)
+GRID_HEIGHT = round((Y1 - Y0) / GRID_SIZE)
+
+
+# ==========================================
+# 2. 가스 농도 계산
+# ==========================================
+
 def gas_ppm(distance, ppm_at_1m, spread):
     """
-    거리에 따른 가스 농도(PPM)를 계산합니다.
-
-    Args:
-        distance (float): 센서와 가스 발생 지점 사이의 거리(m)
-        ppm_at_1m (float): 1m 거리에서의 가스 농도(PPM)
-        spread (float): 가스 확산 계수
-
-    Returns:
-        float: 계산된 가스 농도(PPM)
+    거리에 따른 가스 농도(PPM) 계산
     """
 
-    # 최소 거리는 0.5m로 제한
     distance = max(distance, 0.5)
 
-    # 가스 농도 계산
-    ppm = ppm_at_1m * math.exp(-(distance - 1) / spread) / distance
+    ppm = ppm_at_1m * math.exp(
+        -(distance - 1) / spread
+    ) / distance
 
     return ppm
 
 
+# ==========================================
+# 3. 화재 온도 계산
+# ==========================================
+
 def fire_temperature(distance, rise_at_1m, ambient=20.0):
     """
-    거리에 따른 화재 온도를 계산합니다.
-
-    Args:
-        distance (float): 화재 발생 지점과의 거리(m)
-        rise_at_1m (float): 1m 거리에서의 온도 상승값(°C)
-        ambient (float): 주변 기본 온도(°C), 기본값 20도
-
-    Returns:
-        float: 계산된 화재 온도(°C)
+    거리에 따른 화재 온도 계산
     """
 
-    # 최소 거리는 0.5m로 제한
     distance = max(distance, 0.5)
 
-    # 화재 온도 계산
     temperature = ambient + rise_at_1m / (distance ** 2)
 
     return temperature
+
+
+# ==========================================
+# 4. 실제 좌표 -> 격자 좌표
+# ==========================================
+
+def world_to_grid(x, y):
+    """
+    실제 건물 좌표 (x, y)를 격자 번호 (gx, gy)로 변환
+
+    실제 좌표 단위: m
+    격자 좌표: 0부터 시작
+    """
+
+    # 건물 범위 확인
+    if not (X0 <= x < X1 and Y0 <= y < Y1):
+        raise ValueError("건물 좌표 범위를 벗어났습니다.")
+
+    # 실제 좌표를 격자 번호로 변환
+    gx = math.floor((x - X0) / GRID_SIZE)
+    gy = math.floor((y - Y0) / GRID_SIZE)
+
+    return gx, gy
+
+
+# ==========================================
+# 5. 격자 좌표 -> 실제 좌표
+# ==========================================
+
+def grid_to_world(gx, gy):
+    """
+    격자 번호 (gx, gy)를 실제 좌표 (x, y)로 변환
+
+    격자 칸의 중심 좌표를 반환
+    """
+
+    # 격자 범위 확인
+    if not (0 <= gx < GRID_WIDTH and
+            0 <= gy < GRID_HEIGHT):
+        raise ValueError("격자 좌표 범위를 벗어났습니다.")
+
+    # 격자 중심의 실제 좌표 계산
+    x = X0 + (gx + 0.5) * GRID_SIZE
+    y = Y0 + (gy + 0.5) * GRID_SIZE
+
+    return x, y
+
+
+# ==========================================
+# 6. 테스트
+# ==========================================
+
+if __name__ == "__main__":
+
+    print("===== 건물 격자 정보 =====")
+    print(f"X 범위: {X0} ~ {X1}m")
+    print(f"Y 범위: {Y0} ~ {Y1}m")
+    print(f"격자 크기: {GRID_SIZE}m")
+    print(f"격자 개수: {GRID_WIDTH} x {GRID_HEIGHT}")
+    print(f"전체 격자: {GRID_WIDTH * GRID_HEIGHT}개")
+
+    print("\n===== 좌표 변환 테스트 =====")
+
+    # 실제 좌표를 격자로 변환
+    x, y = 10.0, 2.0
+
+    gx, gy = world_to_grid(x, y)
+
+    print(f"실제 좌표: ({x}, {y})")
+    print(f"격자 좌표: ({gx}, {gy})")
+
+    # 격자 중심을 실제 좌표로 변환
+    wx, wy = grid_to_world(gx, gy)
+
+    print(f"격자 중심 실제 좌표: ({wx:.2f}, {wy:.2f})")
+
+    print("\n===== 기존 함수 테스트 =====")
+
+    print(f"가스 농도: {gas_ppm(3, 8000, 4):.2f} PPM")
+    print(f"화재 온도: {fire_temperature(2, 60):.2f} °C")
