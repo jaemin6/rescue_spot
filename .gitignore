@@ -1,0 +1,38 @@
+# ROS 2 빌드 결과물
+build/
+install/
+log/
+
+# Python 캐시
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# 큰 데이터: rosbag, 3D 지도
+data/*
+maps/*
+*.db3
+*.mcap
+*.pcd
+*.ply
+*.bt
+*.ot
+
+# Isaac Sim / Isaac Lab 로그, 썸네일
+logs/
+outputs/
+.thumbs/
+
+# 에디터, OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# 비밀 정보
+.env
+
+# 빈 폴더 유지용
+!.gitkeep
