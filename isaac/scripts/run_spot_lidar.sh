@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 사용법: ./run_spot_lidar.sh [--demo] [--env full_warehouse] ...
+# 사용법: ./run_spot_lidar.sh [--env collapsed] [--demo] [--follow-cam] ...
 # Isaac Sim 위치가 다르면: ISAAC_SIM=/경로 ./run_spot_lidar.sh
 ISAAC_SIM="${ISAAC_SIM:-$HOME/isaac-sim}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

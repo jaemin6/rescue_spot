@@ -6,29 +6,56 @@
 구독: /cmd_vel (Twist: linear.x, linear.y, angular.z)
 TF  : odom -> base_link -> lidar_link
 
+--env collapsed 는 무너진 2층 건물이다. --demo를 붙이면 1층 경로를 따라 걷는다.
+
 LiDAR 회전 속도(20Hz)와 렌더링 속도(20Hz)를 일부러 맞췄습니다. 4.5.0은 LiDAR가
 렌더링보다 느리게 돌면 이전 프레임의 점이 버퍼에 남아 지도가 번질 수 있습니다.
 """
 
 import argparse
+import json
+import math
+from pathlib import Path
+
+WORLDS = Path(__file__).resolve().parent.parent / "worlds"
 
 parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-parser.add_argument("--env", default="warehouse", choices=["warehouse", "full_warehouse", "grid"])
+parser.add_argument("--env", default="warehouse", choices=["warehouse", "full_warehouse", "grid", "collapsed"])
 parser.add_argument("--env-usd", help="직접 만든 맵 USD 경로 (--env 대신 사용)")
-parser.add_argument("--spawn", type=float, nargs=3, default=[0.0, 0.0, 0.8], metavar=("X", "Y", "Z"))
+parser.add_argument("--spawn", type=float, nargs=3, metavar=("X", "Y", "Z"), help="시작 위치 (기본 0 0 0.8)")
+parser.add_argument("--start", choices=["entrance", "floor2"], help="collapsed 맵의 시작 위치")
 parser.add_argument("--lidar", default="OS1_REV6_32ch20hz1024res", help="LiDAR 설정 이름 (20Hz 권장)")
 parser.add_argument("--lidar-height", type=float, default=0.20, help="몸통 중심에서 LiDAR까지 높이 [m]")
-parser.add_argument("--demo", action="store_true", help="/cmd_vel 대신 사각형으로 자동 보행")
+parser.add_argument("--demo", nargs="?", const="auto", choices=["auto", "square", "floor1", "floor2", "ramp"],
+                    help="/cmd_vel 대신 자동 보행. ramp는 무너진 바닥판으로 2층에 올라가는 실험")
+parser.add_argument("--follow-cam", action="store_true", help="화면이 Spot을 뒤에서 따라감")
 parser.add_argument("--no-gt-tf", action="store_true", help="정답 odom->base_link TF를 끔 (SLAM이 발행할 때)")
 parser.add_argument("--headless", action="store_true")
 args, _ = parser.parse_known_args()
+
+building = None
+if args.env == "collapsed" and not args.env_usd:
+    if not (WORLDS / "collapsed_building.usda").is_file():
+        parser.error(f"맵 파일이 없습니다: {WORLDS / 'collapsed_building.usda'}")
+    args.env_usd = str(WORLDS / "collapsed_building.usda")
+    building = json.loads((WORLDS / "collapsed_building.json").read_text(encoding="utf-8"))
+elif args.start or args.demo in ("floor1", "floor2", "ramp"):
+    parser.error("--start와 --demo floor1/floor2/ramp는 --env collapsed에서만 쓸 수 있습니다.")
+if args.demo == "auto":
+    args.demo = "square" if building is None else ("floor2" if args.start == "floor2" else "floor1")
+if building and not args.start:
+    args.start = "floor2" if args.demo == "floor2" else "entrance"
+if building and args.demo in building["routes"] and (args.demo == "floor2") != (args.start == "floor2"):
+    parser.error(f"--demo {args.demo}는 --start {args.start}에서 시작할 수 없습니다.")
+if args.spawn is None:
+    args.spawn = building["starts"][args.start] if building else [0.0, 0.0, 0.8]
+route = building["routes"].get(args.demo, []) if building else []
 
 from isaacsim import SimulationApp
 
 simulation_app = SimulationApp({"headless": args.headless})
 
 import sys
-from pathlib import Path
 
 import numpy as np
 import omni.graph.core as og
@@ -37,6 +64,7 @@ import usdrt.Sdf
 from isaacsim.core.api import World
 from isaacsim.core.utils.extensions import enable_extension, get_extension_path_from_name
 from isaacsim.core.utils.stage import add_reference_to_stage, get_current_stage
+from isaacsim.core.utils.viewports import set_camera_view
 from isaacsim.robot.policy.examples.robots import SpotFlatTerrainPolicy
 from isaacsim.storage.native import get_assets_root_path
 from pxr import Gf, Usd, UsdGeom, UsdPhysics
@@ -182,6 +210,23 @@ def demo_command(t):
     return np.array([0.6, 0.0, 0.0]) if phase < 5.0 else np.array([0.0, 0.0, 0.6])
 
 
+def yaw_of(q):
+    """쿼터니언(w, x, y, z)에서 yaw를 구한다."""
+    return math.atan2(2 * (q[0] * q[3] + q[1] * q[2]), 1 - 2 * (q[2] ** 2 + q[3] ** 2))
+
+
+def route_command(position, yaw, index):
+    """시뮬레이터의 정답 위치로 다음 경유점을 향해 걷는다. (명령, 다음 경유점 번호)를 돌려준다."""
+    while index < len(route) and math.hypot(route[index][0] - position[0], route[index][1] - position[1]) < 0.3:
+        index += 1
+    if index == len(route):
+        return np.zeros(3), index
+    heading = math.atan2(route[index][1] - position[1], route[index][0] - position[0])
+    error = math.atan2(math.sin(heading - yaw), math.cos(heading - yaw))
+    forward = 0.6 if abs(error) < 0.35 else 0.0
+    return np.array([forward, 0.0, float(np.clip(1.5 * error, -0.8, 0.8))]), index
+
+
 if not enable_extension("isaacsim.ros2.bridge"):
     fail("ROS 2 브리지를 켜지 못했습니다. run_spot_lidar.sh 로 실행했는지 확인하세요.")
 simulation_app.update()
@@ -225,28 +270,47 @@ world.add_physics_callback("spot_policy", callback_fn=on_physics_step)
 print(f"[rescue_spot] 준비 완료: body={body}, lidar={lidar} ({args.lidar})", flush=True)
 
 walk_time = 0.0
+route_index = 0
 fallen = False
+camera_yaw = None
 while simulation_app.is_running():
     world.step(render=True)
     if world.is_stopped():
         reset_needed = True
         walk_time = 0.0
+        route_index = 0
         continue
     if not world.is_playing() or first_step:
         continue
 
+    position, q = spot.robot.get_world_pose()
     walk_time += 1 / RENDER_HZ
     if walk_time < 2.0:  # 착지 후 자세가 안정될 때까지 정지
         command = np.zeros(3)
     else:
-        target = demo_command(walk_time - 2.0) if args.demo else read_cmd_vel()
+        if args.demo == "square":
+            target = demo_command(walk_time - 2.0)
+        elif args.demo:
+            before = route_index
+            target, route_index = route_command(position, yaw_of(q), route_index)
+            if route_index == len(route) and before < route_index:
+                print(f"[rescue_spot] 경로 '{args.demo}' 완료", flush=True)
+        else:
+            target = read_cmd_vel()
         command = np.clip(target, CMD_MIN, CMD_MAX)
 
     # 몸통의 위쪽 축이 45도 넘게 기울면 넘어진 것으로 본다 (쿼터니언은 w, x, y, z).
-    _, q = spot.robot.get_world_pose()
     tilted = 1 - 2 * (q[1] ** 2 + q[2] ** 2) < 0.7
     if tilted and not fallen:
         print("[rescue_spot] Spot이 넘어졌습니다. Stop 후 Play를 누르면 다시 시작합니다.", flush=True)
     fallen = tilted
+
+    if args.follow_cam:
+        yaw = yaw_of(q)
+        if camera_yaw is None:
+            camera_yaw = yaw
+        camera_yaw += 0.08 * math.atan2(math.sin(yaw - camera_yaw), math.cos(yaw - camera_yaw))
+        behind = np.array([math.cos(camera_yaw), math.sin(camera_yaw), 0.0])
+        set_camera_view(eye=position - 2.2 * behind + np.array([0, 0, 0.9]), target=position + 0.8 * behind)
 
 simulation_app.close()
