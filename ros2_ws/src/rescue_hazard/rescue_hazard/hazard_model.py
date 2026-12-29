@@ -293,6 +293,32 @@ class SensorLag:
 
         return self.value
 
+# ==========================================
+# 11. 벽에 가리는지 확인
+# ==========================================
+
+def is_visible(a, b):
+    """
+    a와 b를 잇는 직선이 벽에 막히지 않으면 True 반환
+
+    a, b: 1층의 실제 좌표 (x, y)
+    """
+
+    # 직선을 5cm 이하 간격으로 나누기 (벽 두께 15cm보다 촘촘하게)
+    steps = max(1, math.ceil(math.dist(a, b) / 0.05))
+
+    for i in range(steps + 1):
+
+        # a에서 b로 가는 도중의 한 점
+        t = i / steps
+        x = a[0] + (b[0] - a[0]) * t
+        y = a[1] + (b[1] - a[1]) * t
+
+        if is_wall(x, y):
+            return False
+
+    return True
+
 if __name__ == "__main__":
 
     print("===== 건물 격자 정보 =====")
