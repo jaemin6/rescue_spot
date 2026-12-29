@@ -67,7 +67,7 @@ from isaacsim.core.utils.stage import add_reference_to_stage, get_current_stage
 from isaacsim.core.utils.viewports import set_camera_view
 from isaacsim.robot.policy.examples.robots import SpotFlatTerrainPolicy
 from isaacsim.storage.native import get_assets_root_path
-from pxr import Gf, Usd, UsdGeom, UsdPhysics
+from pxr import Gf, Usd, UsdGeom, UsdLux, UsdPhysics
 
 PHYSICS_HZ = 500  # Spot 정책이 학습된 물리 주기
 RENDER_HZ = 20  # LiDAR 회전 속도와 같아야 함
@@ -121,6 +121,22 @@ def add_lidar(stage, body_path):
     if sensor is None:
         fail("LiDAR를 만들지 못했습니다.")
     return str(sensor.GetPath())
+
+
+def add_headlight(stage, body_path):
+    """어두운 건물에서 앞을 비추는 조명. 몸통에 붙어 함께 움직인다."""
+    light = UsdLux.SphereLight.Define(stage, f"{body_path}/headlight")
+    light.CreateRadiusAttr(0.03)
+    light.CreateIntensityAttr(2.0e7)
+    light.CreateColorAttr(Gf.Vec3f(1.0, 0.96, 0.9))
+    # 원뿔 모양으로만 비춘다.
+    cone = UsdLux.ShapingAPI.Apply(light.GetPrim())
+    cone.CreateShapingConeAngleAttr(35)
+    cone.CreateShapingConeSoftnessAttr(0.5)
+    # 조명은 원래 아래(-z)를 비춘다. y축으로 -85도 돌리면 앞쪽에서 5도 아래를 비춘다.
+    xform = UsdGeom.XformCommonAPI(light)
+    xform.SetTranslate(Gf.Vec3d(0.5, 0, 0.05))
+    xform.SetRotate(Gf.Vec3f(0, -85, 0))
 
 
 def build_ros_graph(body_path, lidar_path):
@@ -259,6 +275,8 @@ body = find_body(stage)
 if body is None:
     fail("Spot 몸통 링크를 찾지 못했습니다.")
 lidar = add_lidar(stage, body)
+if building:
+    add_headlight(stage, body)
 build_ros_graph(body, lidar)
 
 command = np.zeros(3)
