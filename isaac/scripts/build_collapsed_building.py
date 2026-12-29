@@ -474,14 +474,15 @@ def victim(b, name, floor, x, y, yaw):
 
 def lights(b):
     dome = UsdLux.DomeLight.Define(b.stage, f"{ROOT}/Lights/sky")
-    dome.CreateIntensityAttr(500)
+    dome.CreateIntensityAttr(150)  # 흐린 하늘
     dome.CreateColorAttr(Gf.Vec3f(0.82, 0.88, 1.0))
     sun = UsdLux.DistantLight.Define(b.stage, f"{ROOT}/Lights/sun")
-    sun.CreateIntensityAttr(1500)
+    sun.CreateIntensityAttr(300)
     sun.CreateAngleAttr(1.0)
     UsdGeom.Xformable(sun).AddRotateXYZOp().Set(Gf.Vec3f(38, 22, 0))
-    for x, y in [(7, 0), (13, 0), (19, 0), (6.5, 3.6), (11.5, 2.8), (17.8, 3.8), (6, -4), (15.5, -2.3), (20.5, -3.2)]:
-        b.light((x, y, 2.4), 25000)
+    # 1층 실내등은 대부분 꺼졌고, 입구와 가스 방, 남쪽 통로에만 약하게 남았다.
+    for x, y in [(7, 0), (11.5, 2.8), (6, -4)]:
+        b.light((x, y, 2.4), 12000)
 
 
 def main():
