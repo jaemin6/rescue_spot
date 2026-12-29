@@ -260,6 +260,39 @@ def path_distance(a, b):
 
     return dist[gy][gx]
 
+# ==========================================
+# 10. 센서 반응 지연
+# ==========================================
+
+class SensorLag:
+    """
+    참값을 천천히 따라가는 센서
+
+    tau초가 지나면 참값과의 차이를 63% 따라잡는다.
+    """
+
+    def __init__(self, tau, initial=0.0):
+        """
+        tau: 반응 시간 (초)
+        initial: 센서의 처음 값
+        """
+
+        self.tau = tau
+        self.value = initial
+
+    def update(self, true_value, dt):
+        """
+        dt초가 지난 뒤 센서가 보여주는 값을 계산
+        """
+
+        # dt 동안 따라잡는 비율 (0 ~ 1)
+        ratio = 1 - math.exp(-dt / self.tau)
+
+        # 이전 값에서 참값 쪽으로 이동
+        self.value += (true_value - self.value) * ratio
+
+        return self.value
+
 if __name__ == "__main__":
 
     print("===== 건물 격자 정보 =====")
