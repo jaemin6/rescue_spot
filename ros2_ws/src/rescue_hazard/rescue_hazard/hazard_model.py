@@ -1,6 +1,6 @@
 
 import math
-
+import heapq
 
 # ==========================================
 # 1. 건물 및 격자 설정
@@ -161,6 +161,104 @@ def build_blocked():
         blocked.append(row)
 
     return blocked
+
+# ==========================================
+# 8. 출발점 기준 최단 거리 계산
+# ==========================================
+
+def distance_map(start):
+    """
+    출발점에서 건물 내 모든 격자까지의 최단 거리를 계산
+    """
+
+    # 벽 정보 생성
+    blocked = build_blocked()
+
+    # 모든 격자의 거리를 무한대로 초기화
+    dist = [
+        [math.inf for _ in range(GRID_WIDTH)]
+        for _ in range(GRID_HEIGHT)
+    ]
+
+    # 출발점의 실제 좌표를 격자 좌표로 변환
+    sx, sy = world_to_grid(start[0], start[1])
+
+    # 출발점까지의 거리는 0
+    dist[sy][sx] = 0.0
+
+    # 우선순위 큐 초기화
+    heap = [(0.0, sx, sy)]
+
+    # 상하좌우 및 대각선 8방향
+    directions = [
+        (-1, -1), (0, -1), (1, -1),
+        (-1,  0),          (1,  0),
+        (-1,  1), (0,  1), (1,  1)
+    ]
+
+    # 큐가 빌 때까지 반복
+    while heap:
+
+        # 현재 가장 가까운 격자 꺼내기
+        current_dist, gx, gy = heapq.heappop(heap)
+
+        # 이미 더 짧은 거리를 찾은 격자라면 건너뛰기
+        if current_dist > dist[gy][gx]:
+            continue
+
+        # 주변 8개 격자 확인
+        for dx, dy in directions:
+
+            nx = gx + dx
+            ny = gy + dy
+
+            # 격자 범위 확인
+            if not (0 <= nx < GRID_WIDTH and
+                    0 <= ny < GRID_HEIGHT):
+                continue
+
+            # 벽이면 이동 불가
+            if blocked[ny][nx]:
+                continue
+
+            # 이동 방향에 따른 거리 계산
+            if dx != 0 and dy != 0:
+                move_cost = GRID_SIZE * math.sqrt(2)
+            else:
+                move_cost = GRID_SIZE
+
+            new_dist = current_dist + move_cost
+
+            # 기존 거리보다 짧으면 갱신
+            if new_dist < dist[ny][nx]:
+
+                dist[ny][nx] = new_dist
+
+                heapq.heappush(
+                    heap,
+                    (new_dist, nx, ny)
+                )
+
+    return dist
+
+# ==========================================
+# 9. 두 지점 사이의 최단 거리
+# ==========================================
+
+def path_distance(a, b):
+    """
+    벽을 피해 a에서 b까지 가는 최단 거리(m)를 계산
+
+    a, b: 1층의 실제 좌표 (x, y)
+    """
+
+    # a에서 모든 격자까지의 거리 계산
+    dist = distance_map(a)
+
+    # b의 실제 좌표를 격자 좌표로 변환
+    gx, gy = world_to_grid(b[0], b[1])
+
+    return dist[gy][gx]
 
 if __name__ == "__main__":
 
