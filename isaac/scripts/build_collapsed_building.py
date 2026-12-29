@@ -29,6 +29,7 @@ F2 = 2.8  # 2층 바닥 높이
 SLAB = 0.2
 CEIL = F2 - SLAB  # 1층 천장 높이
 T_OUT, T_IN = 0.2, 0.15  # 벽 두께
+COLUMN = 0.34  # 기둥 굵기
 
 # 무너져 내린 2층 바닥판 (경사로 역할)
 RAMP_X0, RAMP_X1, RAMP_Y0, RAMP_Y1 = 8.0, 18.5, -5.85, -3.2
@@ -222,9 +223,9 @@ def structure(b):
     b.wall("Floor1", (14.0, 1.5), (14.0, Y1), 0, CEIL, T_IN, "plaster")
     b.wall("Floor1", (X0, -1.5), (X1, -1.5), 0, CEIL, T_IN, "plaster",
            [(X0 + 0.3, 7.6, 0, CEIL), (14.8, 17.2, 0, CEIL)], broken=(0.7, 2.4))
+    # 멀쩡한 기둥. y = -1.5 줄의 기둥은 damaged_columns()에서 만든다.
     for x in (10.0, 14.0, 18.6):
-        for y in (-1.5, 1.5):
-            b.box("Floor1", (x - 0.17, y - 0.17, 0), (x + 0.17, y + 0.17, CEIL), "concrete")
+        b.box("Floor1", (x - COLUMN / 2, 1.5 - COLUMN / 2, 0), (x + COLUMN / 2, 1.5 + COLUMN / 2, CEIL), "concrete")
 
     # 2층 바닥판: 경사로와 계단 자리가 뚫려 있다.
     hole = RAMP_Y1 + 0.1
@@ -350,6 +351,43 @@ def rubble(b):
         b.capsule("Rebar", (x, RAMP_Y1 + 0.2, CEIL + 0.1), (x + r.uniform(-0.1, 0.1), RAMP_Y1 - r.uniform(0.3, 0.7), CEIL - r.uniform(0, 0.3)), 0.012, "steel")
 
 
+def tilted_column(b, x, y, lean_x, lean_y):
+    """바닥의 (x, y)에서 천장까지 기울어진 기둥. lean_x, lean_y는 +x, +y 쪽으로 기운 각도[도]."""
+    ax, ay = math.radians(lean_x), math.radians(lean_y)
+    # 기둥이 뻗은 방향. 높이가 CEIL이 되도록 길이를 늘린다.
+    direction = (math.cos(ay) * math.sin(ax), math.sin(ay), math.cos(ay) * math.cos(ax))
+    length = CEIL / direction[2]
+    center = (x + direction[0] * length / 2, y + direction[1] * length / 2, CEIL / 2)
+    b.solid("Columns", center, (COLUMN, COLUMN, length), (-lean_y, lean_x, 0), "concrete")
+
+
+def damaged_columns(b):
+    """1층 y = -1.5 줄의 기둥. 걷는 길(y = -0.4, y = -2.4)은 비워 둔다."""
+    r = b.rng
+    tilted_column(b, 10.0, -1.5, -5, 12)
+    tilted_column(b, 14.0, -1.5, 16, 4)
+
+    # 부러진 기둥: 밑동만 남고, 윗부분은 밑동에 걸쳐 쓰러졌다.
+    x, y, stump = 18.6, -1.5, 0.7
+    b.box("Columns", (x - COLUMN / 2, y - COLUMN / 2, 0), (x + COLUMN / 2, y + COLUMN / 2, stump), "concrete")
+    b.chunk("Columns", (x, y, stump), (0.36, 0.36, 0.3))
+    length, pitch, yaw = 1.9, 20, 14
+    p, w = math.radians(pitch), math.radians(yaw)
+    along = (math.cos(p) * math.cos(w), math.cos(p) * math.sin(w), -math.sin(p))
+    top = (x + 0.2, y + 0.1, stump + 0.2)  # 쓰러진 기둥의 위쪽 끝
+    b.solid("Columns", [t + a * length / 2 for t, a in zip(top, along)], (length, COLUMN, COLUMN), (0, pitch, yaw), "concrete")
+    # 부러진 자리에서 튀어나온 철근
+    for dx in (-0.11, 0.11):
+        for dy in (-0.11, 0.11):
+            end = (x + dx + r.uniform(-0.12, 0.12), y + dy + r.uniform(-0.12, 0.12), stump + r.uniform(0.3, 0.5))
+            b.capsule("Columns", (x + dx, y + dy, stump - 0.1), end, 0.012, "steel")
+    # 기둥에서 떨어진 조각
+    for cx, cy in [(10.0, -1.5), (14.0, -1.5), (18.9, -1.8)]:
+        for _ in range(4):
+            size = [r.uniform(0.1, 0.25) for _ in range(3)]
+            b.chunk("Columns", (cx + r.uniform(-0.35, 0.35), cy + r.uniform(-0.3, 0.3), size[2] * 0.35), size)
+
+
 def furniture(b):
     def table(x, y, z):
         b.box("Furniture", (x - 0.6, y - 0.35, z + 0.7), (x + 0.6, y + 0.35, z + 0.75), "wood")
@@ -412,6 +450,7 @@ def main():
     for name, floor, x, y, yaw, _ in VICTIMS:
         victim(b, name, floor, x, y, yaw)
     lights(b)
+    damaged_columns(b)  # 난수를 쓰므로 마지막에 둔다. 앞의 잔해 배치가 바뀌지 않는다.
     b.stage.GetRootLayer().Save()
 
     info = {
