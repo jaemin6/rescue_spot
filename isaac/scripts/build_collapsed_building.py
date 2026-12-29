@@ -41,14 +41,17 @@ RAMP_X0, RAMP_X1, RAMP_Y0, RAMP_Y1 = 8.0, 18.5, -5.85, -3.2
 # 계단 (16단, 한 단 0.175m)
 STAIR_X0, STAIR_X1, STAIR_Y0, STAIR_Y1, RISERS = 9.0, 13.5, 4.1, 5.9, 16
 
+# 1층으로 무너져 내린 2층 바닥의 구멍: x 시작, x 끝, y 시작, y 끝
+PIT_X0, PIT_X1, PIT_Y0, PIT_Y1 = 18.7, X1, -1.4, 1.4
+
 STARTS = {"entrance": [0.0, 0.0, 0.8], "floor2": [11.0, -0.3, F2 + 0.8]}
 ROUTES = {
     "floor1": [(5.5, 0), (6.7, 0.3), (6.7, 2.9), (11.5, 2.8), (6.7, 2.9), (6.7, -0.3), (13, -0.4), (17.7, -0.4),
                (17.7, 3.4), (17.7, -0.4), (16, -0.4), (16, -2.4), (7.0, -2.4), (6.1, -1.5), (5.5, 0), (0.5, 0)],
-    "ramp": [(5.5, 0), (6.0, -2.5), (6.3, -4.5), (18.9, -4.5), (20.3, -4.2), (20.3, -0.6), (14.6, -0.6),
-             (14.6, 4.7), (18.3, 4.7)],
+    "ramp": [(5.5, 0), (6.0, -2.5), (6.3, -4.5), (18.9, -4.5), (20.0, -4.2), (20.0, -2.3), (17.4, -2.2),
+             (16.6, -0.4), (14.6, -0.6), (14.6, 4.7), (18.3, 4.7)],
     "floor2": [(14.6, -0.3), (14.6, 4.7), (18.3, 4.7), (14.6, 4.7), (14.6, -0.3), (6.3, 0), (6.2, 2.6),
-               (6.3, 0), (20.3, -0.6), (20.3, -4.2)],
+               (6.3, 0), (16.6, -0.4), (17.4, -2.2), (20.0, -2.3), (20.0, -4.2)],
 }
 STAIRS = {"bottom": [8.3, 5.0, 0.0], "top": [13.9, 5.0, F2]}
 # 이름, 층, x, y, 누운 방향[도]. V1과 V3은 평면 좌표가 같고 층만 다르다.
@@ -233,15 +236,17 @@ def structure(b):
     for x in (10.0, 14.0, 18.6):
         b.box("Floor1", (x - COLUMN / 2, 1.5 - COLUMN / 2, 0), (x + COLUMN / 2, 1.5 + COLUMN / 2, CEIL), "concrete")
 
-    # 2층 바닥판: 경사로와 계단 자리가 뚫려 있다.
+    # 2층 바닥판: 경사로와 계단 자리, 복도 동쪽 끝(PIT)이 뚫려 있다.
     hole = RAMP_Y1 + 0.1
-    for x0, x1, y0, y1 in [(X0, RAMP_X0, Y0, hole), (RAMP_X1, X1, Y0, hole), (X0, X1, hole, STAIR_Y0),
+    for x0, x1, y0, y1 in [(X0, RAMP_X0, Y0, hole), (RAMP_X1, X1, Y0, hole), (X0, PIT_X0, hole, STAIR_Y0),
+                           (PIT_X0, X1, hole, PIT_Y0), (PIT_X0, X1, PIT_Y1, STAIR_Y0),
                            (X0, STAIR_X0, STAIR_Y0, Y1), (STAIR_X1, X1, STAIR_Y0, Y1)]:
         b.box("Slab2", (x0, y0, CEIL), (x1, y1, F2), "slab")
 
     # 바닥판이 떨어져 나간 자리의 외벽 띠
     b.box("Floor1", (RAMP_X0, Y0 - T_OUT / 2, CEIL), (RAMP_X1, Y0 + T_OUT / 2, F2), "brick")
     b.box("Floor1", (STAIR_X0, Y1 - T_OUT / 2, CEIL), (STAIR_X1, Y1 + T_OUT / 2, F2), "brick")
+    b.box("Floor1", (X1 - T_OUT / 2, PIT_Y0, CEIL), (X1 + T_OUT / 2, PIT_Y1, F2), "brick")
 
     # 무너진 바닥판: 윗면이 (8, 0)에서 (18.5, 2.8)로 이어진다.
     run = RAMP_X1 - RAMP_X0
@@ -335,8 +340,10 @@ def rubble(b):
                 was_outside = not (X0 < cx < X1 and Y0 < cy < Y1)
                 if outside == was_outside and not on_wall and is_clear(x, y, radius, floor):
                     near = math.hypot(x - cx, y - cy) / spread
+                    # 2층 바닥이 무너진 자리의 잔해는 1층으로 떨어졌다.
+                    in_pit = floor == 2 and PIT_X0 < x < PIT_X1 and PIT_Y0 < y < PIT_Y1
                     lift = max(0.0, 0.5 - near) * biggest * r.uniform(0, 1.2)
-                    b.chunk(f"Rubble{floor}", (x, y, ground + size[2] * 0.35 + lift), size, r.choice(["concrete", "concrete", "slab", "brick"]))
+                    b.chunk(f"Rubble{floor}", (x, y, (0 if in_pit else ground) + size[2] * 0.35 + lift), size, r.choice(["concrete", "concrete", "slab", "brick"]))
                     break
     # 바닥판 아래 낮은 틈은 잔해로 채운다.
     for i in range(26):
@@ -394,34 +401,24 @@ def damaged_columns(b):
             b.chunk("Columns", (cx + r.uniform(-0.35, 0.35), cy + r.uniform(-0.3, 0.3), size[2] * 0.35), size)
 
 
-def fallen_ceiling(b):
-    """1층 복도 동쪽 끝에 비스듬히 걸린 천장판. 2층 바닥은 걸어 다녀야 하므로 뚫지 않는다."""
+def pit_edge(b):
+    """2층 구멍의 들쭉날쭉한 가장자리. 남은 바닥판에서 구멍 쪽으로 조금씩 튀어나온 조각들."""
     r = b.rng
-    hinge_x, hinge_z, thick = 19.2, CEIL - 0.06, 0.1  # 아직 천장에 붙어 있는 쪽
+    width = 0.28
 
-    def rebar(x, y, z):
-        """(x, y, z)에서 휘어져 늘어진 철근."""
-        middle = (x + r.uniform(-0.12, 0.12), y + r.uniform(-0.1, 0.1), z - r.uniform(0.15, 0.3))
-        end = (middle[0] + r.uniform(-0.2, 0.2), middle[1] + r.uniform(-0.15, 0.15), middle[2] - r.uniform(0.1, 0.3))
-        b.capsule("Ceiling", (x, y, z), middle, 0.012, "steel")
-        b.capsule("Ceiling", middle, end, 0.012, "steel")
+    def tooth(x0, x1, y0, y1):
+        top = F2 - r.uniform(0, 0.04)
+        b.box("PitEdge", (x0, y0, CEIL + r.uniform(0, 0.08)), (x1, y1, top), "slab")
 
-    # 세 갈래로 갈라진 판: y 시작, y 끝, 길이, 아래로 꺾인 각도[도]
-    for y0, y1, length, pitch in [(-0.95, -0.27, 2.9, 38), (-0.24, 0.42, 2.2, 33), (0.45, 1.15, 2.8, 36)]:
-        p, y = math.radians(pitch), (y0 + y1) / 2
-        along = (math.cos(p), -math.sin(p))
-        center = (hinge_x + along[0] * length / 2, y, hinge_z + along[1] * length / 2)
-        b.solid("Ceiling", center, (length, y1 - y0, thick), (0, pitch, 0), "slab")
-        # 판의 부러진 끝에서 늘어진 철근
-        for dy in (-0.2, 0.0, 0.2):
-            rebar(hinge_x + along[0] * length, y + dy, hinge_z + along[1] * length)
-    # 천장의 찢어진 자리에서 늘어진 철근
-    for _ in range(12):
-        rebar(r.uniform(19.5, 21.6), r.uniform(-1.0, 1.2), CEIL - 0.02)
-    # 바닥에 떨어진 천장 조각
-    for _ in range(8):
-        size = (r.uniform(0.2, 0.5), r.uniform(0.2, 0.4), r.uniform(0.08, 0.14))
-        b.chunk("Ceiling", (r.uniform(19.6, 21.5), r.uniform(-0.9, 1.1), 0.08), size, "slab")
+    # 서쪽 가장자리 (복도 쪽)
+    for i in range(round((PIT_Y1 - PIT_Y0) / width)):
+        y = PIT_Y0 + i * width
+        tooth(PIT_X0, PIT_X0 + r.uniform(0.05, 0.5), y, y + width)
+    # 남쪽과 북쪽 가장자리
+    for i in range(int((PIT_X1 - T_OUT / 2 - PIT_X0) / width)):
+        x = PIT_X0 + i * width
+        tooth(x, x + width, PIT_Y0, PIT_Y0 + r.uniform(0.03, 0.35))
+        tooth(x, x + width, PIT_Y1 - r.uniform(0.03, 0.25), PIT_Y1)
 
 
 def broken_walls(b):
@@ -503,7 +500,7 @@ def main():
     lights(b)
     # 난수를 쓰는 추가 구조물은 마지막에 차례로 둔다. 앞의 잔해 배치가 바뀌지 않는다.
     damaged_columns(b)
-    fallen_ceiling(b)
+    pit_edge(b)
     broken_walls(b)
     b.stage.GetRootLayer().Save()
 
