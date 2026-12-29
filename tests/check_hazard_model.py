@@ -53,13 +53,13 @@ def fire(f):
 
 
 def path_length(f):
-    leak, robot = (12.5, 3.0), (11.0, 0.0)
-    straight = math.dist(leak, robot)
-    # 격자 거리는 실제 최단 거리(9.03 m)보다 조금 길게 나온다.
-    near("벽 너머 복도까지", f(leak, robot), 9.5, 0.7)
+    leak = (12.5, 3.0)
+    # 격자 거리는 실제 최단 거리보다 조금 길게 나온다.
     near("같은 방 안", f(leak, (9.0, 3.0)), 3.5, 0.3)
-    if f(leak, robot) < 2 * straight:
-        raise AssertionError("벽을 통과했습니다")
+    near("y=1.5 벽의 구멍으로 복도까지", f(leak, (11.0, 0.0)), 3.5, 0.3)
+    near("x=14 벽의 무너진 곳으로 옆방까지", f(leak, (15.0, 3.5)), 2.6, 0.2)
+    # 직선은 3 m지만 벽에 막혀 구멍이나 문으로 돌아간다 (실제 최단 거리 5.0 m).
+    near("벽 너머로 돌아가기", f((9.5, 3.0), (9.5, 0.0)), 5.2, 0.4)
 
 
 def lag(cls):

@@ -120,14 +120,22 @@ def is_wall(x, y):
         door1 = 5.9 <= x <= 7.5
         door2 = 16.9 <= x <= 18.5
 
-        # 문이 아닌 구간은 벽
-        if not door1 and not door2:
+        # 무너져서 뚫린 구멍
+        hole = 11.5 <= x <= 13.0
+
+        # 문도 구멍도 아닌 구간은 벽
+        if not door1 and not door2 and not hole:
             return True
 
     # 세로벽: x = 14.0, y가 1.5 이상인 구간
     if (abs(x - 14.0) <= WALL_THICKNESS / 2
             and y >= 1.5):
-        return True
+
+        # 윗부분이 무너진 구간. 낮게 남은 벽은 가스가 넘어간다
+        hole = 3.0 <= y <= 4.2
+
+        if not hole:
+            return True
 
     return False
 

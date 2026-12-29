@@ -875,7 +875,7 @@ def Xform "CollapsedBuilding" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
         )
         {
-            float3[] extent = [(7.5, 1.425, 0), (16.9, 1.575, 2.6)]
+            float3[] extent = [(7.5, 1.425, 0), (11.5, 1.575, 2.6)]
             int[] faceVertexCounts = [4, 4, 3, 3, 4, 4, 4]
             int[] faceVertexIndices = [0, 4, 5, 1, 2, 3, 7, 6, 1, 5, 7, 1, 7, 3, 0, 2, 6, 4, 0, 1, 3, 2, 4, 6, 7, 5]
             rel material:binding = </CollapsedBuilding/Looks/plaster>
@@ -883,12 +883,114 @@ def Xform "CollapsedBuilding" (
                 interpolation = "faceVarying"
             )
             uniform token physics:approximation = "none"
-            point3f[] points = [(7.5, 1.425, 0), (7.5, 1.425, 2.6), (7.5, 1.575, 0), (7.5, 1.575, 2.6), (16.9, 1.425, 0), (16.9, 1.425, 2.6), (16.9, 1.575, 0), (16.9, 1.575, 2.6)]
+            point3f[] points = [(7.5, 1.425, 0), (7.5, 1.425, 2.6), (7.5, 1.575, 0), (7.5, 1.575, 2.6), (11.5, 1.425, 0), (11.5, 1.425, 2.6), (11.5, 1.575, 0), (11.5, 1.575, 2.6)]
             color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
             uniform token subdivisionScheme = "none"
         }
 
         def Mesh "p043" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(11.5, 1.425, 1.3), (11.8, 1.575, 2.6)]
+            int[] faceVertexCounts = [4, 4, 3, 3, 4, 4, 4]
+            int[] faceVertexIndices = [0, 4, 5, 1, 2, 3, 7, 6, 1, 5, 7, 1, 7, 3, 0, 2, 6, 4, 0, 1, 3, 2, 4, 6, 7, 5]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "none"
+            point3f[] points = [(11.5, 1.425, 1.3), (11.5, 1.425, 2.6), (11.5, 1.575, 1.3), (11.5, 1.575, 2.6), (11.8, 1.425, 1.3), (11.8, 1.425, 2.6), (11.8, 1.575, 1.3), (11.8, 1.575, 2.6)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "p044" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(11.8, 1.425, 1.95), (12.3, 1.575, 2.6)]
+            int[] faceVertexCounts = [4, 4, 3, 3, 4, 4, 4]
+            int[] faceVertexIndices = [0, 4, 5, 1, 2, 3, 7, 6, 1, 5, 7, 1, 7, 3, 0, 2, 6, 4, 0, 1, 3, 2, 4, 6, 7, 5]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "none"
+            point3f[] points = [(11.8, 1.425, 1.95), (11.8, 1.425, 2.6), (11.8, 1.575, 1.95), (11.8, 1.575, 2.6), (12.3, 1.425, 1.95), (12.3, 1.425, 2.6), (12.3, 1.575, 1.95), (12.3, 1.575, 2.6)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "p045" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(12.3, 1.425, 1.75), (12.7, 1.575, 2.6)]
+            int[] faceVertexCounts = [4, 4, 3, 3, 4, 4, 4]
+            int[] faceVertexIndices = [0, 4, 5, 1, 2, 3, 7, 6, 1, 5, 7, 1, 7, 3, 0, 2, 6, 4, 0, 1, 3, 2, 4, 6, 7, 5]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "none"
+            point3f[] points = [(12.3, 1.425, 1.75), (12.3, 1.425, 2.6), (12.3, 1.575, 1.75), (12.3, 1.575, 2.6), (12.7, 1.425, 1.75), (12.7, 1.425, 2.6), (12.7, 1.575, 1.75), (12.7, 1.575, 2.6)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "p046" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(12.7, 1.425, 0), (13, 1.575, 0.3)]
+            int[] faceVertexCounts = [4, 4, 3, 3, 4, 4, 4]
+            int[] faceVertexIndices = [0, 4, 5, 1, 2, 3, 7, 6, 1, 5, 7, 1, 7, 3, 0, 2, 6, 4, 0, 1, 3, 2, 4, 6, 7, 5]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "none"
+            point3f[] points = [(12.7, 1.425, 0), (12.7, 1.425, 0.3), (12.7, 1.575, 0), (12.7, 1.575, 0.3), (13, 1.425, 0), (13, 1.425, 0.3), (13, 1.575, 0), (13, 1.575, 0.3)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "p047" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(12.7, 1.425, 1.45), (13, 1.575, 2.6)]
+            int[] faceVertexCounts = [4, 4, 3, 3, 4, 4, 4]
+            int[] faceVertexIndices = [0, 4, 5, 1, 2, 3, 7, 6, 1, 5, 7, 1, 7, 3, 0, 2, 6, 4, 0, 1, 3, 2, 4, 6, 7, 5]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "none"
+            point3f[] points = [(12.7, 1.425, 1.45), (12.7, 1.425, 2.6), (12.7, 1.575, 1.45), (12.7, 1.575, 2.6), (13, 1.425, 1.45), (13, 1.425, 2.6), (13, 1.575, 1.45), (13, 1.575, 2.6)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "p048" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(13, 1.425, 0), (16.9, 1.575, 2.6)]
+            int[] faceVertexCounts = [4, 4, 3, 3, 4, 4, 4]
+            int[] faceVertexIndices = [0, 4, 5, 1, 2, 3, 7, 6, 1, 5, 7, 1, 7, 3, 0, 2, 6, 4, 0, 1, 3, 2, 4, 6, 7, 5]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "none"
+            point3f[] points = [(13, 1.425, 0), (13, 1.425, 2.6), (13, 1.575, 0), (13, 1.575, 2.6), (16.9, 1.425, 0), (16.9, 1.425, 2.6), (16.9, 1.575, 0), (16.9, 1.575, 2.6)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "p049" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
         )
         {
@@ -905,7 +1007,7 @@ def Xform "CollapsedBuilding" (
             uniform token subdivisionScheme = "none"
         }
 
-        def Mesh "p044" (
+        def Mesh "p050" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
         )
         {
@@ -922,11 +1024,11 @@ def Xform "CollapsedBuilding" (
             uniform token subdivisionScheme = "none"
         }
 
-        def Mesh "p045" (
+        def Mesh "p051" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
         )
         {
-            float3[] extent = [(13.925, 1.5, 0), (14.075, 6, 2.6)]
+            float3[] extent = [(13.925, 1.5, 0), (14.075, 3, 2.6)]
             int[] faceVertexCounts = [4, 4, 3, 3, 4, 4, 4]
             int[] faceVertexIndices = [0, 4, 5, 1, 2, 3, 7, 6, 1, 5, 7, 1, 7, 3, 0, 2, 6, 4, 0, 1, 3, 2, 4, 6, 7, 5]
             rel material:binding = </CollapsedBuilding/Looks/plaster>
@@ -934,12 +1036,80 @@ def Xform "CollapsedBuilding" (
                 interpolation = "faceVarying"
             )
             uniform token physics:approximation = "none"
-            point3f[] points = [(14.075, 1.5, 0), (14.075, 1.5, 2.6), (13.925, 1.5, 0), (13.925, 1.5, 2.6), (14.075, 6, 0), (14.075, 6, 2.6), (13.925, 6, 0), (13.925, 6, 2.6)]
+            point3f[] points = [(14.075, 1.5, 0), (14.075, 1.5, 2.6), (13.925, 1.5, 0), (13.925, 1.5, 2.6), (14.075, 3, 0), (14.075, 3, 2.6), (13.925, 3, 0), (13.925, 3, 2.6)]
             color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
             uniform token subdivisionScheme = "none"
         }
 
-        def Mesh "p046" (
+        def Mesh "p052" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(13.925, 3, 0), (14.075, 3.3, 0.9)]
+            int[] faceVertexCounts = [4, 4, 3, 3, 4, 4, 4]
+            int[] faceVertexIndices = [0, 4, 5, 1, 2, 3, 7, 6, 1, 5, 7, 1, 7, 3, 0, 2, 6, 4, 0, 1, 3, 2, 4, 6, 7, 5]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (0, -0, 1), (0, -0, 1), (0, -0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "none"
+            point3f[] points = [(14.075, 3, 0), (14.075, 3, 0.9), (13.925, 3, 0), (13.925, 3, 0.9), (14.075, 3.3, 0), (14.075, 3.3, 0.9), (13.925, 3.3, 0), (13.925, 3.3, 0.9)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "p053" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(13.925, 3.3, 0), (14.075, 3.8, 0.45)]
+            int[] faceVertexCounts = [4, 4, 3, 3, 4, 4, 4]
+            int[] faceVertexIndices = [0, 4, 5, 1, 2, 3, 7, 6, 1, 5, 7, 1, 7, 3, 0, 2, 6, 4, 0, 1, 3, 2, 4, 6, 7, 5]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (0, -0, 1), (0, -0, 1), (0, -0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "none"
+            point3f[] points = [(14.075, 3.3, 0), (14.075, 3.3, 0.45), (13.925, 3.3, 0), (13.925, 3.3, 0.45), (14.075, 3.8, 0), (14.075, 3.8, 0.45), (13.925, 3.8, 0), (13.925, 3.8, 0.45)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "p054" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(13.925, 3.8, 0), (14.075, 4.2, 0.7)]
+            int[] faceVertexCounts = [4, 4, 3, 3, 4, 4, 4]
+            int[] faceVertexIndices = [0, 4, 5, 1, 2, 3, 7, 6, 1, 5, 7, 1, 7, 3, 0, 2, 6, 4, 0, 1, 3, 2, 4, 6, 7, 5]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (0, -0, 1), (0, -0, 1), (0, -0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "none"
+            point3f[] points = [(14.075, 3.8, 0), (14.075, 3.8, 0.7), (13.925, 3.8, 0), (13.925, 3.8, 0.7), (14.075, 4.2, 0), (14.075, 4.2, 0.7), (13.925, 4.2, 0), (13.925, 4.2, 0.7)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "p055" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(13.925, 4.2, 0), (14.075, 6, 2.6)]
+            int[] faceVertexCounts = [4, 4, 3, 3, 4, 4, 4]
+            int[] faceVertexIndices = [0, 4, 5, 1, 2, 3, 7, 6, 1, 5, 7, 1, 7, 3, 0, 2, 6, 4, 0, 1, 3, 2, 4, 6, 7, 5]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (0, -0, 1), (0, -0, 1), (0, -0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "none"
+            point3f[] points = [(14.075, 4.2, 0), (14.075, 4.2, 2.6), (13.925, 4.2, 0), (13.925, 4.2, 2.6), (14.075, 6, 0), (14.075, 6, 2.6), (13.925, 6, 0), (13.925, 6, 2.6)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "p056" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
         )
         {
@@ -956,7 +1126,7 @@ def Xform "CollapsedBuilding" (
             uniform token subdivisionScheme = "none"
         }
 
-        def Mesh "p047" (
+        def Mesh "p057" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
         )
         {
@@ -973,7 +1143,7 @@ def Xform "CollapsedBuilding" (
             uniform token subdivisionScheme = "none"
         }
 
-        def Mesh "p048" (
+        def Mesh "p058" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
         )
         {
@@ -990,7 +1160,7 @@ def Xform "CollapsedBuilding" (
             uniform token subdivisionScheme = "none"
         }
 
-        def Cube "p049" (
+        def Cube "p059" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -1004,7 +1174,7 @@ def Xform "CollapsedBuilding" (
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
         }
 
-        def Cube "p050" (
+        def Cube "p060" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -1018,7 +1188,7 @@ def Xform "CollapsedBuilding" (
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
         }
 
-        def Cube "p051" (
+        def Cube "p061" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -1032,7 +1202,7 @@ def Xform "CollapsedBuilding" (
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
         }
 
-        def Cube "p052" (
+        def Cube "p062" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -1046,7 +1216,7 @@ def Xform "CollapsedBuilding" (
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
         }
 
-        def Cube "p053" (
+        def Cube "p063" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -7950,7 +8120,7 @@ def Xform "CollapsedBuilding" (
             double size = 1
             float3 xformOp:rotateXYZ = (-20, 0, 0)
             float3 xformOp:scale = (1.8, 0.1, 1.7)
-            double3 xformOp:translate = (12.4, 1.15, 0.8)
+            double3 xformOp:translate = (15.6, 1.15, 0.8)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
         }
 
@@ -12497,6 +12667,737 @@ def Xform "CollapsedBuilding" (
             uniform token subdivisionScheme = "none"
             float3 xformOp:rotateXYZ = (17.690268, 14.042049, 340.30872)
             double3 xformOp:translate = (20.238300738357808, 0.21406518662339924, 0.08)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+    }
+
+    def Xform "BrokenWalls"
+    {
+        def Cube "p001" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (8, -4, 12)
+            float3 xformOp:scale = (1.1, 0.7, 0.1)
+            double3 xformOp:translate = (12.2, 1, 0.12)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "p002" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, 25, 8)
+            float3 xformOp:scale = (0.6, 0.9, 0.1)
+            double3 xformOp:translate = (14.45, 3.5, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Mesh "p003" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.11598798, -0.11951031, -0.093643285), (0.11208106, 0.13470542, 0.09437581)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/brick>
+            normal3f[] normals = [(-0.9969957, -0.076157235, -0.014130832), (-0.9969957, -0.076157235, -0.014130832), (-0.9969957, -0.076157235, -0.014130832), (-0.99443793, -0.10340608, 0.020008197), (-0.99443793, -0.10340608, 0.020008197), (-0.99443793, -0.10340608, 0.020008197), (0.9951112, -0.05432925, 0.08247364), (0.9951112, -0.05432925, 0.08247364), (0.9951112, -0.05432925, 0.08247364), (0.9976038, -0.037142236, 0.05837068), (0.9976038, -0.037142236, 0.05837068), (0.9976038, -0.037142236, 0.05837068), (0.05503674, -0.9970863, -0.05281915), (0.05503674, -0.9970863, -0.05281915), (0.05503674, -0.9970863, -0.05281915), (-0.026061542, -0.99910164, 0.033416003), (-0.026061542, -0.99910164, 0.033416003), (-0.026061542, -0.99910164, 0.033416003), (-0.047804132, 0.9809042, 0.18852468), (-0.047804132, 0.9809042, 0.18852468), (-0.047804132, 0.9809042, 0.18852468), (0.05064409, 0.99714714, 0.05597184), (0.05064409, 0.99714714, 0.05597184), (0.05064409, 0.99714714, 0.05597184), (0.03672769, -0.03671502, -0.99865067), (0.03672769, -0.03671502, -0.99865067), (0.03672769, -0.03671502, -0.99865067), (-0.0657531, 0.048548263, -0.9966542), (-0.0657531, 0.048548263, -0.9966542), (-0.0657531, 0.048548263, -0.9966542), (0.029968211, 0.08812403, 0.9956586), (0.029968211, 0.08812403, 0.9956586), (0.029968211, 0.08812403, 0.9956586), (0.13775903, -0.0028170296, 0.99046177), (0.13775903, -0.0028170296, 0.99046177), (0.13775903, -0.0028170296, 0.99046177)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.08934574, -0.11951031, -0.08167015), (-0.0922484, -0.11364264, 0.09150284), (-0.11598798, 0.13470542, -0.091996126), (-0.10855115, 0.09924814, 0.09437581), (0.10033607, -0.108406074, -0.093643285), (0.089419864, -0.11854981, 0.08646915), (0.11208106, 0.12262628, -0.083164275), (0.09933917, 0.11492828, 0.06550585)]
+            color3f[] primvars:displayColor = [(0.42, 0.21, 0.15)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (-7.3690176, -17.268192, 220.68373)
+            double3 xformOp:translate = (12.054553265919699, 1.3063758214473469, 0.07116000410001116)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p004" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.13915047, -0.11424489, -0.11422525), (0.14203675, 0.101384155, 0.1141651)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/brick>
+            normal3f[] normals = [(-0.9612801, 0.19418468, -0.19553211), (-0.9612801, 0.19418468, -0.19553211), (-0.9612801, 0.19418468, -0.19553211), (-0.9854769, -0.1382986, 0.09853332), (-0.9854769, -0.1382986, 0.09853332), (-0.9854769, -0.1382986, 0.09853332), (0.9993179, -0.0013075097, -0.036904782), (0.9993179, -0.0013075097, -0.036904782), (0.9993179, -0.0013075097, -0.036904782), (0.9956678, -0.08142174, 0.044901513), (0.9956678, -0.08142174, 0.044901513), (0.9956678, -0.08142174, 0.044901513), (-0.14400673, -0.98898655, 0.03417206), (-0.14400673, -0.98898655, 0.03417206), (-0.14400673, -0.98898655, 0.03417206), (-0.10186661, -0.9947541, -0.009351672), (-0.10186661, -0.9947541, -0.009351672), (-0.10186661, -0.9947541, -0.009351672), (0.076301835, 0.988422, -0.13114886), (0.076301835, 0.988422, -0.13114886), (0.076301835, 0.988422, -0.13114886), (-0.06397879, 0.99516404, 0.07453322), (-0.06397879, 0.99516404, 0.07453322), (-0.06397879, 0.99516404, 0.07453322), (-0.076997966, 0.053184204, -0.9956117), (-0.076997966, 0.053184204, -0.9956117), (-0.076997966, 0.053184204, -0.9956117), (-0.023328036, -0.017536765, -0.999574), (-0.023328036, -0.017536765, -0.999574), (-0.023328036, -0.017536765, -0.999574), (0.028808108, 0.16108799, 0.98651946), (0.028808108, 0.16108799, 0.98651946), (0.028808108, 0.16108799, 0.98651946), (0.08556203, 0.061971612, 0.99440366), (0.08556203, 0.061971612, 0.99440366), (0.08556203, 0.061971612, 0.99440366)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.094906375, -0.08064103, -0.10579483), (-0.13915047, -0.07817811, 0.1141651), (-0.11598422, 0.076703504, -0.0957596), (-0.099914834, 0.101384155, 0.099598736), (0.134741, -0.11424489, -0.11056478), (0.12549134, -0.10524734, 0.1108572), (0.13487856, 0.09421439, -0.11422525), (0.14203675, 0.0801201, 0.08010554)]
+            color3f[] primvars:displayColor = [(0.42, 0.21, 0.15)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (4.5679135, 1.819226, 152.076)
+            double3 xformOp:translate = (12.321347030067466, 0.7532873913273607, 0.08190142691678141)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p005" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.103403404, -0.08234464, -0.09825114), (0.09903318, 0.07848954, 0.096445285)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/brick>
+            normal3f[] normals = [(-0.9806431, 0.14454906, -0.13207811), (-0.9806431, 0.14454906, -0.13207811), (-0.9806431, 0.14454906, -0.13207811), (-0.9721631, -0.19860122, 0.124324195), (-0.9721631, -0.19860122, 0.124324195), (-0.9721631, -0.19860122, 0.124324195), (0.99759084, -0.006051952, 0.06910811), (0.99759084, -0.006051952, 0.06910811), (0.99759084, -0.006051952, 0.06910811), (0.997699, 0.067333765, 0.007930856), (0.997699, 0.067333765, 0.007930856), (0.997699, 0.067333765, 0.007930856), (0.042216554, -0.99855274, 0.033318672), (0.042216554, -0.99855274, 0.033318672), (0.042216554, -0.99855274, 0.033318672), (0.054803446, -0.9982839, 0.020635266), (0.054803446, -0.9982839, 0.020635266), (0.054803446, -0.9982839, 0.020635266), (-0.12376193, 0.98171407, 0.1446395), (-0.12376193, 0.98171407, 0.1446395), (-0.12376193, 0.98171407, 0.1446395), (0.0895218, 0.9896527, -0.112131976), (0.0895218, 0.9896527, -0.112131976), (0.0895218, 0.9896527, -0.112131976), (-0.04232606, 0.0984211, -0.9942444), (-0.04232606, 0.0984211, -0.9942444), (-0.04232606, 0.0984211, -0.9942444), (-0.057046883, 0.11625955, -0.9915792), (-0.057046883, 0.11625955, -0.9915792), (-0.057046883, 0.11625955, -0.9915792), (-0.07224791, -0.04796664, 0.99623257), (-0.07224791, -0.04796664, 0.99623257), (-0.07224791, -0.04796664, 0.99623257), (0.090757124, -0.22983345, 0.9689891), (0.090757124, -0.22983345, 0.9689891), (0.090757124, -0.22983345, 0.9689891)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.07288316, -0.08234464, -0.08917724), (-0.09341881, -0.08027344, 0.06556097), (-0.103403404, 0.07779013, -0.07202609), (-0.07745611, 0.05623974, 0.096445285), (0.09903318, -0.07537917, -0.09825114), (0.09722097, -0.06951127, 0.079904556), (0.09875725, 0.05830951, -0.08256069), (0.08718168, 0.07848954, 0.086302444)]
+            color3f[] primvars:displayColor = [(0.42, 0.21, 0.15)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (4.4500523, 19.953415, 239.52759)
+            double3 xformOp:translate = (12.427496401008858, 1.201599809769208, 0.0756069171863525)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p006" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.12074448, -0.10792073, -0.09711929), (0.103140794, 0.10165985, 0.09252026)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.9675102, 0.17985055, -0.17770089), (-0.9675102, 0.17985055, -0.17770089), (-0.9675102, 0.17985055, -0.17770089), (-0.99310666, 0.08998567, -0.07511147), (-0.99310666, 0.08998567, -0.07511147), (-0.99310666, 0.08998567, -0.07511147), (0.99099785, 0.069743685, -0.11427638), (0.99099785, 0.069743685, -0.11427638), (0.99099785, 0.069743685, -0.11427638), (0.99269176, 0.060156822, -0.1046146), (0.99269176, 0.060156822, -0.1046146), (0.99269176, 0.060156822, -0.1046146), (0.19225094, -0.97030056, -0.14682116), (0.19225094, -0.97030056, -0.14682116), (0.19225094, -0.97030056, -0.14682116), (-0.059362967, -0.97199225, 0.22739178), (-0.059362967, -0.97199225, 0.22739178), (-0.059362967, -0.97199225, 0.22739178), (-0.06183206, 0.996834, -0.049988817), (-0.06183206, 0.996834, -0.049988817), (-0.06183206, 0.996834, -0.049988817), (-0.16789207, 0.98348016, 0.067668974), (-0.16789207, 0.98348016, 0.067668974), (-0.16789207, 0.98348016, 0.067668974), (0.036402162, -0.114086255, -0.9928037), (0.036402162, -0.114086255, -0.9928037), (0.036402162, -0.114086255, -0.9928037), (-0.11143861, 0.008635286, -0.99373376), (-0.11143861, 0.008635286, -0.99373376), (-0.11143861, 0.008635286, -0.99373376), (0.043840367, -0.009343708, 0.9989948), (0.043840367, -0.009343708, 0.9989948), (0.043840367, -0.009343708, 0.9989948), (0.16424404, -0.16479059, 0.9725574), (0.16424404, -0.16479059, 0.9725574), (0.16424404, -0.16479059, 0.9725574)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.100381985, -0.10792073, -0.07664081), (-0.12074448, -0.07230878, 0.0702676), (-0.08224591, 0.075222254, -0.09702138), (-0.095796384, 0.083886795, 0.09252026), (0.085322484, -0.068027385, -0.09711929), (0.103140794, -0.08831578, 0.0602928), (0.07370069, 0.10165985, -0.094341464), (0.09231937, 0.094048545, 0.062473364)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (19.532534, -4.4958334, 79.644325)
+            double3 xformOp:translate = (12.692463303305598, 0.9513996718797196, 0.06881098828387743)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p007" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.061278876, -0.09901638, -0.15565586), (0.059481848, 0.09182552, 0.16008832)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.9979211, -0.0028577973, 0.06438242), (-0.9979211, -0.0028577973, 0.06438242), (-0.9979211, -0.0028577973, 0.06438242), (-0.99465793, 0.10307079, 0.005657931), (-0.99465793, 0.10307079, 0.005657931), (-0.99465793, 0.10307079, 0.005657931), (0.99333894, 0.1013228, -0.054876685), (0.99333894, 0.1013228, -0.054876685), (0.99333894, 0.1013228, -0.054876685), (0.9929949, -0.09593003, 0.068982705), (0.9929949, -0.09593003, 0.068982705), (0.9929949, -0.09593003, 0.068982705), (0.27409166, -0.9599966, -0.057273474), (0.27409166, -0.9599966, -0.057273474), (0.27409166, -0.9599966, -0.057273474), (0.044761304, -0.9988618, 0.016478475), (0.044761304, -0.9988618, 0.016478475), (0.044761304, -0.9988618, 0.016478475), (-0.20828044, 0.9777236, 0.025995238), (-0.20828044, 0.9777236, 0.025995238), (-0.20828044, 0.9777236, 0.025995238), (-0.15498051, 0.98789555, 0.006592042), (-0.15498051, 0.98789555, 0.006592042), (-0.15498051, 0.98789555, 0.006592042), (0.1407738, 0.081954286, -0.9866439), (0.1407738, 0.081954286, -0.9866439), (0.1407738, 0.081954286, -0.9866439), (0.36805388, -0.05128986, -0.9283888), (0.36805388, -0.05128986, -0.9283888), (0.36805388, -0.05128986, -0.9283888), (-0.44136196, 0.12499147, 0.88858134), (-0.44136196, 0.12499147, 0.88858134), (-0.44136196, 0.12499147, 0.88858134), (0.11227039, -0.18703029, 0.97591746), (0.11227039, -0.18703029, 0.97591746), (0.11227039, -0.18703029, 0.97591746)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.061278876, -0.09901638, -0.15565586), (-0.043516204, -0.093674466, 0.11990094), (-0.042836342, 0.0780069, -0.13832028), (-0.041967995, 0.07049465, 0.15118513), (0.059481848, -0.06728925, -0.10953383), (0.03862202, -0.08933068, 0.16008832), (0.042448547, 0.09129778, -0.12504789), (0.057250384, 0.09182552, 0.14385892)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (-15.752445, 19.111395, 282.71848)
+            double3 xformOp:translate = (11.400112654462305, 1.2052531495556584, 0.11277412201793506)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p008" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.06182254, -0.049242336, -0.14577639), (0.072025575, 0.057484407, 0.1433489)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.99252564, 0.12069318, 0.018051028), (-0.99252564, 0.12069318, 0.018051028), (-0.99252564, 0.12069318, 0.018051028), (-0.99594426, 0.08388891, 0.032522187), (-0.99594426, 0.08388891, 0.032522187), (-0.99594426, 0.08388891, 0.032522187), (0.99688613, 0.066821806, -0.041867126), (0.99688613, 0.066821806, -0.041867126), (0.99688613, 0.066821806, -0.041867126), (0.99309057, 0.1042396, -0.053901147), (0.99309057, 0.1042396, -0.053901147), (0.99309057, 0.1042396, -0.053901147), (0.029383497, -0.99953455, -0.008202857), (0.029383497, -0.99953455, -0.008202857), (0.029383497, -0.99953455, -0.008202857), (-0.0049362937, -0.99987006, 0.015343398), (-0.0049362937, -0.99987006, 0.015343398), (-0.0049362937, -0.99987006, 0.015343398), (-0.009636408, 0.99833554, 0.056862373), (-0.009636408, 0.99833554, 0.056862373), (-0.009636408, 0.99833554, 0.056862373), (0.16023362, 0.9867681, -0.024774883), (0.16023362, 0.9867681, -0.024774883), (0.16023362, 0.9867681, -0.024774883), (-0.3000985, -0.15426208, -0.94135225), (-0.3000985, -0.15426208, -0.94135225), (-0.3000985, -0.15426208, -0.94135225), (-0.3909476, -0.02458744, -0.9200845), (-0.3909476, -0.02458744, -0.9200845), (-0.3909476, -0.02458744, -0.9200845), (0.13034454, -0.3107076, 0.94152594), (0.13034454, -0.3107076, 0.94152594), (0.13034454, -0.3107076, 0.94152594), (0.10374122, -0.2769476, 0.95526844), (0.10374122, -0.2769476, 0.95526844), (0.10374122, -0.2769476, 0.95526844)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.06182254, -0.049242336, -0.09455177), (-0.057546508, -0.045989282, 0.118812904), (-0.053490743, 0.057484407, -0.11469752), (-0.04629647, 0.042856254, 0.1433489), (0.05848433, -0.04528527, -0.14577639), (0.072025575, -0.046908893, 0.10057151), (0.052810878, 0.039446287, -0.14563), (0.06412084, 0.04457663, 0.13185646)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (13.895709, 19.789957, 62.510387)
+            double3 xformOp:translate = (12.774463884474534, 0.9782355898360305, 0.10737485692548632)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p009" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.10885537, -0.10914565, -0.109069295), (0.097281374, 0.12757353, 0.10897288)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.9971028, 0.034456767, -0.06781321), (-0.9971028, 0.034456767, -0.06781321), (-0.9971028, 0.034456767, -0.06781321), (-0.9779527, -0.13492873, 0.15938208), (-0.9779527, -0.13492873, 0.15938208), (-0.9779527, -0.13492873, 0.15938208), (0.99909073, 0.0001409692, -0.042634577), (0.99909073, 0.0001409692, -0.042634577), (0.99909073, 0.0001409692, -0.042634577), (0.9992439, -0.03844868, 0.005766887), (0.9992439, -0.03844868, 0.005766887), (0.9992439, -0.03844868, 0.005766887), (0.031052258, -0.9988544, -0.036408413), (0.031052258, -0.9988544, -0.036408413), (0.031052258, -0.9988544, -0.036408413), (0.0010379466, -0.9999388, -0.011006665), (0.0010379466, -0.9999388, -0.011006665), (0.0010379466, -0.9999388, -0.011006665), (0.011387664, 0.9902874, -0.13856754), (0.011387664, 0.9902874, -0.13856754), (0.011387664, 0.9902874, -0.13856754), (0.067483775, 0.9769669, -0.20243903), (0.067483775, 0.9769669, -0.20243903), (0.067483775, 0.9769669, -0.20243903), (0.14075793, -0.024451839, -0.98974204), (0.14075793, -0.024451839, -0.98974204), (0.14075793, -0.024451839, -0.98974204), (-0.08084781, 0.16174842, -0.9835147), (-0.08084781, 0.16174842, -0.9835147), (-0.08084781, 0.16174842, -0.9835147), (0.045714438, 0.12518606, 0.99107957), (0.045714438, 0.12518606, 0.99107957), (0.045714438, 0.12518606, 0.99107957), (0.047493633, 0.12375561, 0.9911755), (0.047493633, 0.12375561, 0.9911755), (0.047493633, 0.12375561, 0.9911755)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.07848512, -0.106872834, -0.096185654), (-0.09251654, -0.10914565, 0.10897288), (-0.10885537, 0.1020495, -0.105666295), (-0.082292825, 0.12757353, 0.07892685), (0.08964083, -0.101176545, -0.109069295), (0.08813488, -0.10886602, 0.10060485), (0.09097956, 0.09417519, -0.07705188), (0.097281374, 0.12436067, 0.07072344)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (16.303003, -3.950618, 352.94772)
+            double3 xformOp:translate = (12.304906056860212, 1.0241377476184832, 0.07766174867418195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p010" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.14840066, -0.16169246, -0.14616163), (0.14391512, 0.16639736, 0.13832128)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.9979004, 0.039785244, 0.051104568), (-0.9979004, 0.039785244, 0.051104568), (-0.9979004, 0.039785244, 0.051104568), (-0.9967833, 0.07909982, 0.012889888), (-0.9967833, 0.07909982, 0.012889888), (-0.9967833, 0.07909982, 0.012889888), (0.98881483, 0.1345603, 0.06433282), (0.98881483, 0.1345603, 0.06433282), (0.98881483, 0.1345603, 0.06433282), (0.9844291, 0.059201546, 0.16551274), (0.9844291, 0.059201546, 0.16551274), (0.9844291, 0.059201546, 0.16551274), (0.14156826, -0.98970747, 0.020915862), (0.14156826, -0.98970747, 0.020915862), (0.14156826, -0.98970747, 0.020915862), (0.106626436, -0.992934, 0.052085713), (0.106626436, -0.992934, 0.052085713), (0.106626436, -0.992934, 0.052085713), (-0.23554319, 0.9627466, 0.13280952), (-0.23554319, 0.9627466, 0.13280952), (-0.23554319, 0.9627466, 0.13280952), (0.0090379, 0.9954746, -0.09459716), (0.0090379, 0.9954746, -0.09459716), (0.0090379, 0.9954746, -0.09459716), (-0.015202978, 0.027409963, -0.9995087), (-0.015202978, 0.027409963, -0.9995087), (-0.015202978, 0.027409963, -0.9995087), (0.121193826, -0.08816696, -0.9887055), (0.121193826, -0.08816696, -0.9887055), (0.121193826, -0.08816696, -0.9887055), (-0.071397714, 0.14229444, 0.987246), (-0.071397714, 0.14229444, 0.987246), (-0.071397714, 0.14229444, 0.987246), (0.17756723, -0.03761969, 0.9833894), (0.17756723, -0.03761969, 0.9833894), (0.17756723, -0.03761969, 0.9833894)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.14840066, -0.16169246, -0.14616163), (-0.13388246, -0.1459071, 0.12504108), (-0.12387336, 0.14607595, -0.13809463), (-0.123324946, 0.108829595, 0.13287973), (0.14391512, -0.119202286, -0.11411909), (0.10151604, -0.11993215, 0.13832128), (0.10994682, 0.1436087, -0.1417188), (0.09135893, 0.16639736, 0.09631727)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (-5.618847, 0.48946053, 262.70898)
+            double3 xformOp:translate = (11.647607688097393, 1.1045239192252467, 0.10394549702846176)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p011" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.17242892, -0.13227344, -0.10987586), (0.1643169, 0.13384113, 0.11670349)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.9691686, 0.05929384, -0.23915786), (-0.9691686, 0.05929384, -0.23915786), (-0.9691686, 0.05929384, -0.23915786), (-0.99103796, -0.12529188, -0.046321064), (-0.99103796, -0.12529188, -0.046321064), (-0.99103796, -0.12529188, -0.046321064), (0.9709364, -0.11373436, 0.21058698), (0.9709364, -0.11373436, 0.21058698), (0.9709364, -0.11373436, 0.21058698), (0.9935429, -0.04403114, 0.10456431), (0.9935429, -0.04403114, 0.10456431), (0.9935429, -0.04403114, 0.10456431), (-0.1838843, -0.9795463, 0.081704706), (-0.1838843, -0.9795463, 0.081704706), (-0.1838843, -0.9795463, 0.081704706), (0.018241791, -0.9771853, -0.21160373), (0.018241791, -0.9771853, -0.21160373), (0.018241791, -0.9771853, -0.21160373), (0.07133109, 0.99463177, -0.074963585), (0.07133109, 0.99463177, -0.074963585), (0.07133109, 0.99463177, -0.074963585), (-0.05907549, 0.9913716, 0.11701516), (-0.05907549, 0.9913716, 0.11701516), (-0.05907549, 0.9913716, 0.11701516), (0.0036607096, -0.10291773, -0.99468315), (0.0036607096, -0.10291773, -0.99468315), (0.0036607096, -0.10291773, -0.99468315), (0.00016973578, -0.09837456, -0.9951495), (0.00016973578, -0.09837456, -0.9951495), (0.00016973578, -0.09837456, -0.9951495), (0.08452258, -0.0051692943, 0.99640816), (0.08452258, -0.0051692943, 0.99640816), (0.08452258, -0.0051692943, 0.99640816), (0.14201017, -0.07767074, 0.9868132), (0.14201017, -0.07767074, 0.9868132), (0.14201017, -0.07767074, 0.9868132)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.12397855, -0.08546563, -0.08824567), (-0.17242892, -0.12667428, 0.09787894), (-0.14836282, 0.11511579, -0.109089136), (-0.16118404, 0.13305286, 0.11670349), (0.12744027, -0.13227344, -0.08357564), (0.111586906, -0.11616712, 0.07384116), (0.1643169, 0.13384113, -0.10987586), (0.121556714, 0.10956987, 0.07416656)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (-2.1409004, 12.9225445, 70.59346)
+            double3 xformOp:translate = (12.391973889927474, 1.1501435370654338, 0.08352810226903301)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p012" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.077307396, -0.08765663, -0.0880413), (0.06975651, 0.09804078, 0.091001175)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.9987619, -0.039826185, 0.029806485), (-0.9987619, -0.039826185, 0.029806485), (-0.9987619, -0.039826185, 0.029806485), (-0.9760722, -0.14864677, 0.15870494), (-0.9760722, -0.14864677, 0.15870494), (-0.9760722, -0.14864677, 0.15870494), (0.9920098, 0.12582001, -0.0092617655), (0.9920098, 0.12582001, -0.0092617655), (0.9920098, 0.12582001, -0.0092617655), (0.9949979, 0.09887277, 0.014256354), (0.9949979, 0.09887277, 0.014256354), (0.9949979, 0.09887277, 0.014256354), (-0.1533374, -0.9875766, 0.034354355), (-0.1533374, -0.9875766, 0.034354355), (-0.1533374, -0.9875766, 0.034354355), (-0.012442748, -0.99669003, -0.08033824), (-0.012442748, -0.99669003, -0.08033824), (-0.012442748, -0.99669003, -0.08033824), (0.23930012, 0.97094214, -0.0026017833), (0.23930012, 0.97094214, -0.0026017833), (0.23930012, 0.97094214, -0.0026017833), (0.05848979, 0.9865707, 0.15250295), (0.05848979, 0.9865707, 0.15250295), (0.05848979, 0.9865707, 0.15250295), (-0.0260515, 0.006964882, -0.99963635), (-0.0260515, 0.006964882, -0.99963635), (-0.0260515, 0.006964882, -0.99963635), (-0.17256671, 0.09891373, -0.98001873), (-0.17256671, 0.09891373, -0.98001873), (-0.17256671, 0.09891373, -0.98001873), (-0.18867575, -0.07384218, 0.97925925), (-0.18867575, -0.07384218, 0.97925925), (-0.18867575, -0.07384218, 0.97925925), (-0.19562444, -0.06882804, 0.97826064), (-0.19562444, -0.06882804, 0.97826064), (-0.19562444, -0.06882804, 0.97826064)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.052332528, -0.067883044, -0.06454748), (-0.04818622, -0.0780398, 0.060816824), (-0.077307396, 0.09804078, -0.06274055), (-0.054679483, 0.09282369, 0.071539894), (0.06975651, -0.08765663, -0.0880413), (0.06667223, -0.081238054, 0.082705654), (0.047281563, 0.09116372, -0.066035375), (0.05186097, 0.0666177, 0.091001175)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (14.750528, -0.47596034, 191.30832)
+            double3 xformOp:translate = (11.933623516058518, 0.9442266495585425, 0.07029399669507028)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p013" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.1403216, -0.14304556, -0.13485661), (0.12964952, 0.13653395, 0.13654354)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/brick>
+            normal3f[] normals = [(-0.9722813, 0.17557046, -0.15441526), (-0.9722813, 0.17557046, -0.15441526), (-0.9722813, 0.17557046, -0.15441526), (-0.9818741, -0.12679723, 0.14087515), (-0.9818741, -0.12679723, 0.14087515), (-0.9818741, -0.12679723, 0.14087515), (0.9898278, 0.118463576, -0.078786016), (0.9898278, 0.118463576, -0.078786016), (0.9898278, 0.118463576, -0.078786016), (0.9964341, -0.008450221, 0.08395018), (0.9964341, -0.008450221, 0.08395018), (0.9964341, -0.008450221, 0.08395018), (-0.14922225, -0.9739419, 0.1707917), (-0.14922225, -0.9739419, 0.1707917), (-0.14922225, -0.9739419, 0.1707917), (-0.021446707, -0.99800843, 0.059323054), (-0.021446707, -0.99800843, 0.059323054), (-0.021446707, -0.99800843, 0.059323054), (-0.17818667, 0.97531873, 0.13039544), (-0.17818667, 0.97531873, 0.13039544), (-0.17818667, 0.97531873, 0.13039544), (-0.049285777, 0.9986145, -0.018439755), (-0.049285777, 0.9986145, -0.018439755), (-0.049285777, 0.9986145, -0.018439755), (-0.17537324, 0.03776176, -0.9837775), (-0.17537324, 0.03776176, -0.9837775), (-0.17537324, 0.03776176, -0.9837775), (0.024177002, -0.12791054, -0.99149096), (0.024177002, -0.12791054, -0.99149096), (0.024177002, -0.12791054, -0.99149096), (0.0076193083, 0.06316056, 0.9979743), (0.0076193083, 0.06316056, 0.9979743), (0.0076193083, 0.06316056, 0.9979743), (-0.10091576, 0.18147482, 0.9782039), (-0.10091576, 0.18147482, 0.9782039), (-0.10091576, 0.18147482, 0.9782039)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.10413882, -0.10899575, -0.10874449), (-0.1403216, -0.09363793, 0.13654354), (-0.13179816, 0.12045187, -0.09500657), (-0.10041572, 0.09946734, 0.10483582), (0.12964952, -0.14304556, -0.09865097), (0.110338785, -0.09911764, 0.13497661), (0.09398649, 0.13085943, -0.13485661), (0.113595836, 0.13653395, 0.120037645)]
+            color3f[] primvars:displayColor = [(0.42, 0.21, 0.15)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (-5.555155, 1.7523965, 126.97532)
+            double3 xformOp:translate = (12.722882391344752, 1.0275389508372414, 0.09965122556092856)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p014" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.082218856, -0.069864005, -0.06736384), (0.08816668, 0.07203242, 0.079097256)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.97734296, 0.09752164, -0.18785676), (-0.97734296, 0.09752164, -0.18785676), (-0.97734296, 0.09752164, -0.18785676), (-0.9912157, -0.1320531, -0.0073105325), (-0.9912157, -0.1320531, -0.0073105325), (-0.9912157, -0.1320531, -0.0073105325), (0.9783457, 0.17830814, -0.1050997), (0.9783457, 0.17830814, -0.1050997), (0.9783457, 0.17830814, -0.1050997), (0.9954745, -0.045019615, 0.08368727), (0.9954745, -0.045019615, 0.08368727), (0.9954745, -0.045019615, 0.08368727), (0.012763361, -0.9936638, -0.111667), (0.012763361, -0.9936638, -0.111667), (0.012763361, -0.9936638, -0.111667), (0.0006955112, -0.9950074, -0.099798776), (0.0006955112, -0.9950074, -0.099798776), (0.0006955112, -0.9950074, -0.099798776), (-0.09841865, 0.98868734, 0.11318589), (-0.09841865, 0.98868734, 0.11318589), (-0.09841865, 0.98868734, 0.11318589), (-0.05590155, 0.9964138, 0.06351751), (-0.05590155, 0.9964138, 0.06351751), (-0.05590155, 0.9964138, 0.06351751), (-0.02110459, -0.056302574, -0.9981907), (-0.02110459, -0.056302574, -0.9981907), (-0.02110459, -0.056302574, -0.9981907), (-0.08539829, 0.0057208934, -0.99633044), (-0.08539829, 0.0057208934, -0.99633044), (-0.08539829, 0.0057208934, -0.99633044), (-0.09258355, 0.056051936, 0.99412596), (-0.09258355, 0.056051936, 0.99412596), (-0.09258355, 0.056051936, 0.99412596), (0.043989025, -0.11260374, 0.99266577), (0.043989025, -0.11260374, 0.99266577), (0.043989025, -0.11260374, 0.99266577)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.058109794, -0.05652278, -0.054844942), (-0.082218856, -0.06849671, 0.06436877), (-0.07411536, 0.06397555, -0.061303202), (-0.073038734, 0.04822645, 0.077202536), (0.08816668, -0.053237032, -0.06736384), (0.07510208, -0.069864005, 0.079097256), (0.065620594, 0.07203242, -0.06471206), (0.081749074, 0.06421243, 0.072156645)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (15.759876, -12.917528, 179.4208)
+            double3 xformOp:translate = (12.181775677249382, 0.8943847851224329, 0.06090082941711842)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p015" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.09919496, -0.051216777, -0.13095751), (0.09789918, 0.06606905, 0.14899059)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.9995588, 0.028791064, 0.0072929133), (-0.9995588, 0.028791064, 0.0072929133), (-0.9995588, 0.028791064, 0.0072929133), (-0.95614195, 0.2737154, -0.10427154), (-0.95614195, 0.2737154, -0.10427154), (-0.95614195, 0.2737154, -0.10427154), (0.9945377, -0.05416847, 0.08922193), (0.9945377, -0.05416847, 0.08922193), (0.9945377, -0.05416847, 0.08922193), (0.99687845, -0.02492264, 0.074914016), (0.99687845, -0.02492264, 0.074914016), (0.99687845, -0.02492264, 0.074914016), (0.05469307, -0.9980268, -0.030841224), (0.05469307, -0.9980268, -0.030841224), (0.05469307, -0.9980268, -0.030841224), (-0.018959522, -0.99936074, 0.030308275), (-0.018959522, -0.99936074, 0.030308275), (-0.018959522, -0.99936074, 0.030308275), (-0.0566049, 0.99827754, -0.015425107), (-0.0566049, 0.99827754, -0.015425107), (-0.0566049, 0.99827754, -0.015425107), (0.0065399534, 0.99857944, -0.052879937), (0.0065399534, 0.99857944, -0.052879937), (0.0065399534, 0.99857944, -0.052879937), (-0.035474397, -0.14028497, -0.9894754), (-0.035474397, -0.14028497, -0.9894754), (-0.035474397, -0.14028497, -0.9894754), (0.063327625, -0.31835738, -0.9458532), (0.063327625, -0.31835738, -0.9458532), (0.063327625, -0.31835738, -0.9458532), (0.2654294, -0.14214714, 0.95359385), (0.2654294, -0.14214714, 0.95359385), (0.2654294, -0.14214714, 0.95359385), (0.060373176, 0.19036171, 0.97985584), (0.060373176, 0.19036171, 0.97985584), (0.060373176, 0.19036171, 0.97985584)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.09919496, -0.051216777, -0.10914474), (-0.09708723, -0.043428123, 0.14899059), (-0.06726831, 0.054180752, -0.12523232), (-0.094349615, 0.05657957, 0.12939289), (0.0899943, -0.041135553, -0.09987113), (0.07476476, -0.048160538, 0.10045077), (0.09789918, 0.05279585, -0.13095751), (0.07637465, 0.06606905, 0.117030255)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (-1.358555, 18.325094, 101.96627)
+            double3 xformOp:translate = (11.753790868057512, 1.6996457133587866, 0.10471102871581746)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p016" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.08236772, -0.12289484, -0.16172625), (0.08151048, 0.102703355, 0.14726567)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.99969953, 0.013517527, 0.020448225), (-0.99969953, 0.013517527, 0.020448225), (-0.99969953, 0.013517527, 0.020448225), (-0.996581, -0.042412877, 0.07090375), (-0.996581, -0.042412877, 0.07090375), (-0.996581, -0.042412877, 0.07090375), (0.9982856, -0.0010635394, -0.05852136), (0.9982856, -0.0010635394, -0.05852136), (0.9982856, -0.0010635394, -0.05852136), (0.9985515, -0.04598164, -0.027938139), (0.9985515, -0.04598164, -0.027938139), (0.9985515, -0.04598164, -0.027938139), (0.26361963, -0.95222867, -0.15415996), (0.26361963, -0.95222867, -0.15415996), (0.26361963, -0.95222867, -0.15415996), (-0.26683056, -0.9498532, 0.16303465), (-0.26683056, -0.9498532, 0.16303465), (-0.26683056, -0.9498532, 0.16303465), (-0.01275754, 0.9999009, 0.0059579476), (-0.01275754, 0.9999009, 0.0059579476), (-0.01275754, 0.9999009, 0.0059579476), (0.1139688, 0.9900973, -0.08196643), (0.1139688, 0.9900973, -0.08196643), (0.1139688, 0.9900973, -0.08196643), (-0.16926068, -0.16781995, -0.9711783), (-0.16926068, -0.16781995, -0.9711783), (-0.16926068, -0.16781995, -0.9711783), (-0.41716668, 0.014520714, -0.908714), (-0.41716668, 0.014520714, -0.908714), (-0.41716668, 0.014520714, -0.908714), (-0.01883019, 0.1708555, 0.9851161), (-0.01883019, 0.1708555, 0.9851161), (-0.01883019, 0.1708555, 0.9851161), (0.31589687, -0.096891545, 0.94383323), (0.31589687, -0.096891545, 0.94383323), (0.31589687, -0.096891545, 0.94383323)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.07018169, -0.12289484, -0.099965446), (-0.064982705, -0.085025184, 0.12917516), (-0.08236772, 0.102019414, -0.13670687), (-0.062102918, 0.10058591, 0.14726567), (0.06601229, -0.07519153, -0.16172625), (0.0722477, -0.12202398, 0.13821523), (0.06632077, 0.0830304, -0.15933956), (0.08151048, 0.102703355, 0.09941627)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (-7.938678, -3.1047418, 33.15665)
+            double3 xformOp:translate = (12.548815874696071, 1.778020392744079, 0.11459423764373114)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p017" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.10614068, -0.11101773, -0.07511222), (0.099617004, 0.11330856, 0.08188964)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.9911545, -0.01374969, 0.13199934), (-0.9911545, -0.01374969, 0.13199934), (-0.9911545, -0.01374969, 0.13199934), (-0.96851665, 0.18120016, -0.17071025), (-0.96851665, 0.18120016, -0.17071025), (-0.96851665, 0.18120016, -0.17071025), (0.9873591, -0.1434498, 0.06741106), (0.9873591, -0.1434498, 0.06741106), (0.9873591, -0.1434498, 0.06741106), (0.9675517, 0.12491368, -0.21963651), (0.9675517, 0.12491368, -0.21963651), (0.9675517, 0.12491368, -0.21963651), (0.006870191, -0.9975911, 0.06902838), (0.006870191, -0.9975911, 0.06902838), (0.006870191, -0.9975911, 0.06902838), (0.20343205, -0.9430174, -0.26331255), (0.20343205, -0.9430174, -0.26331255), (0.20343205, -0.9430174, -0.26331255), (0.15243681, 0.9880083, -0.024547571), (0.15243681, 0.9880083, -0.024547571), (0.15243681, 0.9880083, -0.024547571), (0.18715604, 0.98008436, -0.066387184), (0.18715604, 0.98008436, -0.066387184), (0.18715604, 0.98008436, -0.066387184), (-0.01633492, 0.04185068, -0.99899036), (-0.01633492, 0.04185068, -0.99899036), (-0.01633492, 0.04185068, -0.99899036), (-0.09717099, 0.14202802, -0.9850816), (-0.09717099, 0.14202802, -0.9850816), (-0.09717099, 0.14202802, -0.9850816), (-0.022321269, -0.104900755, 0.9942322), (-0.022321269, -0.104900755, 0.9942322), (-0.022321269, -0.104900755, 0.9942322), (-0.08051895, -0.054030526, 0.9952876), (-0.08051895, -0.054030526, 0.9952876), (-0.08051895, -0.054030526, 0.9952876)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.10614068, -0.082301326, -0.0578391), (-0.09042928, -0.11101773, 0.057143133), (-0.071977496, 0.10725637, -0.05045658), (-0.09193564, 0.11330856, 0.06919912), (0.06898334, -0.0822905, -0.07511222), (0.099617004, -0.072350584, 0.06548956), (0.09056108, 0.07594928, -0.054425865), (0.08281078, 0.08666276, 0.08188964)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (-6.9096003, 15.706448, 7.4182153)
+            double3 xformOp:translate = (12.345771674359723, 1.9355220500335006, 0.05841510597800092)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p018" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.10853583, -0.0762328, -0.058667377), (0.107112944, 0.07077154, 0.065287314)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/brick>
+            normal3f[] normals = [(-0.9905449, -0.12250469, -0.06175262), (-0.9905449, -0.12250469, -0.06175262), (-0.9905449, -0.12250469, -0.06175262), (-0.99080616, -0.08740158, -0.103267364), (-0.99080616, -0.08740158, -0.103267364), (-0.99080616, -0.08740158, -0.103267364), (0.9966323, -0.075094044, 0.032937564), (0.9966323, -0.075094044, 0.032937564), (0.9966323, -0.075094044, 0.032937564), (0.99923056, -0.01000216, -0.037924886), (0.99923056, -0.01000216, -0.037924886), (0.99923056, -0.01000216, -0.037924886), (0.075923376, -0.99205077, 0.10035398), (0.075923376, -0.99205077, 0.10035398), (0.075923376, -0.99205077, 0.10035398), (0.05291027, -0.9893379, 0.13568658), (0.05291027, -0.9893379, 0.13568658), (0.05291027, -0.9893379, 0.13568658), (-0.045691486, 0.9835201, 0.17493016), (-0.045691486, 0.9835201, 0.17493016), (-0.045691486, 0.9835201, 0.17493016), (0.08453467, 0.99236256, -0.08983529), (0.08453467, 0.99236256, -0.08983529), (0.08453467, 0.99236256, -0.08983529), (-0.06701422, 0.078446545, -0.9946634), (-0.06701422, 0.078446545, -0.9946634), (-0.06701422, 0.078446545, -0.9946634), (-0.011476846, -0.005359226, -0.9999198), (-0.011476846, -0.005359226, -0.9999198), (-0.011476846, -0.005359226, -0.9999198), (-0.041681, 0.07501302, 0.996311), (-0.041681, 0.07501302, 0.996311), (-0.041681, 0.07501302, 0.996311), (-0.016221937, 0.03408665, 0.9992872), (-0.016221937, 0.03408665, 0.9992872), (-0.016221937, 0.03408665, 0.9992872)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.08570934, -0.0762328, -0.055768367), (-0.0946628, -0.06112501, 0.057879113), (-0.0999856, 0.07077154, -0.043212667), (-0.10853583, 0.05312723, 0.05375665), (0.09849322, -0.062356852, -0.05795697), (0.10329932, -0.049521875, 0.065287314), (0.107112944, 0.05173073, -0.058667377), (0.104101434, 0.06244834, 0.056890547)]
+            color3f[] primvars:displayColor = [(0.42, 0.21, 0.15)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (6.480828, 2.826234, 305.31882)
+            double3 xformOp:translate = (11.923024171673308, 1.8585408350803398, 0.046833107513082166)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p019" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.10869201, -0.06128481, -0.116562046), (0.11140191, 0.067112975, 0.113231555)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.97810745, 0.20639575, 0.02658179), (-0.97810745, 0.20639575, 0.02658179), (-0.97810745, 0.20639575, 0.02658179), (-0.9799576, -0.06246834, 0.18915837), (-0.9799576, -0.06246834, 0.18915837), (-0.9799576, -0.06246834, 0.18915837), (0.9560299, -0.2809148, 0.084224224), (0.9560299, -0.2809148, 0.084224224), (0.9560299, -0.2809148, 0.084224224), (0.9833816, 0.12745973, -0.12928456), (0.9833816, 0.12745973, -0.12928456), (0.9833816, 0.12745973, -0.12928456), (-0.010828258, -0.9995098, 0.029376356), (-0.010828258, -0.9995098, 0.029376356), (-0.010828258, -0.9995098, 0.029376356), (-0.043469127, -0.9973711, 0.05797768), (-0.043469127, -0.9973711, 0.05797768), (-0.043469127, -0.9973711, 0.05797768), (0.124082506, 0.9917987, -0.030640997), (0.124082506, 0.9917987, -0.030640997), (0.124082506, 0.9917987, -0.030640997), (-0.040969934, 0.9922678, 0.117158085), (-0.040969934, 0.9922678, 0.117158085), (-0.040969934, 0.9922678, 0.117158085), (0.06526958, 0.030029899, -0.99741566), (0.06526958, 0.030029899, -0.99741566), (0.06526958, 0.030029899, -0.99741566), (0.12080471, -0.06399547, -0.9906113), (0.12080471, -0.06399547, -0.9906113), (0.12080471, -0.06399547, -0.9906113), (-0.11812773, 0.07449457, 0.9902002), (-0.11812773, 0.07449457, 0.9902002), (-0.11812773, 0.07449457, 0.9902002), (-0.1182353, 0.074713014, 0.9901709), (-0.1182353, 0.074713014, 0.9901709), (-0.1182353, 0.074713014, 0.9901709)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.10166441, -0.060018454, -0.116562046), (-0.09360664, -0.04838507, 0.089604646), (-0.10869201, 0.059752177, -0.113415904), (-0.070654675, 0.061095033, 0.08408453), (0.07335221, -0.06128481, -0.09513702), (0.09998993, -0.05544928, 0.113231555), (0.11140191, 0.067112975, -0.09879163), (0.08616477, 0.042098377, 0.10424357)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (-4.519551, -3.578, 37.608738)
+            double3 xformOp:translate = (12.829481983715148, 1.7418545965888879, 0.08177018775817986)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p020" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.14092095, -0.0929169, -0.09071691), (0.15178795, 0.11933394, 0.09003686)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.99764454, -0.026456494, 0.063287206), (-0.99764454, -0.026456494, 0.063287206), (-0.99764454, -0.026456494, 0.063287206), (-0.9941556, 0.09223867, -0.056095302), (-0.9941556, 0.09223867, -0.056095302), (-0.9941556, 0.09223867, -0.056095302), (0.9760574, 0.03566557, -0.2145694), (0.9760574, 0.03566557, -0.2145694), (0.9760574, 0.03566557, -0.2145694), (0.9731368, -0.19698194, 0.11917614), (0.9731368, -0.19698194, 0.11917614), (0.9731368, -0.19698194, 0.11917614), (0.019775521, -0.99943584, -0.02714564), (0.019775521, -0.99943584, -0.02714564), (0.019775521, -0.99943584, -0.02714564), (-0.0071001886, -0.9997813, 0.019669386), (-0.0071001886, -0.9997813, 0.019669386), (-0.0071001886, -0.9997813, 0.019669386), (-0.12710874, 0.9915625, -0.025439912), (-0.12710874, 0.9915625, -0.025439912), (-0.12710874, 0.9915625, -0.025439912), (-0.16083416, 0.98618937, 0.03953175), (-0.16083416, 0.98618937, 0.03953175), (-0.16083416, 0.98618937, 0.03953175), (-0.123390645, 0.117699176, -0.9853536), (-0.123390645, 0.117699176, -0.9853536), (-0.123390645, 0.117699176, -0.9853536), (0.082416244, -0.12937333, -0.988165), (0.082416244, -0.12937333, -0.988165), (0.082416244, -0.12937333, -0.988165), (0.02671385, -0.10463369, 0.99415195), (0.02671385, -0.10463369, 0.99415195), (0.02671385, -0.10463369, 0.99415195), (0.044240534, -0.12819092, 0.9907623), (0.044240534, -0.12819092, 0.9907623), (0.044240534, -0.12819092, 0.9907623)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.14092095, -0.0929169, -0.08417286), (-0.13136864, -0.08999826, 0.06762769), (-0.12600528, 0.079213604, -0.06547991), (-0.13451129, 0.082113214, 0.09003686), (0.12760746, -0.08819512, -0.062394887), (0.11176689, -0.09185733, 0.060898732), (0.11379815, 0.11933394, -0.09071691), (0.15178795, 0.11860716, 0.08197454)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (18.62496, 5.6015267, 147.50082)
+            double3 xformOp:translate = (12.094642711458675, 1.9060730898436111, 0.0651382762039885)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p021" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.06915959, -0.11384675, -0.15959565), (0.06953971, 0.13318893, 0.16674301)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.99936354, -0.034068037, -0.01057582), (-0.99936354, -0.034068037, -0.01057582), (-0.99936354, -0.034068037, -0.01057582), (-0.99495053, 0.06582026, -0.07576973), (-0.99495053, 0.06582026, -0.07576973), (-0.99495053, 0.06582026, -0.07576973), (0.9991209, -0.032465022, 0.026525589), (0.9991209, -0.032465022, 0.026525589), (0.9991209, -0.032465022, 0.026525589), (0.9954193, 0.08411338, -0.045446873), (0.9954193, 0.08411338, -0.045446873), (0.9954193, 0.08411338, -0.045446873), (-0.23187928, -0.96694005, 0.106108785), (-0.23187928, -0.96694005, 0.106108785), (-0.23187928, -0.96694005, 0.106108785), (0.10023611, -0.9935897, -0.052270014), (0.10023611, -0.9935897, -0.052270014), (0.10023611, -0.9935897, -0.052270014), (0.19763348, 0.9788809, -0.05227974), (0.19763348, 0.9788809, -0.05227974), (0.19763348, 0.9788809, -0.05227974), (-0.27738857, 0.95262563, 0.12473973), (-0.27738857, 0.95262563, 0.12473973), (-0.27738857, 0.95262563, 0.12473973), (-0.3673407, 0.19487274, -0.9094423), (-0.3673407, 0.19487274, -0.9094423), (-0.3673407, 0.19487274, -0.9094423), (-0.03986359, 0.0029354936, -0.9992008), (-0.03986359, 0.0029354936, -0.9992008), (-0.03986359, 0.0029354936, -0.9992008), (0.062670566, -0.27822602, 0.9584689), (0.062670566, -0.27822602, 0.9584689), (0.062670566, -0.27822602, 0.9584689), (-0.18316668, -0.12617026, 0.9749518), (-0.18316668, -0.12617026, 0.9749518), (-0.18316668, -0.12617026, 0.9749518)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.059264217, -0.08488017, -0.15477946), (-0.061672695, -0.09958855, 0.12019037), (-0.050072074, 0.09389337, -0.12018525), (-0.06915959, 0.111972086, 0.14616223), (0.05932292, -0.11384675, -0.15959565), (0.06953971, -0.086106025, 0.11552463), (0.06733922, 0.13318893, -0.15918972), (0.05720337, 0.08755891, 0.16674301)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (10.884966, -9.014395, 170.65575)
+            double3 xformOp:translate = (13.08908952260355, 1.9420830072388977, 0.11964257695158077)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p022" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.066363215, -0.1450288, -0.075283326), (0.06631153, 0.1369825, 0.08979867)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.9982546, 0.05901785, -0.002185058), (-0.9982546, 0.05901785, -0.002185058), (-0.9982546, 0.05901785, -0.002185058), (-0.9954273, 0.0010665733, 0.09551644), (-0.9954273, 0.0010665733, 0.09551644), (-0.9954273, 0.0010665733, 0.09551644), (0.9936275, -0.042439964, 0.10441854), (0.9936275, -0.042439964, 0.10441854), (0.9936275, -0.042439964, 0.10441854), (0.9989979, 0.037452336, -0.024503486), (0.9989979, 0.037452336, -0.024503486), (0.9989979, 0.037452336, -0.024503486), (0.08683733, -0.98147464, 0.17078282), (0.08683733, -0.98147464, 0.17078282), (0.08683733, -0.98147464, 0.17078282), (-0.015713306, -0.9659817, 0.25813255), (-0.015713306, -0.9659817, 0.25813255), (-0.015713306, -0.9659817, 0.25813255), (0.19592728, 0.9805811, 0.008551718), (0.19592728, 0.9805811, 0.008551718), (0.19592728, 0.9805811, 0.008551718), (0.09032761, 0.9909743, 0.09904923), (0.09032761, 0.9909743, 0.09904923), (0.09032761, 0.9909743, 0.09904923), (-0.07968994, 0.055280678, -0.9952857), (-0.07968994, 0.055280678, -0.9952857), (-0.07968994, 0.055280678, -0.9952857), (-0.0077809156, 0.020173691, -0.9997663), (-0.0077809156, 0.020173691, -0.9997663), (-0.0077809156, 0.020173691, -0.9997663), (0.18394808, -0.047202665, 0.9818019), (0.18394808, -0.047202665, 0.9818019), (0.18394808, -0.047202665, 0.9818019), (0.11749806, -0.011156642, 0.9930105), (0.11749806, -0.011156642, 0.9930105), (0.11749806, -0.011156642, 0.9930105)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.066363215, -0.1450288, -0.07454851), (-0.06414217, -0.101413034, 0.08880529), (-0.064571805, 0.1369825, -0.059028327), (-0.050295528, 0.13283207, 0.08979867), (0.055728167, -0.13435446, -0.075283326), (0.058254138, -0.1096376, 0.06547799), (0.06631153, 0.12615997, -0.07010893), (0.050212223, 0.11285555, 0.07768164)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (-13.697179, -1.9673998, 126.15855)
+            double3 xformOp:translate = (12.094830275254864, 1.7184558102338579, 0.06736464500467025)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p023" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.10081492, -0.08448071, -0.06355526), (0.103727266, 0.09735961, 0.060430225)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/brick>
+            normal3f[] normals = [(-0.9649165, 0.13366446, -0.22598657), (-0.9649165, 0.13366446, -0.22598657), (-0.9649165, 0.13366446, -0.22598657), (-0.9529333, -0.15479791, 0.26068324), (-0.9529333, -0.15479791, 0.26068324), (-0.9529333, -0.15479791, 0.26068324), (0.9652427, 0.122214936, -0.23101956), (0.9652427, 0.122214936, -0.23101956), (0.9652427, 0.122214936, -0.23101956), (0.99977654, -0.015718045, -0.014131444), (0.99977654, -0.015718045, -0.014131444), (0.99977654, -0.015718045, -0.014131444), (-0.03272743, -0.99696916, 0.070578195), (-0.03272743, -0.99696916, 0.070578195), (-0.03272743, -0.99696916, 0.070578195), (0.04484637, -0.9965984, -0.06913975), (0.04484637, -0.9965984, -0.06913975), (0.04484637, -0.9965984, -0.06913975), (-0.14002684, 0.98978966, 0.02662619), (-0.14002684, 0.98978966, 0.02662619), (-0.14002684, 0.98978966, 0.02662619), (0.018045377, 0.9714857, -0.23641042), (0.018045377, 0.9714857, -0.23641042), (0.018045377, 0.9714857, -0.23641042), (-0.018792892, -0.13209042, -0.9910595), (-0.018792892, -0.13209042, -0.9910595), (-0.018792892, -0.13209042, -0.9910595), (-0.07325563, -0.076230526, -0.99439555), (-0.07325563, -0.076230526, -0.99439555), (-0.07325563, -0.076230526, -0.99439555), (0.01507725, -0.036132053, 0.9992333), (0.01507725, -0.036132053, 0.9992333), (0.01507725, -0.036132053, 0.9992333), (-0.08591836, 0.07469494, 0.99349827), (-0.08591836, 0.07469494, 0.99349827), (-0.08591836, 0.07469494, 0.99349827)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.07147915, -0.076570794, -0.04149974), (-0.09561167, -0.08448071, 0.05686271), (-0.10081492, 0.07168134, -0.06070281), (-0.07152339, 0.07292496, 0.047111526), (0.09927969, -0.08303176, -0.05358399), (0.100922644, -0.07545369, 0.054223653), (0.07781206, 0.0676692, -0.06355526), (0.103727266, 0.09735961, 0.060430225)]
+            color3f[] primvars:displayColor = [(0.42, 0.21, 0.15)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (15.109182, 13.552679, 172.47466)
+            double3 xformOp:translate = (13.832712852629456, 3.3424182132702995, 0.04561820864110323)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p024" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.11392532, -0.08954809, -0.14337493), (0.111440115, 0.0846837, 0.15460415)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.99991536, 0.0076831486, 0.0104982965), (-0.99991536, 0.0076831486, 0.0104982965), (-0.99991536, 0.0076831486, 0.0104982965), (-0.97793317, -0.17211774, 0.11841594), (-0.97793317, -0.17211774, 0.11841594), (-0.97793317, -0.17211774, 0.11841594), (0.9978291, 0.06542512, -0.007527375), (0.9978291, 0.06542512, -0.007527375), (0.9978291, 0.06542512, -0.007527375), (0.9819848, 0.17565581, -0.06964918), (0.9819848, 0.17565581, -0.06964918), (0.9819848, 0.17565581, -0.06964918), (-0.02751341, -0.9994855, -0.016487684), (-0.02751341, -0.9994855, -0.016487684), (-0.02751341, -0.9994855, -0.016487684), (0.08930531, -0.9913895, -0.0957671), (0.08930531, -0.9913895, -0.0957671), (0.08930531, -0.9913895, -0.0957671), (0.06925371, 0.99625754, -0.0517176), (0.06925371, 0.99625754, -0.0517176), (0.06925371, 0.99625754, -0.0517176), (-0.077865876, 0.99489766, 0.064152524), (-0.077865876, 0.99489766, 0.064152524), (-0.077865876, 0.99489766, 0.064152524), (0.0549014, 0.09475246, -0.9939858), (0.0549014, 0.09475246, -0.9939858), (0.0549014, 0.09475246, -0.9939858), (0.06548677, 0.08269278, -0.9944211), (0.06548677, 0.08269278, -0.9944211), (0.06548677, 0.08269278, -0.9944211), (-0.2164999, 0.19734043, 0.95612997), (-0.2164999, 0.19734043, 0.95612997), (-0.2164999, 0.19734043, 0.95612997), (-0.11018546, 0.0811616, 0.9905917), (-0.11018546, 0.0811616, 0.9905917), (-0.11018546, 0.0811616, 0.9905917)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.091512255, -0.06509485, -0.14337493), (-0.08901794, -0.08954809, 0.11209313), (-0.11392532, 0.070277505, -0.13170841), (-0.087856896, 0.08040543, 0.098297566), (0.09017341, -0.07028647, -0.1318419), (0.111440115, -0.07559715, 0.15460415), (0.08010462, 0.0846837, -0.11961816), (0.08288958, 0.06956821, 0.11817795)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (-0.5015235, -0.40271732, 285.11804)
+            double3 xformOp:translate = (13.743801876891249, 3.2700275355362733, 0.1103393204663594)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p025" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.1352494, -0.1051662, -0.14634874), (0.1361332, 0.102906674, 0.13545255)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/brick>
+            normal3f[] normals = [(-0.98805404, -0.15399337, 0.005944426), (-0.98805404, -0.15399337, 0.005944426), (-0.98805404, -0.15399337, 0.005944426), (-0.9836472, 0.085957564, -0.15827003), (-0.9836472, 0.085957564, -0.15827003), (-0.9836472, 0.085957564, -0.15827003), (0.9895716, 0.13957602, 0.035590075), (0.9895716, 0.13957602, 0.035590075), (0.9895716, 0.13957602, 0.035590075), (0.9904602, 0.13098623, 0.0427925), (0.9904602, 0.13098623, 0.0427925), (0.9904602, 0.13098623, 0.0427925), (0.16212085, -0.9831262, -0.08473345), (0.16212085, -0.9831262, -0.08473345), (0.16212085, -0.9831262, -0.08473345), (-0.026540482, -0.99500036, 0.09628061), (-0.026540482, -0.99500036, 0.09628061), (-0.026540482, -0.99500036, 0.09628061), (-0.12813132, 0.9851815, 0.114016436), (-0.12813132, 0.9851815, 0.114016436), (-0.12813132, 0.9851815, 0.114016436), (0.07965469, 0.99547035, -0.051903598), (0.07965469, 0.99547035, -0.051903598), (0.07965469, 0.99547035, -0.051903598), (0.16399005, 0.007356047, -0.9864346), (0.16399005, 0.007356047, -0.9864346), (0.16399005, 0.007356047, -0.9864346), (0.18820284, -0.021605628, -0.9818925), (0.18820284, -0.021605628, -0.9818925), (0.18820284, -0.021605628, -0.9818925), (0.1277497, 0.01430095, 0.99170333), (0.1277497, 0.01430095, 0.99170333), (0.1277497, 0.01430095, 0.99170333), (-0.01718104, 0.18964374, 0.9817026), (-0.01718104, 0.18964374, 0.9817026), (-0.01718104, 0.18964374, 0.9817026)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.10970031, -0.1051662, -0.14634874), (-0.11226548, -0.07782944, 0.13545255), (-0.09223439, 0.102906674, -0.14189348), (-0.1352494, 0.068533316, 0.106776185), (0.1361332, -0.06861926, -0.10003314), (0.12976934, -0.087289214, 0.10441042), (0.114293836, 0.08816533, -0.10766907), (0.10498025, 0.09999403, 0.104902975)]
+            color3f[] primvars:displayColor = [(0.42, 0.21, 0.15)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (3.6727536, 8.416826, 235.36409)
+            double3 xformOp:translate = (13.789527285569964, 3.12756034121493, 0.103904402360173)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p026" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.13097408, -0.14713763, -0.077696964), (0.12867211, 0.13456166, 0.06246183)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/brick>
+            normal3f[] normals = [(-0.9881878, -0.1413661, 0.059165876), (-0.9881878, -0.1413661, 0.059165876), (-0.9881878, -0.1413661, 0.059165876), (-0.91807157, 0.07681511, -0.38890097), (-0.91807157, 0.07681511, -0.38890097), (-0.91807157, 0.07681511, -0.38890097), (0.9931795, -0.03316756, 0.11177866), (0.9931795, -0.03316756, 0.11177866), (0.9931795, -0.03316756, 0.11177866), (0.96382535, 0.13082497, -0.2322188), (0.96382535, 0.13082497, -0.2322188), (0.96382535, 0.13082497, -0.2322188), (-0.05157756, -0.99543977, -0.08024641), (-0.05157756, -0.99543977, -0.08024641), (-0.05157756, -0.99543977, -0.08024641), (-0.17915522, -0.9668298, 0.18205383), (-0.17915522, -0.9668298, 0.18205383), (-0.17915522, -0.9668298, 0.18205383), (0.15917894, 0.97786474, -0.13580331), (0.15917894, 0.97786474, -0.13580331), (0.15917894, 0.97786474, -0.13580331), (-0.0035589824, 0.9882939, 0.15252054), (-0.0035589824, 0.9882939, 0.15252054), (-0.0035589824, 0.9882939, 0.15252054), (-0.14594619, 0.05440035, -0.98779565), (-0.14594619, 0.05440035, -0.98779565), (-0.14594619, 0.05440035, -0.98779565), (0.0063008848, -0.0791497, -0.99684286), (0.0063008848, -0.0791497, -0.99684286), (0.0063008848, -0.0791497, -0.99684286), (0.011146076, 0.002921198, 0.9999336), (0.011146076, 0.002921198, 0.9999336), (0.011146076, 0.002921198, 0.9999336), (0.034423944, -0.019352185, 0.99921995), (0.034423944, -0.019352185, 0.99921995), (0.034423944, -0.019352185, 0.99921995)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.10100979, -0.12604585, -0.059749123), (-0.09707148, -0.10485639, 0.05665698), (-0.08570456, 0.11172474, -0.048915848), (-0.13097408, 0.13456166, 0.06246183), (0.10028767, -0.13664627, -0.057635076), (0.12867211, -0.14713763, 0.054264177), (0.11101198, 0.11687485, -0.077696964), (0.09551856, 0.09650669, 0.053921953)]
+            color3f[] primvars:displayColor = [(0.42, 0.21, 0.15)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (17.675312, 4.7980022, 264.11365)
+            double3 xformOp:translate = (13.741191926516015, 3.8621120039397923, 0.054754466681596704)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p027" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.09947988, -0.13856651, -0.08942759), (0.10818273, 0.13571744, 0.104302555)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.98980826, -0.017675688, 0.14130506), (-0.98980826, -0.017675688, 0.14130506), (-0.98980826, -0.017675688, 0.14130506), (-0.9985783, 0.038923804, 0.036419038), (-0.9985783, 0.038923804, 0.036419038), (-0.9985783, 0.038923804, 0.036419038), (0.9920334, 0.05920969, 0.111193135), (0.9920334, 0.05920969, 0.111193135), (0.9920334, 0.05920969, 0.111193135), (0.9872529, 0.1586004, -0.013334587), (0.9872529, 0.1586004, -0.013334587), (0.9872529, 0.1586004, -0.013334587), (-0.029091418, -0.99243504, 0.11927497), (-0.029091418, -0.99243504, 0.11927497), (-0.029091418, -0.99243504, 0.11927497), (0.09069403, -0.9947335, -0.047747068), (0.09069403, -0.9947335, -0.047747068), (0.09069403, -0.9947335, -0.047747068), (0.29191613, 0.9281895, -0.23075807), (0.29191613, 0.9281895, -0.23075807), (0.29191613, 0.9281895, -0.23075807), (0.0361591, 0.99926823, -0.012469768), (0.0361591, 0.99926823, -0.012469768), (0.0361591, 0.99926823, -0.012469768), (0.052883193, -0.07467159, -0.9958049), (0.052883193, -0.07467159, -0.9958049), (0.052883193, -0.07467159, -0.9958049), (-0.050718203, 0.015124995, -0.9985984), (-0.050718203, 0.015124995, -0.9985984), (-0.050718203, 0.015124995, -0.9985984), (-0.024973815, -0.13729912, 0.9902147), (-0.024973815, -0.13729912, 0.9902147), (-0.024973815, -0.13729912, 0.9902147), (-0.21525934, -0.009542888, 0.9765103), (-0.21525934, -0.009542888, 0.9765103), (-0.21525934, -0.009542888, 0.9765103)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.09947988, -0.13119826, -0.072657235), (-0.07924956, -0.13612618, 0.06843487), (-0.09114384, 0.09835143, -0.08942759), (-0.08387022, 0.13571744, 0.07007288), (0.10818273, -0.13856651, -0.083315894), (0.10725743, -0.119458266, 0.075449795), (0.09396232, 0.09178207, -0.07910474), (0.073223524, 0.09482124, 0.104302555)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (0.36777624, 14.612757, 165.48009)
+            double3 xformOp:translate = (13.778782935674746, 3.620655542347958, 0.07652365569374214)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p028" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.09190582, -0.11562635, -0.089843065), (0.0947876, 0.109041154, 0.09762382)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.9946257, 0.074139625, -0.07226954), (-0.9946257, 0.074139625, -0.07226954), (-0.9946257, 0.074139625, -0.07226954), (-0.991993, -0.060380552, 0.11092376), (-0.991993, -0.060380552, 0.11092376), (-0.991993, -0.060380552, 0.11092376), (0.9772942, 0.18577737, -0.10189624), (0.9772942, 0.18577737, -0.10189624), (0.9772942, 0.18577737, -0.10189624), (0.9965944, 0.077551626, 0.028020851), (0.9965944, 0.077551626, 0.028020851), (0.9965944, 0.077551626, 0.028020851), (0.18111385, -0.9650769, -0.18927288), (0.18111385, -0.9650769, -0.18927288), (0.18111385, -0.9650769, -0.18927288), (0.004888971, -0.9995164, 0.03070864), (0.004888971, -0.9995164, 0.03070864), (0.004888971, -0.9995164, 0.03070864), (-0.07774473, 0.98863375, 0.12868188), (-0.07774473, 0.98863375, 0.12868188), (-0.07774473, 0.98863375, 0.12868188), (0.1121483, 0.9893083, -0.09322947), (0.1121483, 0.9893083, -0.09322947), (0.1121483, 0.9893083, -0.09322947), (0.06324676, -0.04844833, -0.9968213), (0.06324676, -0.04844833, -0.9968213), (0.06324676, -0.04844833, -0.9968213), (-0.15130414, 0.09750215, -0.98366684), (-0.15130414, 0.09750215, -0.98366684), (-0.15130414, 0.09750215, -0.98366684), (0.15249427, 0.033520162, 0.98773575), (0.15249427, 0.033520162, 0.98773575), (0.15249427, 0.033520162, 0.98773575), (0.11757067, 0.06091169, 0.99119467), (0.11757067, 0.06091169, 0.99119467), (0.11757067, 0.06091169, 0.99119467)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.07690333, -0.11562635, -0.06707063), (-0.08849709, -0.11062307, 0.09762382), (-0.09190582, 0.109041154, -0.07894199), (-0.07255464, 0.08942716, 0.08343916), (0.0947876, -0.07893932, -0.089843065), (0.09276697, -0.11059627, 0.06963796), (0.06448743, 0.09232404, -0.068206586), (0.07623633, 0.10353793, 0.06492315)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (-17.662464, -1.9006847, 291.143)
+            double3 xformOp:translate = (14.687419289195232, 2.9464137395671535, 0.07107592646535046)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p029" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.07843186, -0.09675296, -0.08922943), (0.0760786, 0.103583574, 0.07663615)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/brick>
+            normal3f[] normals = [(-0.99287385, -0.096655026, -0.06970864), (-0.99287385, -0.096655026, -0.06970864), (-0.99287385, -0.096655026, -0.06970864), (-0.9923047, -0.11194996, -0.052902218), (-0.9923047, -0.11194996, -0.052902218), (-0.9923047, -0.11194996, -0.052902218), (0.99133736, -0.120794214, -0.05156561), (0.99133736, -0.120794214, -0.05156561), (0.99133736, -0.120794214, -0.05156561), (0.9886218, -0.02822764, -0.1477505), (0.9886218, -0.02822764, -0.1477505), (0.9886218, -0.02822764, -0.1477505), (0.054144643, -0.9982783, -0.022555003), (0.054144643, -0.9982783, -0.022555003), (0.054144643, -0.9982783, -0.022555003), (0.073713765, -0.99658036, -0.037334256), (0.073713765, -0.99658036, -0.037334256), (0.073713765, -0.99658036, -0.037334256), (0.0902848, 0.9891847, 0.1155956), (0.0902848, 0.9891847, 0.1155956), (0.0902848, 0.9891847, 0.1155956), (0.23136862, 0.9722381, -0.034951515), (0.23136862, 0.9722381, -0.034951515), (0.23136862, 0.9722381, -0.034951515), (0.012563582, 0.038655072, -0.99917364), (0.012563582, 0.038655072, -0.99917364), (0.012563582, 0.038655072, -0.99917364), (-0.022337941, 0.064331174, -0.9976786), (-0.022337941, 0.064331174, -0.9976786), (-0.022337941, 0.064331174, -0.9976786), (-0.060795486, 0.090392776, 0.99404883), (-0.060795486, 0.090392776, 0.99404883), (-0.060795486, 0.090392776, 0.99404883), (0.07477872, -0.018132685, 0.99703526), (0.07477872, -0.018132685, 0.99703526), (0.07477872, -0.018132685, 0.99703526)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.04994386, -0.09011731, -0.08736408), (-0.060298495, -0.09675296, 0.06931972), (-0.07218143, 0.103583574, -0.08014998), (-0.07843186, 0.086139485, 0.07400593), (0.048934378, -0.08471221, -0.08922943), (0.07365443, -0.08711899, 0.07663615), (0.068303496, 0.07016867, -0.07967625), (0.0760786, 0.073418275, 0.062186126)]
+            color3f[] primvars:displayColor = [(0.42, 0.21, 0.15)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (-0.14454378, 4.4207926, 136.13492)
+            double3 xformOp:translate = (14.698127417690968, 3.0027301283490595, 0.06896561651548382)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p030" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.107356586, -0.16002548, -0.15227734), (0.08678686, 0.16287614, 0.17115043)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.99866724, 0.019107321, 0.04794493), (-0.99866724, 0.019107321, 0.04794493), (-0.99866724, 0.019107321, 0.04794493), (-0.9987427, 0.023161052, 0.044458974), (-0.9987427, 0.023161052, 0.044458974), (-0.9987427, 0.023161052, 0.044458974), (0.9986481, 0.0014934036, -0.05195758), (0.9986481, 0.0014934036, -0.05195758), (0.9986481, 0.0014934036, -0.05195758), (0.99683267, 0.02690864, -0.07483667), (0.99683267, 0.02690864, -0.07483667), (0.99683267, 0.02690864, -0.07483667), (0.30545974, -0.9521349, -0.011553356), (0.30545974, -0.9521349, -0.011553356), (0.30545974, -0.9521349, -0.011553356), (0.22447124, -0.97360384, 0.04132887), (0.22447124, -0.97360384, 0.04132887), (0.22447124, -0.97360384, 0.04132887), (-0.25873217, 0.9650262, 0.04221581), (-0.25873217, 0.9650262, 0.04221581), (-0.25873217, 0.9650262, 0.04221581), (-0.22085351, 0.97514707, 0.017666923), (-0.22085351, 0.97514707, 0.017666923), (-0.22085351, 0.97514707, 0.017666923), (-0.012897064, 0.11310207, -0.9934997), (-0.012897064, 0.11310207, -0.9934997), (-0.012897064, 0.11310207, -0.9934997), (0.15937018, 0.020540182, -0.98700523), (0.15937018, 0.020540182, -0.98700523), (0.15937018, 0.020540182, -0.98700523), (-0.08600931, -0.011345222, 0.99622977), (-0.08600931, -0.011345222, 0.99622977), (-0.08600931, -0.011345222, 0.99622977), (0.0026251522, -0.061574556, 0.998099), (0.0026251522, -0.061574556, 0.998099), (0.0026251522, -0.061574556, 0.998099)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.107356586, -0.16002548, -0.15227734), (-0.092396006, -0.14362554, 0.15280773), (-0.099286065, 0.12574205, -0.119849734), (-0.08664934, 0.1165011, 0.1688403), (0.06495348, -0.10509719, -0.12331161), (0.08678686, -0.10163669, 0.16875562), (0.064841956, 0.16287614, -0.11775293), (0.07987573, 0.1610469, 0.17115043)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (-16.133104, -1.4647286, 62.64373)
+            double3 xformOp:translate = (14.69057728295699, 3.123513356340912, 0.1219501658817591)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p031" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.099878505, -0.106007695, -0.06683898), (0.10195039, 0.10577651, 0.06392297)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.9682703, -0.10426264, 0.22711675), (-0.9682703, -0.10426264, 0.22711675), (-0.9682703, -0.10426264, 0.22711675), (-0.989439, 0.06168798, -0.13116807), (-0.989439, 0.06168798, -0.13116807), (-0.989439, 0.06168798, -0.13116807), (0.99902177, -0.04422059, -0.0000020047937), (0.99902177, -0.04422059, -0.0000020047937), (0.99902177, -0.04422059, -0.0000020047937), (0.99815136, -0.058182694, 0.01756745), (0.99815136, -0.058182694, 0.01756745), (0.99815136, -0.058182694, 0.01756745), (0.122067995, -0.980233, -0.15570049), (0.122067995, -0.980233, -0.15570049), (0.122067995, -0.980233, -0.15570049), (-0.10769413, -0.96507937, 0.23879646), (-0.10769413, -0.96507937, 0.23879646), (-0.10769413, -0.96507937, 0.23879646), (0.05857833, 0.99603295, 0.06698399), (0.05857833, 0.99603295, 0.06698399), (0.05857833, 0.99603295, 0.06698399), (-0.027053542, 0.9803939, 0.19518158), (-0.027053542, 0.9803939, 0.19518158), (-0.027053542, 0.9803939, 0.19518158), (-0.033740282, -0.0467294, -0.9983376), (-0.033740282, -0.0467294, -0.9983376), (-0.033740282, -0.0467294, -0.9983376), (-0.07636997, -0.0060027475, -0.99706143), (-0.07636997, -0.0060027475, -0.99706143), (-0.07636997, -0.0060027475, -0.99706143), (0.019677505, -0.010183544, 0.9997545), (0.019677505, -0.010183544, 0.9997545), (0.019677505, -0.010183544, 0.9997545), (-0.091022834, 0.11153234, 0.9895834), (-0.091022834, 0.11153234, 0.9895834), (-0.091022834, 0.11153234, 0.9895834)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.099878505, -0.106007695, -0.05010485), (-0.075882025, -0.08047077, 0.06392297), (-0.08574281, 0.099273734, -0.060191236), (-0.099689074, 0.09321086, 0.042158153), (0.0937487, -0.0795143, -0.06509524), (0.090351954, -0.09987948, 0.0604534), (0.10195039, 0.10577651, -0.06683898), (0.10081319, 0.0800792, 0.062080566)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (-5.926271, 10.115986, 200.61061)
+            double3 xformOp:translate = (14.226405678492284, 4.140244106898873, 0.048380363190265674)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p032" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.12463791, -0.0621189, -0.06535342), (0.116675474, 0.0674798, 0.07337296)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.986565, -0.08681786, 0.13839105), (-0.986565, -0.08681786, 0.13839105), (-0.986565, -0.08681786, 0.13839105), (-0.9933468, -0.04496623, 0.10602008), (-0.9933468, -0.04496623, 0.10602008), (-0.9933468, -0.04496623, 0.10602008), (0.9901548, -0.026892247, 0.13736917), (0.9901548, -0.026892247, 0.13736917), (0.9901548, -0.026892247, 0.13736917), (0.9669094, 0.2373951, -0.09343383), (0.9669094, 0.2373951, -0.09343383), (0.9669094, 0.2373951, -0.09343383), (-0.016255572, -0.9997251, 0.016898368), (-0.016255572, -0.9997251, 0.016898368), (-0.016255572, -0.9997251, 0.016898368), (0.046049062, -0.9947307, -0.091598555), (0.046049062, -0.9947307, -0.091598555), (0.046049062, -0.9947307, -0.091598555), (0.035386022, 0.9967092, -0.07292748), (0.035386022, 0.9967092, -0.07292748), (0.035386022, 0.9967092, -0.07292748), (-0.102288224, 0.97055763, 0.21807098), (-0.102288224, 0.97055763, 0.21807098), (-0.102288224, 0.97055763, 0.21807098), (-0.010912336, 0.114403516, -0.9933744), (-0.010912336, 0.114403516, -0.9933744), (-0.010912336, 0.114403516, -0.9933744), (-0.0072061424, 0.107465245, -0.9941827), (-0.0072061424, 0.107465245, -0.9941827), (-0.0072061424, 0.107465245, -0.9941827), (-0.10459414, 0.21079202, 0.9719192), (-0.10459414, 0.21079202, 0.9719192), (-0.10459414, 0.21079202, 0.9719192), (0.089703046, -0.14920034, 0.98472977), (0.089703046, -0.14920034, 0.98472977), (0.089703046, -0.14920034, 0.98472977)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.12148752, -0.05234425, -0.06332084), (-0.104542166, -0.0621189, 0.05134756), (-0.12463791, 0.043304577, -0.052270684), (-0.11204671, 0.05175151, 0.06928414), (0.10379444, -0.056041703, -0.06535342), (0.116675474, -0.053906254, 0.07337296), (0.10529837, 0.0674798, -0.052012384), (0.09055049, 0.04311261, 0.049519822)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (1.7246037, -1.7602446, 65.84109)
+            double3 xformOp:translate = (14.264017170411774, 3.02791473209357, 0.05667988223123565)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p033" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.07005899, -0.070509635, -0.1453918), (0.06985511, 0.078495726, 0.1572855)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/brick>
+            normal3f[] normals = [(-0.9976856, 0.040703226, 0.05446692), (-0.9976856, 0.040703226, 0.05446692), (-0.9976856, 0.040703226, 0.05446692), (-0.9885396, 0.14986609, -0.018157309), (-0.9885396, 0.14986609, -0.018157309), (-0.9885396, 0.14986609, -0.018157309), (0.98689556, -0.14399742, 0.07281379), (0.98689556, -0.14399742, 0.07281379), (0.98689556, -0.14399742, 0.07281379), (0.99977475, 0.017879298, -0.011430655), (0.99977475, 0.017879298, -0.011430655), (0.99977475, 0.017879298, -0.011430655), (0.05837675, -0.99829465, 0.00008572786), (0.05837675, -0.99829465, 0.00008572786), (0.05837675, -0.99829465, 0.00008572786), (0.10515068, -0.9941146, -0.026066914), (0.10515068, -0.9941146, -0.026066914), (0.10515068, -0.9941146, -0.026066914), (0.023564363, 0.9996992, 0.006807662), (0.023564363, 0.9996992, 0.006807662), (0.023564363, 0.9996992, 0.006807662), (0.054661434, 0.998473, -0.007988698), (0.054661434, 0.998473, -0.007988698), (0.054661434, 0.998473, -0.007988698), (-0.03231414, -0.000084025334, -0.99947774), (-0.03231414, -0.000084025334, -0.99947774), (-0.03231414, -0.000084025334, -0.99947774), (-0.3102688, 0.2866251, -0.90641016), (-0.3102688, 0.2866251, -0.90641016), (-0.3102688, 0.2866251, -0.90641016), (0.28513008, 0.09903922, 0.95335835), (0.28513008, 0.09903922, 0.95335835), (0.28513008, 0.09903922, 0.95335835), (0.018950317, 0.30084014, 0.95348626), (0.018950317, 0.30084014, 0.95348626), (0.018950317, 0.30084014, 0.95348626)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.07005899, -0.06511583, -0.10537393), (-0.055939604, -0.070509635, 0.1572855), (-0.04827381, 0.078495726, -0.10609034), (-0.052463394, 0.07711863, 0.11063734), (0.05352073, -0.057892762, -0.1453918), (0.05657773, -0.05769101, 0.1223022), (0.06985511, 0.0719982, -0.10990902), (0.05406308, 0.074616686, 0.109309554)]
+            color3f[] primvars:displayColor = [(0.42, 0.21, 0.15)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (19.92262, -13.1762495, 45.775513)
+            double3 xformOp:translate = (14.480543827034486, 3.441855682944746, 0.11370860736929363)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p034" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.08400325, -0.0632096, -0.15463045), (0.06706111, 0.074929535, 0.14380176)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/brick>
+            normal3f[] normals = [(-0.9666171, -0.24824512, 0.06344843), (-0.9666171, -0.24824512, 0.06344843), (-0.9666171, -0.24824512, 0.06344843), (-0.99805945, -0.06218607, -0.0032183179), (-0.99805945, -0.06218607, -0.0032183179), (-0.99805945, -0.06218607, -0.0032183179), (0.99930954, 0.014980008, 0.034001112), (0.99930954, 0.014980008, 0.034001112), (0.99930954, 0.014980008, 0.034001112), (0.9992648, 0.024249675, 0.02969649), (0.9992648, 0.024249675, 0.02969649), (0.9992648, 0.024249675, 0.02969649), (0.024721753, -0.9991554, -0.03282219), (0.024721753, -0.9991554, -0.03282219), (0.024721753, -0.9991554, -0.03282219), (-0.09167757, -0.99559194, 0.019797247), (-0.09167757, -0.99559194, 0.019797247), (-0.09167757, -0.99559194, 0.019797247), (-0.0058340095, 0.9943855, 0.10565692), (-0.0058340095, 0.9943855, 0.10565692), (-0.0058340095, 0.9943855, 0.10565692), (0.022032483, 0.9959956, 0.08664509), (0.022032483, 0.9959956, 0.08664509), (0.022032483, 0.9959956, 0.08664509), (-0.27185294, 0.3009176, -0.9140812), (-0.27185294, 0.3009176, -0.9140812), (-0.27185294, 0.3009176, -0.9140812), (0.14281067, -0.14397468, -0.97922236), (0.14281067, -0.14397468, -0.97922236), (0.14281067, -0.14397468, -0.97922236), (-0.2255907, 0.3621353, 0.90441525), (-0.2255907, 0.3621353, 0.90441525), (-0.2255907, 0.3621353, 0.90441525), (0.29922175, -0.21132898, 0.93048716), (0.29922175, -0.21132898, 0.93048716), (0.29922175, -0.21132898, 0.93048716)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.07568623, -0.05673923, -0.15463045), (-0.059266873, -0.052985016, 0.11020193), (-0.08400325, 0.074383296, -0.108991094), (-0.08315538, 0.047848705, 0.14078489), (0.06706111, -0.053877342, -0.13423283), (0.059024855, -0.0632096, 0.14380176), (0.065780975, 0.074929535, -0.15335795), (0.057593837, 0.053350884, 0.09677304)]
+            color3f[] primvars:displayColor = [(0.42, 0.21, 0.15)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (-5.901266, -17.001404, 108.8515)
+            double3 xformOp:translate = (14.519098001361085, 3.6099764345365886, 0.11208523113374234)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p035" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.061540894, -0.109302066, -0.0888854), (0.07362469, 0.10769277, 0.08879745)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.9996957, -0.0062376847, 0.023865264), (-0.9996957, -0.0062376847, 0.023865264), (-0.9996957, -0.0062376847, 0.023865264), (-0.997138, -0.035357546, 0.066824004), (-0.997138, -0.035357546, 0.066824004), (-0.997138, -0.035357546, 0.066824004), (0.9907637, 0.13021772, -0.037822887), (0.9907637, 0.13021772, -0.037822887), (0.9907637, 0.13021772, -0.037822887), (0.9950215, -0.007830009, 0.099352606), (0.9950215, -0.007830009, 0.099352606), (0.9950215, -0.007830009, 0.099352606), (0.010419574, -0.9955488, -0.09366928), (0.010419574, -0.9955488, -0.09366928), (0.010419574, -0.9955488, -0.09366928), (0.081661716, -0.9835841, -0.16091542), (0.081661716, -0.9835841, -0.16091542), (0.081661716, -0.9835841, -0.16091542), (0.21615674, 0.97206867, -0.09142665), (0.21615674, 0.97206867, -0.09142665), (0.21615674, 0.97206867, -0.09142665), (-0.15505688, 0.96733564, 0.20054683), (-0.15505688, 0.96733564, 0.20054683), (-0.15505688, 0.96733564, 0.20054683), (-0.21576598, -0.01423246, -0.97634137), (-0.21576598, -0.01423246, -0.97634137), (-0.21576598, -0.01423246, -0.97634137), (-0.04083496, -0.10994207, -0.99309874), (-0.04083496, -0.10994207, -0.99309874), (-0.04083496, -0.10994207, -0.99309874), (0.2496625, -0.17133208, 0.953055), (0.2496625, -0.17133208, 0.953055), (0.2496625, -0.17133208, 0.953055), (-0.23251243, 0.12212763, 0.96489525), (-0.23251243, 0.12212763, 0.96489525), (-0.23251243, 0.12212763, 0.96489525)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.05542163, -0.08533105, -0.06327487), (-0.051729504, -0.109302066, 0.085119925), (-0.061540894, 0.085102014, -0.064407006), (-0.053631894, 0.09493245, 0.058811363), (0.07362469, -0.08346171, -0.06878804), (0.06085985, -0.095534064, 0.058101088), (0.047733717, 0.10769277, -0.0888854), (0.059118543, 0.07268069, 0.08879745)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (-13.227732, 12.503729, 224.32826)
+            double3 xformOp:translate = (14.663212936683692, 3.935861737961611, 0.06273860031346906)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p036" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.09358442, -0.1263687, -0.13261236), (0.11787091, 0.13015613, 0.16166273)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.9999677, -0.0025538926, -0.007629312), (-0.9999677, -0.0025538926, -0.007629312), (-0.9999677, -0.0025538926, -0.007629312), (-0.99838066, -0.048543725, 0.029656557), (-0.99838066, -0.048543725, 0.029656557), (-0.99838066, -0.048543725, 0.029656557), (0.987557, 0.005174385, 0.15717642), (0.987557, 0.005174385, 0.15717642), (0.987557, 0.005174385, 0.15717642), (0.9931393, 0.06568751, 0.09674416), (0.9931393, 0.06568751, 0.09674416), (0.9931393, 0.06568751, 0.09674416), (-0.20939085, -0.97767377, 0.017591111), (-0.20939085, -0.97767377, 0.017591111), (-0.20939085, -0.97767377, 0.017591111), (-0.019046059, -0.9947982, -0.1000687), (-0.019046059, -0.9947982, -0.1000687), (-0.019046059, -0.9947982, -0.1000687), (-0.08917044, 0.99293697, -0.078262046), (-0.08917044, 0.99293697, -0.078262046), (-0.08917044, 0.99293697, -0.078262046), (0.022179589, 0.9869987, -0.15919086), (0.022179589, 0.9869987, -0.15919086), (0.022179589, 0.9869987, -0.15919086), (-0.022671439, 0.0721937, -0.99713296), (-0.022671439, 0.0721937, -0.99713296), (-0.022671439, 0.0721937, -0.99713296), (-0.0259695, 0.07595744, -0.9967728), (-0.0259695, 0.07595744, -0.9967728), (-0.0259695, 0.07595744, -0.9967728), (-0.19390714, 0.15354553, 0.9689292), (-0.19390714, 0.15354553, 0.9689292), (-0.19390714, 0.15354553, 0.9689292), (-0.001292216, 0.021951543, 0.99975824), (-0.001292216, 0.021951543, 0.99975824), (-0.001292216, 0.021951543, 0.99975824)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.08525354, -0.082709946, -0.1239933), (-0.0870925, -0.10776416, 0.12542449), (-0.09358442, 0.096678555, -0.11081593), (-0.087625176, 0.11544755, 0.120522775), (0.11787091, -0.1263687, -0.13261236), (0.0884377, -0.11477008, 0.16166273), (0.11407671, 0.09118639, -0.11593508), (0.076256335, 0.13015613, 0.12041164)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (-4.285145, 10.657642, 104.819374)
+            double3 xformOp:translate = (14.615573391238772, 3.442878774323445, 0.11843411305630029)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Mesh "p037" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.13879606, -0.06011401, -0.10223478), (0.14202842, 0.056204524, 0.106559426)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3]
+            rel material:binding = </CollapsedBuilding/Looks/plaster>
+            normal3f[] normals = [(-0.9775739, -0.1683651, -0.12650074), (-0.9775739, -0.1683651, -0.12650074), (-0.9775739, -0.1683651, -0.12650074), (-0.9632985, 0.07329184, -0.2582334), (-0.9632985, 0.07329184, -0.2582334), (-0.9632985, 0.07329184, -0.2582334), (0.94285053, 0.32139933, -0.08795155), (0.94285053, 0.32139933, -0.08795155), (0.94285053, 0.32139933, -0.08795155), (0.96828645, 0.24675404, -0.039164126), (0.96828645, 0.24675404, -0.039164126), (0.96828645, 0.24675404, -0.039164126), (-0.017156253, -0.9998192, 0.008192941), (-0.017156253, -0.9998192, 0.008192941), (-0.017156253, -0.9998192, 0.008192941), (-0.012887034, -0.9999135, 0.002600013), (-0.012887034, -0.9999135, 0.002600013), (-0.012887034, -0.9999135, 0.002600013), (-0.030910663, 0.99472106, 0.09785036), (-0.030910663, 0.99472106, 0.09785036), (-0.030910663, 0.99472106, 0.09785036), (0.045926474, 0.9989249, 0.006306768), (0.045926474, 0.9989249, 0.006306768), (0.045926474, 0.9989249, 0.006306768), (-0.022728568, 0.24705723, -0.9687343), (-0.022728568, 0.24705723, -0.9687343), (-0.022728568, 0.24705723, -0.9687343), (0.1542938, -0.08803384, -0.9840953), (0.1542938, -0.08803384, -0.9840953), (0.1542938, -0.08803384, -0.9840953), (0.024615727, -0.22149394, 0.974851), (0.024615727, -0.22149394, 0.974851), (0.024615727, -0.22149394, 0.974851), (-0.13682567, 0.16451477, 0.9768386), (-0.13682567, 0.16451477, 0.9768386), (-0.13682567, 0.16451477, 0.9768386)] (
+                interpolation = "faceVarying"
+            )
+            uniform token physics:approximation = "convexHull"
+            point3f[] points = [(-0.09959062, -0.056371152, -0.10223478), (-0.124576785, -0.055549894, 0.08976051), (-0.09871631, 0.056204524, -0.07354501), (-0.13879606, 0.040684994, 0.071561374), (0.13635918, -0.06011401, -0.064905986), (0.14202842, -0.059005488, 0.08224339), (0.098330125, 0.04718884, -0.08046742), (0.11646318, 0.045174353, 0.106559426)]
+            color3f[] primvars:displayColor = [(0.66, 0.63, 0.57)]
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:rotateXYZ = (18.668264, -15.06983, 184.22598)
+            double3 xformOp:translate = (14.21359687878708, 3.966278046981432, 0.07472147046391965)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
         }
     }

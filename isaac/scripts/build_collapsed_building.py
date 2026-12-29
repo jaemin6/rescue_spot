@@ -31,6 +31,11 @@ CEIL = F2 - SLAB  # 1층 천장 높이
 T_OUT, T_IN = 0.2, 0.15  # 벽 두께
 COLUMN = 0.34  # 기둥 굵기
 
+# 무너진 1층 내벽: (시작, 끝, 구멍 아래 높이, 구멍 위 높이).
+# 시작과 끝을 바꾸면 rescue_hazard/hazard_model.py의 is_wall()도 같이 바꾼다.
+HOLE_Y = [(11.5, 11.8, 0, 1.3), (11.8, 12.3, 0, 1.95), (12.3, 12.7, 0, 1.75), (12.7, 13.0, 0.3, 1.45)]  # y = 1.5 벽
+HOLE_X = [(3.0, 3.3, 0.9, CEIL), (3.3, 3.8, 0.45, CEIL), (3.8, 4.2, 0.7, CEIL)]  # x = 14 벽
+
 # 무너져 내린 2층 바닥판 (경사로 역할)
 RAMP_X0, RAMP_X1, RAMP_Y0, RAMP_Y1 = 8.0, 18.5, -5.85, -3.2
 # 계단 (16단, 한 단 0.175m)
@@ -219,8 +224,9 @@ def structure(b):
     b.wall("Floor1", (X0, Y0), (X1, Y0), 0, CEIL, T_OUT, "brick", win(5.2, 10.5, 19.5))
     b.wall("Floor1", (X0, Y1), (X1, Y1), 0, CEIL, T_OUT, "brick", win(5.6, 15.4, 19.0))
     # 1층 내벽
-    b.wall("Floor1", (X0, 1.5), (X1, 1.5), 0, CEIL, T_IN, "plaster", [(5.9, 7.5, 0, 2.2), (16.9, 18.5, 0, 2.2)])
-    b.wall("Floor1", (14.0, 1.5), (14.0, Y1), 0, CEIL, T_IN, "plaster")
+    b.wall("Floor1", (X0, 1.5), (X1, 1.5), 0, CEIL, T_IN, "plaster",
+           [(5.9, 7.5, 0, 2.2), (16.9, 18.5, 0, 2.2)] + HOLE_Y)
+    b.wall("Floor1", (14.0, 1.5), (14.0, Y1), 0, CEIL, T_IN, "plaster", HOLE_X)
     b.wall("Floor1", (X0, -1.5), (X1, -1.5), 0, CEIL, T_IN, "plaster",
            [(X0 + 0.3, 7.6, 0, CEIL), (14.8, 17.2, 0, CEIL)], broken=(0.7, 2.4))
     # 멀쩡한 기둥. y = -1.5 줄의 기둥은 damaged_columns()에서 만든다.
@@ -341,7 +347,7 @@ def rubble(b):
 
     # 기울어진 판과 쓰러진 보
     b.solid("Rubble1", (19.9, -2.2, 0.75), (1.6, 0.12, 1.7), (32, 0, 0), "slab")
-    b.solid("Rubble1", (12.4, 1.15, 0.8), (1.8, 0.1, 1.7), (-20, 0, 0), "plaster")
+    b.solid("Rubble1", (15.6, 1.15, 0.8), (1.8, 0.1, 1.7), (-20, 0, 0), "plaster")
     b.solid("Rubble2", (10.6, -2.25, F2 + 0.65), (2.4, 0.15, 1.7), (38, 0, 0), "slab")
     b.solid("Rubble2", (18.3, 1.95, F2 + 0.7), (2.0, 0.12, 1.5), (-25, 0, 0), "plaster")
     b.solid("Rubble1", (15.2, 2.6, 0.6), (2.2, 0.22, 0.22), (0, 24, 35), "wood")
@@ -418,6 +424,20 @@ def fallen_ceiling(b):
         b.chunk("Ceiling", (r.uniform(19.6, 21.5), r.uniform(-0.9, 1.1), 0.08), size, "slab")
 
 
+def broken_walls(b):
+    """무너진 1층 내벽 둘레의 잔해. 벽의 구멍은 structure()에서 HOLE_Y, HOLE_X로 뚫는다."""
+    r = b.rng
+    # 구멍 아래에 넘어진 벽 조각
+    b.solid("BrokenWalls", (12.2, 1.0, 0.12), (1.1, 0.7, 0.1), (8, -4, 12), "plaster")
+    b.solid("BrokenWalls", (14.45, 3.5, 0.2), (0.6, 0.9, 0.1), (0, 25, 8), "plaster")
+    # (x 범위, y 범위, 개수)
+    for xs, ys, n in [((11.3, 13.2), (0.75, 1.35), 12), ((11.4, 13.2), (1.65, 1.95), 8),
+                      ((13.7, 13.85), (3.1, 3.9), 5), ((14.2, 14.7), (2.9, 4.2), 10)]:
+        for _ in range(n):
+            size = [r.uniform(0.12, 0.35) for _ in range(3)]
+            b.chunk("BrokenWalls", (r.uniform(*xs), r.uniform(*ys), size[2] * 0.35), size, r.choice(["plaster", "plaster", "brick"]))
+
+
 def furniture(b):
     def table(x, y, z):
         b.box("Furniture", (x - 0.6, y - 0.35, z + 0.7), (x + 0.6, y + 0.35, z + 0.75), "wood")
@@ -483,6 +503,7 @@ def main():
     # 난수를 쓰는 추가 구조물은 마지막에 차례로 둔다. 앞의 잔해 배치가 바뀌지 않는다.
     damaged_columns(b)
     fallen_ceiling(b)
+    broken_walls(b)
     b.stage.GetRootLayer().Save()
 
     info = {
