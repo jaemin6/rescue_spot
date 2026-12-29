@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'hazard_sensor = rescue_hazard.hazard_sensor_node:main',
         ],
     },
 )
