@@ -93,6 +93,13 @@ class SensorLag:
 - **함정:** odom의 원점은 로봇의 시작 위치다. 맵 좌표로 바꾸려면 `collapsed_building.json`의 `starts` 값을 더한다. 입구에서 시작하면 x, y가 0이라 잘못 짜도 티가 나지 않고, `--start floor2`에서 틀어진다.
 - **층:** 과제 2의 거리는 1층 전용이다. 우선 로봇과 위험원의 층이 다르면 0 ppm, 주변 온도로 둔다.
 
+실행 (`colcon build`와 `source install/setup.bash`를 한 뒤):
+
+```bash
+ros2 run rescue_hazard hazard_sensor --ros-args --params-file ~/rescue_spot/ros2_ws/src/rescue_hazard/config/hazards.yaml
+# --start floor2로 시작했다면 뒤에 추가: -p start:="[11.0, -0.3, 3.6]"
+```
+
 확인: `ros2 topic echo /hazard/gas_ppm`, `ros2 run rqt_plot rqt_plot /hazard/gas_ppm/data`
 
 ## 과제 5. 경보와 위치 추정

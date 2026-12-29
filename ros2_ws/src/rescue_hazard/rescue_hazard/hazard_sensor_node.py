@@ -1,7 +1,9 @@
 import math
 
 import rclpy
+from rclpy.exceptions import ParameterUninitializedException
 from rclpy.node import Node
+from rclpy.parameter import Parameter
 from nav_msgs.msg import Odometry
 from sensor_msgs.msg import Temperature
 from std_msgs.msg import Float32
@@ -10,21 +12,7 @@ from rescue_hazard.hazard_model import (
     SensorLag, distance_map, fire_temperature, gas_ppm, is_visible,
     world_to_grid)
 
-# 위험원 위치 (맵 좌표)와 세기. 둘 다 1층에 있다.
-# 4-4에서 config/hazards.yaml로 옮길 예정
-GAS_POSITION = (12.5, 3.0, 0.3)
-GAS_PPM_AT_1M = 8000.0
-GAS_SPREAD = 4.0
-
-FIRE_POSITION = (20.4, -4.4, 0.3)
-FIRE_RISE_AT_1M = 60.0
-
-AMBIENT = 20.0    # 주변 온도 (°C)
 FLOOR2_Z = 2.8    # 2층 바닥 높이 (m)
-
-# 센서 반응 시간 (초). 이 시간이 지나면 차이의 63%를 따라잡는다
-GAS_TAU = 10.0
-TEMPERATURE_TAU = 5.0
 
 
 class HazardSensorNode(Node):
@@ -39,8 +27,29 @@ class HazardSensorNode(Node):
         self.declare_parameter("start", [0.0, 0.0, 0.8])
         self.start = self.get_parameter("start").value
 
+        # 위험원 정보는 config/hazards.yaml에서 읽는다
+        number = Parameter.Type.DOUBLE
+        numbers = Parameter.Type.DOUBLE_ARRAY
+
+        self.ambient = self.load("ambient", number)
+
+        self.gas_position = self.load("gas.position", numbers)
+        self.gas_ppm_at_1m = self.load("gas.ppm_at_1m", number)
+        self.gas_spread = self.load("gas.spread", number)
+        self.gas_tau = self.load("gas.tau", number)
+
+        self.fire_position = self.load("fire.position", numbers)
+        self.fire_rise_at_1m = self.load("fire.rise_at_1m", number)
+        self.fire_tau = self.load("fire.tau", number)
+
+        # 거리 계산이 1층 전용이므로 2층 위험원은 막는다
+        for position in (self.gas_position, self.fire_position):
+            if len(position) != 3 or position[2] >= FLOOR2_Z:
+                raise SystemExit(
+                    f"위험원 위치는 1층의 [x, y, z]여야 합니다: {list(position)}")
+
         # 누출점에서 모든 칸까지의 거리. 느리므로 시작할 때 한 번만 계산
-        self.gas_distance = distance_map(GAS_POSITION)
+        self.gas_distance = distance_map(self.gas_position)
 
         self.reset_sensors()
 
@@ -52,13 +61,27 @@ class HazardSensorNode(Node):
         self.create_subscription(
             Odometry, "/ground_truth/odom", self.on_odom, 10)
 
+    def load(self, name, value_type):
+        """
+        설정 파일의 값을 읽는다. 값이 없으면 안내하고 끝낸다
+        """
+
+        self.declare_parameter(name, value_type)
+
+        try:
+            return self.get_parameter(name).value
+        except ParameterUninitializedException:
+            raise SystemExit(
+                f"설정값 {name}이(가) 없습니다. "
+                "--params-file로 config/hazards.yaml을 지정하세요.")
+
     def reset_sensors(self):
         """
         센서를 처음 상태(가스 없음, 주변 온도)로 되돌린다
         """
 
-        self.gas_sensor = SensorLag(GAS_TAU, 0.0)
-        self.temperature_sensor = SensorLag(TEMPERATURE_TAU, AMBIENT)
+        self.gas_sensor = SensorLag(self.gas_tau, 0.0)
+        self.temperature_sensor = SensorLag(self.fire_tau, self.ambient)
         self.last_time = None   # 이전 메시지의 시각 (초)
 
     def elapsed(self, stamp):
@@ -85,22 +108,24 @@ class HazardSensorNode(Node):
 
         # 2층이면 1층 위험원의 영향을 받지 않는다
         if z >= FLOOR2_Z:
-            return 0.0, AMBIENT
+            return 0.0, self.ambient
 
         # 건물 밖이면 격자 번호를 구할 수 없다
         try:
             gx, gy = world_to_grid(x, y)
         except ValueError:
-            return 0.0, AMBIENT
+            return 0.0, self.ambient
 
         # 가스는 벽을 돌아서 퍼진다
-        gas = gas_ppm(self.gas_distance[gy][gx], GAS_PPM_AT_1M, GAS_SPREAD)
+        gas = gas_ppm(
+            self.gas_distance[gy][gx], self.gas_ppm_at_1m, self.gas_spread)
 
         # 복사열은 직선으로만 전달되므로 벽에 가리면 주변 온도
-        temperature = AMBIENT
-        if is_visible((x, y), FIRE_POSITION[:2]):
-            distance = math.dist((x, y, z), FIRE_POSITION)
-            temperature = fire_temperature(distance, FIRE_RISE_AT_1M, AMBIENT)
+        temperature = self.ambient
+        if is_visible((x, y), self.fire_position[:2]):
+            distance = math.dist((x, y, z), self.fire_position)
+            temperature = fire_temperature(
+                distance, self.fire_rise_at_1m, self.ambient)
 
         return gas, temperature
 
