@@ -1,0 +1,8 @@
+# 경보 노드의 기준값. 숫자는 모두 소수점까지 쓴다
+
+hazard_alarm:
+  ros__parameters:
+    use_sim_time: true   # 시뮬레이션 시각(/clock)으로 시간을 잰다
+    suspect: 1000.0      # 의심 기준 (PPM). 넘으면 멈춰서 잰다
+    alarm: 2500.0        # 경보 기준 (PPM). 메탄 폭발 하한의 5%
+    wait: 30.0           # 멈춰서 기다리는 시간 (초)

@@ -10,7 +10,7 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
-        ('share/' + package_name + '/config', ['config/hazards.yaml']),
+        ('share/' + package_name + '/config', ['config/hazards.yaml', 'config/alarm.yaml']),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -26,6 +26,7 @@ setup(
     entry_points={
         'console_scripts': [
             'hazard_sensor = rescue_hazard.hazard_sensor_node:main',
+            'hazard_alarm = rescue_hazard.alarm_node:main',
         ],
     },
 )

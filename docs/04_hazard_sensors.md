@@ -115,6 +115,16 @@ ros2 run rescue_hazard hazard_sensor --ros-args --params-file ~/rescue_spot/ros2
 
 위의 5000 ppm은 메탄 폭발 하한의 10%로 잡은 예시다.
 
+### 경보 노드 (멈춰서 재기)
+
+`/hazard/gas_ppm`이 의심 기준을 넘으면 멈춰서 재고, 경보 기준을 넘으면 경보를 낸다. 기준값은 `config/alarm.yaml`에 있다.
+
+- 발행: `/hazard/state` (`std_msgs/String`: NORMAL, CHECKING, ALARM), `/hazard/stop` (`std_msgs/Bool`: 재는 동안 true)
+
+```bash
+ros2 run rescue_hazard hazard_alarm --ros-args --params-file ~/rescue_spot/ros2_ws/src/rescue_hazard/config/alarm.yaml
+```
+
 ## 직접 정할 것
 
 - 위험원 위치. 예시는 가스 (12.5, 3.0, 0.3), 화재 (20.4, -4.4, 0.3)이고 모두 1층이다.
