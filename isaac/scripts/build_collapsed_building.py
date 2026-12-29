@@ -388,6 +388,36 @@ def damaged_columns(b):
             b.chunk("Columns", (cx + r.uniform(-0.35, 0.35), cy + r.uniform(-0.3, 0.3), size[2] * 0.35), size)
 
 
+def fallen_ceiling(b):
+    """1층 복도 동쪽 끝에 비스듬히 걸린 천장판. 2층 바닥은 걸어 다녀야 하므로 뚫지 않는다."""
+    r = b.rng
+    hinge_x, hinge_z, thick = 19.2, CEIL - 0.06, 0.1  # 아직 천장에 붙어 있는 쪽
+
+    def rebar(x, y, z):
+        """(x, y, z)에서 휘어져 늘어진 철근."""
+        middle = (x + r.uniform(-0.12, 0.12), y + r.uniform(-0.1, 0.1), z - r.uniform(0.15, 0.3))
+        end = (middle[0] + r.uniform(-0.2, 0.2), middle[1] + r.uniform(-0.15, 0.15), middle[2] - r.uniform(0.1, 0.3))
+        b.capsule("Ceiling", (x, y, z), middle, 0.012, "steel")
+        b.capsule("Ceiling", middle, end, 0.012, "steel")
+
+    # 세 갈래로 갈라진 판: y 시작, y 끝, 길이, 아래로 꺾인 각도[도]
+    for y0, y1, length, pitch in [(-0.95, -0.27, 2.9, 38), (-0.24, 0.42, 2.2, 33), (0.45, 1.15, 2.8, 36)]:
+        p, y = math.radians(pitch), (y0 + y1) / 2
+        along = (math.cos(p), -math.sin(p))
+        center = (hinge_x + along[0] * length / 2, y, hinge_z + along[1] * length / 2)
+        b.solid("Ceiling", center, (length, y1 - y0, thick), (0, pitch, 0), "slab")
+        # 판의 부러진 끝에서 늘어진 철근
+        for dy in (-0.2, 0.0, 0.2):
+            rebar(hinge_x + along[0] * length, y + dy, hinge_z + along[1] * length)
+    # 천장의 찢어진 자리에서 늘어진 철근
+    for _ in range(12):
+        rebar(r.uniform(19.5, 21.6), r.uniform(-1.0, 1.2), CEIL - 0.02)
+    # 바닥에 떨어진 천장 조각
+    for _ in range(8):
+        size = (r.uniform(0.2, 0.5), r.uniform(0.2, 0.4), r.uniform(0.08, 0.14))
+        b.chunk("Ceiling", (r.uniform(19.6, 21.5), r.uniform(-0.9, 1.1), 0.08), size, "slab")
+
+
 def furniture(b):
     def table(x, y, z):
         b.box("Furniture", (x - 0.6, y - 0.35, z + 0.7), (x + 0.6, y + 0.35, z + 0.75), "wood")
@@ -450,7 +480,9 @@ def main():
     for name, floor, x, y, yaw, _ in VICTIMS:
         victim(b, name, floor, x, y, yaw)
     lights(b)
-    damaged_columns(b)  # 난수를 쓰므로 마지막에 둔다. 앞의 잔해 배치가 바뀌지 않는다.
+    # 난수를 쓰는 추가 구조물은 마지막에 차례로 둔다. 앞의 잔해 배치가 바뀌지 않는다.
+    damaged_columns(b)
+    fallen_ceiling(b)
     b.stage.GetRootLayer().Save()
 
     info = {
