@@ -101,8 +101,66 @@ def grid_to_world(gx, gy):
 
 
 # ==========================================
-# 6. 테스트
+# 6. 벽 판별
 # ==========================================
+
+# 벽 두께 (m)
+WALL_THICKNESS = 0.15
+
+
+def is_wall(x, y):
+    """
+    실제 좌표 (x, y)가 벽 안에 있으면 True 반환
+    """
+
+    # 가로벽: y = 1.5
+    if abs(y - 1.5) <= WALL_THICKNESS / 2:
+
+        # 문 위치 확인
+        door1 = 5.9 <= x <= 7.5
+        door2 = 16.9 <= x <= 18.5
+
+        # 문이 아닌 구간은 벽
+        if not door1 and not door2:
+            return True
+
+    # 세로벽: x = 14.0, y가 1.5 이상인 구간
+    if (abs(x - 14.0) <= WALL_THICKNESS / 2
+            and y >= 1.5):
+        return True
+
+    return False
+
+# ==========================================
+# 7. 벽 격자 생성
+# ==========================================
+
+def build_blocked():
+    """
+    건물 전체를 격자로 나누고,
+    벽에 해당하는 칸을 True로 표시
+    """
+
+    blocked = []
+
+    # Y 방향으로 한 줄씩 순회
+    for gy in range(GRID_HEIGHT):
+
+        row = []
+
+        # X 방향으로 한 칸씩 순회
+        for gx in range(GRID_WIDTH):
+
+            # 격자 중심의 실제 좌표 계산
+            x, y = grid_to_world(gx, gy)
+
+            # 벽인지 확인하고 결과 저장
+            row.append(is_wall(x, y))
+
+        # 완성된 한 줄을 전체 배열에 추가
+        blocked.append(row)
+
+    return blocked
 
 if __name__ == "__main__":
 
