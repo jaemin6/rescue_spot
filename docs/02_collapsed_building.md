@@ -20,6 +20,8 @@ cd ~/rescue_spot/isaac/scripts
 ./run_spot_lidar.sh --env collapsed --demo ramp --follow-cam
 ```
 
+먼지 효과를 끄려면 `--no-dust`를 붙인다. 먼지는 화면에만 보이고 LiDAR 점에는 나타나지 않는다.
+
 `--follow-cam`을 빼면 화면을 마우스로 자유롭게 움직일 수 있다. RViz는 1단계와 같다.
 
 ## 건물

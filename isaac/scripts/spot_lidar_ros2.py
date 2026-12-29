@@ -30,6 +30,7 @@ parser.add_argument("--demo", nargs="?", const="auto", choices=["auto", "square"
                     help="/cmd_vel 대신 자동 보행. ramp는 무너진 바닥판으로 2층에 올라가는 실험")
 parser.add_argument("--follow-cam", action="store_true", help="화면이 Spot을 뒤에서 따라감")
 parser.add_argument("--no-gt-tf", action="store_true", help="정답 odom->base_link TF를 끔 (SLAM이 발행할 때)")
+parser.add_argument("--no-dust", action="store_true", help="collapsed 맵의 먼지(안개) 효과를 끔")
 parser.add_argument("--headless", action="store_true")
 args, _ = parser.parse_known_args()
 
@@ -57,6 +58,7 @@ simulation_app = SimulationApp({"headless": args.headless})
 
 import sys
 
+import carb
 import numpy as np
 import omni.graph.core as og
 import omni.kit.commands
@@ -137,6 +139,20 @@ def add_headlight(stage, body_path):
     xform = UsdGeom.XformCommonAPI(light)
     xform.SetTranslate(Gf.Vec3d(0.5, 0, 0.05))
     xform.SetRotate(Gf.Vec3f(0, -85, 0))
+
+
+def add_dust():
+    """먼지로 뿌연 공기. 렌더러의 안개 효과라서 화면에만 보이고 LiDAR 점에는 영향이 없다."""
+    settings = carb.settings.get_settings()
+    fog = "/rtx/fog/"
+    settings.set(fog + "enabled", True)
+    settings.set(fog + "fogDistanceBased/enabled", True)  # 멀수록 뿌옇게
+    settings.set(fog + "fogColor", [0.45, 0.42, 0.37])
+    settings.set(fog + "fogColorIntensity", 20.0)  # 먼지의 밝기
+    settings.set(fog + "fogStartDist", 0.0)
+    settings.set(fog + "fogEndDist", 15.0)  # 이 거리에서 가장 짙다 [m]
+    settings.set(fog + "fogDistanceDensity", 0.3)  # 짙은 정도 (0~1)
+    settings.set(fog + "fogHeightDensity", 0.0)  # 높이에 따른 안개는 쓰지 않는다
 
 
 def build_ros_graph(body_path, lidar_path):
@@ -277,6 +293,8 @@ if body is None:
 lidar = add_lidar(stage, body)
 if building:
     add_headlight(stage, body)
+    if not args.no_dust:
+        add_dust()
 build_ros_graph(body, lidar)
 
 command = np.zeros(3)
