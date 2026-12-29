@@ -421,6 +421,61 @@ def pit_edge(b):
         tooth(x, x + width, PIT_Y1 - r.uniform(0.03, 0.25), PIT_Y1)
 
 
+def broken_slab(b, center, length, width, rot):
+    """양쪽 끝이 들쭉날쭉하게 부러진 바닥판 조각. 회전하기 전에는 길이가 x, 폭이 y 방향이다."""
+    n = max(2, round(width / 0.25))
+    points, faces = [], []
+    for i in range(n + 1):
+        y = width * (i / n - 0.5)
+        x0 = -length / 2 + b.rng.uniform(0, 0.25)
+        x1 = length / 2 - b.rng.uniform(0, 0.25)
+        points += [(x0, y, -SLAB / 2), (x1, y, -SLAB / 2), (x1, y, SLAB / 2), (x0, y, SLAB / 2)]
+    for i in range(n):
+        p, q = 4 * i, 4 * (i + 1)
+        faces += [(p, q, q + 1, p + 1), (p + 3, p + 2, q + 2, q + 3), (p + 1, q + 1, q + 2, p + 2), (p, p + 3, q + 3, q)]
+    e = 4 * n
+    faces += [(0, 1, 2, 3), (e + 3, e + 2, e + 1, e)]
+    b.mesh("FallenSlab", points, faces, "slab", "none", center, rot)
+
+
+def fallen_slab(b):
+    """2층 구멍(PIT)에서 떨어져 1층에 겹쳐 쌓인 바닥판 조각과 철근."""
+    r = b.rng
+
+    def hanging(x, z, y, length, width, pitch):
+        """위쪽 끝이 (x, y, z)에 걸리고 동쪽으로 pitch도 꺾여 내려간 조각. 아래쪽 끝의 (x, z)를 돌려준다."""
+        p = math.radians(pitch)
+        dx, dz = length * math.cos(p), -length * math.sin(p)
+        broken_slab(b, (x + dx / 2, y, z + dz / 2), length, width, (0, pitch, 0))
+        return x + dx, z + dz
+
+    def rebar(start, end):
+        """start에서 end까지 가운데가 처진 철근."""
+        middle = [(u + v) / 2 + r.uniform(-0.06, 0.06) for u, v in zip(start, end)]
+        middle[2] -= r.uniform(0.08, 0.2)
+        b.capsule("FallenSlab", start, middle, 0.012, "steel")
+        b.capsule("FallenSlab", middle, end, 0.012, "steel")
+
+    # 가장 큰 조각: 2층 가장자리에 걸린 채 1층 잔해 위까지 내려앉았다.
+    hanging(19.0, F2 - 0.22, -0.4, 3.2, 1.5, 45)
+    # 북쪽 조각은 가운데가 부러져 위쪽은 매달리고 아래쪽은 바닥에 떨어졌다.
+    low_x, low_z = hanging(19.1, F2 - 0.2, 0.85, 1.2, 0.85, 68)
+    broken_slab(b, (20.5, 0.8, 0.45), 2.0, 0.9, (6, 14, -8))
+    # 큰 조각 위에 포개진 조각
+    broken_slab(b, (21.0, -0.5, 0.92), 0.9, 0.8, (0, 38, 12))
+
+    # 2층 가장자리와 조각을 아직 잇고 있는 철근
+    for y in (-0.95, -0.6, -0.2, 0.15, 0.6, 1.05):
+        rebar((PIT_X0 + 0.05, y, CEIL + 0.1), (19.3, y + r.uniform(-0.08, 0.08), CEIL - r.uniform(0.25, 0.4)))
+    # 부러진 끝에서 튀어나온 철근
+    for y in (0.6, 0.85, 1.1):
+        rebar((low_x - 0.08, y, low_z + 0.2), (low_x + r.uniform(0.05, 0.3), y + r.uniform(-0.1, 0.1), low_z - r.uniform(0.15, 0.35)))
+    # 남쪽 가장자리에서 늘어진 철근
+    for i in range(6):
+        x = 19.6 + i * 0.38
+        rebar((x, PIT_Y0 - 0.02, CEIL + 0.1), (x + r.uniform(-0.15, 0.15), PIT_Y0 + r.uniform(0.35, 0.5), CEIL - r.uniform(0.1, 0.4)))
+
+
 def broken_walls(b):
     """무너진 1층 내벽 둘레의 잔해. 벽의 구멍은 structure()에서 HOLE_Y, HOLE_X로 뚫는다."""
     r = b.rng
@@ -502,6 +557,7 @@ def main():
     damaged_columns(b)
     pit_edge(b)
     broken_walls(b)
+    fallen_slab(b)
     b.stage.GetRootLayer().Save()
 
     info = {
