@@ -120,6 +120,7 @@ ros2 run rescue_hazard hazard_sensor --ros-args --params-file ~/rescue_spot/ros2
 `/hazard/gas_ppm`이 의심 기준을 넘으면 멈춰서 재고, 경보 기준을 넘으면 경보를 낸다. 기준값은 `config/alarm.yaml`에 있다.
 
 - 발행: `/hazard/state` (`std_msgs/String`: NORMAL, CHECKING, ALARM), `/hazard/stop` (`std_msgs/Bool`: 재는 동안 true)
+- `spot_lidar_ros2.py`가 `/hazard/stop`을 받아 true인 동안 Spot을 세운다. 자동 보행과 `/cmd_vel` 조종에 모두 적용된다.
 
 ```bash
 ros2 run rescue_hazard hazard_alarm --ros-args --params-file ~/rescue_spot/ros2_ws/src/rescue_hazard/config/alarm.yaml

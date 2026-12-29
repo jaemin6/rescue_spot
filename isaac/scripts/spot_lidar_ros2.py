@@ -3,7 +3,7 @@
 실행은 같은 폴더의 run_spot_lidar.sh 로 합니다.
 
 발행: /points (PointCloud2, lidar_link), /ground_truth/odom, /tf, /clock
-구독: /cmd_vel (Twist: linear.x, linear.y, angular.z)
+구독: /cmd_vel (Twist: linear.x, linear.y, angular.z), /hazard/stop (Bool: true인 동안 정지)
 TF  : odom -> base_link -> lidar_link
 
 --env collapsed 는 무너진 2층 건물이다. --demo를 붙이면 1층 경로를 따라 걷는다.
@@ -134,6 +134,7 @@ def build_ros_graph(body_path, lidar_path):
         ("Context", ros + "ROS2Context"),
         ("Clock", ros + "ROS2PublishClock"),
         ("Twist", ros + "ROS2SubscribeTwist"),
+        ("Stop", ros + "ROS2Subscriber"),
         ("Odom", core + "IsaacComputeOdometry"),
         ("PubOdom", ros + "ROS2PublishOdometry"),
         ("TfLidar", ros + "ROS2PublishRawTransformTree"),
@@ -144,6 +145,7 @@ def build_ros_graph(body_path, lidar_path):
     connect = [
         ("Tick.outputs:tick", "Clock.inputs:execIn"),
         ("Tick.outputs:tick", "Twist.inputs:execIn"),
+        ("Tick.outputs:tick", "Stop.inputs:execIn"),
         ("Tick.outputs:tick", "Odom.inputs:execIn"),
         ("Odom.outputs:execOut", "PubOdom.inputs:execIn"),
         ("Tick.outputs:tick", "TfLidar.inputs:execIn"),
@@ -158,6 +160,9 @@ def build_ros_graph(body_path, lidar_path):
     ]
     values = [
         ("Twist.inputs:topicName", "cmd_vel"),
+        ("Stop.inputs:messagePackage", "std_msgs"),
+        ("Stop.inputs:messageName", "Bool"),
+        ("Stop.inputs:topicName", "hazard/stop"),
         ("Odom.inputs:chassisPrim", [usdrt.Sdf.Path(body_path)]),
         ("PubOdom.inputs:topicName", "ground_truth/odom"),
         ("PubOdom.inputs:odomFrameId", "odom"),
@@ -175,7 +180,7 @@ def build_ros_graph(body_path, lidar_path):
         ("Lidar.inputs:fullScan", False),
     ]
     stamped = ["Clock", "PubOdom", "TfLidar"]
-    with_context = ["Clock", "Twist", "PubOdom", "TfLidar", "Lidar"]
+    with_context = ["Clock", "Twist", "Stop", "PubOdom", "TfLidar", "Lidar"]
 
     if not args.no_gt_tf:
         nodes.append(("TfOdom", ros + "ROS2PublishRawTransformTree"))
@@ -201,6 +206,15 @@ def read_cmd_vel():
     linear = og.Controller.get(og.Controller.attribute(f"{GRAPH_PATH}/Twist.outputs:linearVelocity"))
     angular = og.Controller.get(og.Controller.attribute(f"{GRAPH_PATH}/Twist.outputs:angularVelocity"))
     return np.array([linear[0], linear[1], angular[2]], dtype=float)
+
+
+def read_stop():
+    """경보 노드의 정지 신호. 신호를 받은 적이 없으면 False."""
+    node = og.Controller.node(f"{GRAPH_PATH}/Stop")
+    # 출력 칸은 노드가 메시지 타입(Bool)을 읽은 뒤에 생긴다.
+    if not node.get_attribute_exists("outputs:data"):
+        return False
+    return bool(og.Controller.get(node.get_attribute("outputs:data")))
 
 
 def demo_command(t):
@@ -272,6 +286,7 @@ print(f"[rescue_spot] 준비 완료: body={body}, lidar={lidar} ({args.lidar})",
 walk_time = 0.0
 route_index = 0
 fallen = False
+stopped = False
 camera_yaw = None
 while simulation_app.is_running():
     world.step(render=True)
@@ -284,8 +299,13 @@ while simulation_app.is_running():
         continue
 
     position, q = spot.robot.get_world_pose()
-    walk_time += 1 / RENDER_HZ
-    if walk_time < 2.0:  # 착지 후 자세가 안정될 때까지 정지
+    stop = read_stop()
+    if stop != stopped:
+        print("[rescue_spot] 정지 신호: 멈춰서 측정합니다." if stop else "[rescue_spot] 정지 해제: 다시 걷습니다.", flush=True)
+    stopped = stop
+    if not stopped:
+        walk_time += 1 / RENDER_HZ
+    if stopped or walk_time < 2.0:  # 정지 신호를 받았거나, 착지 후 자세가 안정될 때까지 정지
         command = np.zeros(3)
     else:
         if args.demo == "square":
