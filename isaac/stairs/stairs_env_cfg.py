@@ -82,7 +82,8 @@ class SpotStairsEnvCfg(SpotFlatEnvCfg):
         command = self.commands.base_velocity
         command.heading_command = True
         command.rel_heading_envs = 0.8   # 나머지 20%는 도는 속도를 직접 받는다
-        command.ranges.lin_vel_x = (-0.5, 1.2)
+        # 승급하려면 20초에 6 m, 곧 0.3 m/s보다 빨리 걸어야 하므로 그보다 느린 명령과 뒤로 걷는 명령은 뺀다
+        command.ranges.lin_vel_x = (0.4, 1.2)
         command.ranges.lin_vel_y = (-0.3, 0.3)
         command.ranges.ang_vel_z = (-1.0, 1.0)
         command.ranges.heading = (-math.pi, math.pi)
