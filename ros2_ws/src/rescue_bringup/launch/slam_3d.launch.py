@@ -8,8 +8,10 @@ from pathlib import Path
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
 
@@ -18,6 +20,16 @@ def generate_launch_description():
     database = Path.home() / ".ros" / "rescue_slam_3d.db"
 
     return LaunchDescription([
+        DeclareLaunchArgument("rviz", default_value="true", description="RViz도 함께 켠다"),
+
+        # RViz를 먼저 켠다. 아래에서 부르는 파일이 rviz 값을 false로 바꾸기 때문이다
+        Node(
+            package="rviz2",
+            executable="rviz2",
+            arguments=["-d", str(share / "rviz" / "slam_3d.rviz")],
+            parameters=[{"use_sim_time": True}],
+            condition=IfCondition(LaunchConfiguration("rviz")),
+        ),
         # 방금 얼마나 움직였는지 구한다 (2D SLAM과 똑같은 것을 쓴다)
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(share / "launch" / "lidar_odometry.launch.py")),

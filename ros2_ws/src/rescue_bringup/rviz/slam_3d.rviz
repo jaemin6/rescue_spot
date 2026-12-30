@@ -1,0 +1,107 @@
+Panels:
+- Class: rviz_common/Displays
+  Name: Displays
+- Class: rviz_common/Views
+  Name: Views
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Class: rviz_default_plugins/Grid
+    Name: Grid
+    Enabled: true
+    Value: true
+    Cell Size: 1
+    Plane Cell Count: 20
+    Reference Frame: base_link
+  - Class: rviz_default_plugins/TF
+    Name: TF
+    Enabled: true
+    Value: true
+    Show Names: false
+    Marker Scale: 1
+  - Class: rviz_default_plugins/PointCloud2
+    Name: 3D map
+    Enabled: true
+    Value: true
+    Topic:
+      Depth: 1
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /cloud_map
+    Style: Flat Squares
+    Size (m): 0.05
+    Color Transformer: AxisColor
+    Axis: Z
+    Autocompute Value Bounds:
+      Value: false
+      Min Value: -0.6
+      Max Value: 2.4
+    Position Transformer: XYZ
+    Use Fixed Frame: true
+    Decay Time: 0
+    Alpha: 1
+  - Class: rviz_default_plugins/Path
+    Name: Path
+    Enabled: true
+    Value: true
+    Topic:
+      Depth: 1
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /mapPath
+    Color: 255; 255; 255
+    Line Style: Billboards
+    Line Width: 0.06
+    Alpha: 1
+  - Class: rviz_default_plugins/Odometry
+    Name: LiDAR odometry
+    Enabled: true
+    Value: true
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /lidar/odom
+    Keep: 200
+    Position Tolerance: 0.1
+    Angle Tolerance: 0.1
+    Shape:
+      Value: Axes
+      Axes Length: 0.2
+      Axes Radius: 0.02
+    Covariance:
+      Value: false
+  Enabled: true
+  Global Options:
+    Background Color: 30; 30; 30
+    Fixed Frame: map
+    Frame Rate: 30
+  Name: root
+  Tools:
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  - Class: rviz_default_plugins/FocusCamera
+  - Class: rviz_default_plugins/Measure
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Current View
+      Distance: 24
+      Pitch: 0.75
+      Yaw: 5.3
+      Target Frame: map
+      Focal Point:
+        X: 11
+        Y: 0
+        Z: 0
+    Saved: null
+Window Geometry:
+  Width: 1400
+  Height: 900
