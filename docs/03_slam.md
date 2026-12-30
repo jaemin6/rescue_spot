@@ -223,3 +223,30 @@ python3 ~/rescue_spot/tests/check_slam.py --start floor2
 - **배운 점:** 계단에서 위치를 잃지 않았고, 갑자기 틀어지는 곳도 없었다. 오차는 걸을수록 조금씩 쌓인다.
 - **헤맨 것:** 처음에 3개를 동시에 돌리니 스캔의 약 30%를 놓쳤고 결과도 매번 달랐다. 녹화가 실제보다 2.8배 빠르게 되어 있어 `-r 0.5`도 실제보다 1.4배 빠르다. 이 녹화는 `-r 0.25`로 재생하는 것이 좋다.
 - **아직 모르는 것:** 최대 오차 21 cm가 난 순간의 원인은 따로 보지 않았다.
+
+### 녹화를 GIF로
+
+![입구에서 2층까지 걸으며 쌓은 LiDAR 점](images/walk_upstairs.gif)
+
+LiDAR 점을 LiDAR가 추정한 위치에 쌓은 것이다. 흰 점은 지금 스캔, 주황 선은 Spot이 걸은 길이다. 낮은 곳은 파랑, 높은 곳은 노랑이다. 안이 보이도록 천장과 앞쪽 벽은 그리지 않았다.
+
+```bash
+# 터미널 1: 위치 추정
+source ~/rescue_spot/ros2_ws/install/setup.bash
+ros2 launch rescue_bringup lidar_odometry.launch.py rviz:=false
+
+# 터미널 2: 채점하며 추정 위치를 저장
+source /opt/ros/humble/setup.bash
+python3 ~/rescue_spot/tests/check_slam.py --save-odom /tmp/upstairs.npy
+
+# 터미널 3: 재생
+source /opt/ros/humble/setup.bash
+ros2 bag play ~/rescue_spot/data/bags/upstairs -r 0.25 --start-offset 0.7
+
+# 끝나면 GIF 만들기 (약 20초)
+python3 ~/rescue_spot/isaac/scripts/bag_to_gif.py ~/rescue_spot/data/bags/upstairs /tmp/upstairs.npy walk.gif
+```
+
+- **틀린 것 (`make gif from recorded lidar points`):** 처음 만든 GIF에서는 Spot이 2.8 m가 아니라 2.3~2.4 m만 오른 것으로 나왔다. 위치 추정이 시작될 때 몸이 2도 기울어 있었는데, LiDAR 위치 추정은 그때의 몸을 수평으로 여긴다. 그래서 건물 전체가 2도 기울었다.
+- **고침 (`level gif with starting pose`):** 출발할 때의 위치와 자세만 정답에 맞췄다. 오른 높이가 2.7 m가 됐다.
+- **배운 점:** `check_slam.py`는 출발 자세를 정답에 맞추고 재므로 이 기울기가 점수에 나타나지 않는다. 3D 지도도 같은 이유로 기울 수 있다. 실제 로봇에서는 정답 대신 몸의 기울기를 재는 센서(IMU)로 맞춰야 한다.

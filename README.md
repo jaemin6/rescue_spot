@@ -4,6 +4,10 @@
 
 ![무너진 건물 맵](docs/images/collapsed_building.png)
 
+![입구에서 2층까지 걸으며 LiDAR로 그린 건물](docs/images/walk_upstairs.gif)
+
+*Spot이 직접 학습한 걸음으로 계단을 오르며 LiDAR로 건물을 그린다. 점은 LiDAR가 추정한 위치에 놓았다.*
+
 ## 진행 상황
 
 | 단계 | 내용 | 상태 |
