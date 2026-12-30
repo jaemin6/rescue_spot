@@ -158,6 +158,20 @@ def check_position(node, start):
     return match_start(truth, *methods[-1][1:])[1]
 
 
+def print_tilt(points, world):
+    """1층 바닥이 지도에서 얼마나 기울었는지 잰다. 채점은 출발 자세를 정답에 맞추므로 기울기가 점수에 나타나지 않는다.
+
+    points는 지도 좌표 그대로, world는 같은 점을 정답 좌표로 옮긴 것이다. world는 바닥의 점을 고르는 데만 쓴다.
+    """
+    floor = points[np.abs(world[:, 2]) < 0.1]
+    if len(floor) < 100:
+        return
+    # 바닥 점들에 평면을 맞춘다. 가장 얇은 방향이 평면에 수직인 방향이다
+    normal = np.linalg.svd(floor - floor.mean(axis=0), full_matrices=False)[2][2]
+    tilt = np.degrees(np.arccos(min(abs(normal[2]), 1.0)))
+    print(f"지도의 1층 바닥 기울기 {tilt:.1f}도 (10 m에 {1000 * np.tan(np.radians(tilt)):.0f} cm)")
+
+
 def print_map_error(name, distance):
     near = [100 * (distance < limit).mean() for limit in (0.1, 0.2)]
     print(f"{name:<20}{np.median(distance) * 100:8.1f}{near[0]:9.0f}{near[1]:9.0f}   ({len(distance)}개)")
@@ -180,7 +194,9 @@ def check_map(node, to_truth, start):
 
     # rtabmap은 2D 지도도 함께 내보내므로, 3D 지도가 있으면 그것을 채점한다
     if node.cloud is not None:
-        points = to_truth(read_points_numpy(node.cloud, ("x", "y", "z")).astype(float)) + start
+        raw = read_points_numpy(node.cloud, ("x", "y", "z")).astype(float)
+        points = to_truth(raw) + start
+        print_tilt(raw, points)
         points = points[inside(points)]
         print_map_error("3D 지도 전체", cKDTree(surface).query(points, workers=-1)[0])
         # 2D 지도와 같은 높이만 잘라 같은 크기의 칸으로 만든다
