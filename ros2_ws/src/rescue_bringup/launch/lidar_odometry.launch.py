@@ -27,6 +27,7 @@ def generate_launch_description():
             parameters=[str(share / "config" / "lidar_odometry.yaml")],
             remappings=[
                 ("scan_cloud", "/points"),   # 입력: LiDAR 점
+                ("scan", "/unused_scan"),    # 2D 스캔은 받지 않는다. 2D SLAM의 /scan과 겹치지 않게 한다
                 ("odom", "/lidar/odom"),     # 출력: 추정한 위치
             ],
         ),
