@@ -201,6 +201,7 @@ def check_map(node, to_truth, start):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--start", default="entrance", choices=["entrance", "floor2"], help="녹화를 시작한 곳")
+    parser.add_argument("--save-odom", type=Path, help="LiDAR가 추정한 위치를 저장할 파일 (.npy). bag_to_gif.py에 쓴다")
     args = parser.parse_args()
     starts = json.loads((ROOT / "isaac/worlds/collapsed_building.json").read_text(encoding="utf-8"))["starts"]
 
@@ -214,6 +215,8 @@ def main():
         pass
     start = np.array(starts[args.start][:3])
     to_truth = check_position(node, start)
+    if args.save_odom:
+        np.save(args.save_odom, np.array(node.odom))
     check_map(node, to_truth, start)
     node.destroy_node()
     rclpy.try_shutdown()
