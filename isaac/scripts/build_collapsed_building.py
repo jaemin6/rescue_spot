@@ -506,6 +506,8 @@ def spilled(b):
     for _ in range(34):
         x, y = r.uniform(19.15, 21.65), r.uniform(-1.1, 1.15)
         size = [r.uniform(0.14, 0.5) for _ in range(3)]
+        if x < 20.2 and -1.0 < y < 0.6:  # 책상을 뚫고 나오지 않게 비워 둔다.
+            continue
         near = max(0.0, 1 - math.hypot(x - 20.7, y) / 1.3)
         z = size[2] * 0.35 + near * r.uniform(0, 0.35)
         b.chunk("Spilled", (x, y, z), size, r.choice(["concrete", "slab", "brick", "plaster"]))
