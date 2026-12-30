@@ -358,12 +358,12 @@ def damaged_columns(b):
 
 
 def broken_slab(b, center, length, width, rot):
-    """양쪽 끝이 들쭉날쭉하게 부러진 바닥판 조각. 회전하기 전에는 길이가 x, 폭이 y 방향이다."""
+    """동쪽 끝이 들쭉날쭉하게 부러진 바닥판 조각. 회전하기 전에는 길이가 x, 폭이 y 방향이다."""
     n = max(2, round(width / 0.25))
     points, faces = [], []
     for i in range(n + 1):
         y = width * (i / n - 0.5)
-        x0 = -length / 2 + b.rng.uniform(0, 0.25)
+        x0 = -length / 2
         x1 = length / 2 - b.rng.uniform(0, 0.25)
         points += [(x0, y, -SLAB / 2), (x1, y, -SLAB / 2), (x1, y, SLAB / 2), (x0, y, SLAB / 2)]
     for i in range(n):
@@ -380,12 +380,11 @@ def tilted_floor(b):
     run = X1 - T_OUT / 2 - 0.1 - CRACK_X
     for y0, y1, pitch in [(-5.88, -2.1, TILT + 0.5), (-2.06, 1.4, TILT - 0.5), (1.44, 5.88, TILT)]:
         p = math.radians(pitch)
-        # 윗면이 (CRACK_X, F2)를 지나도록 놓는다. 서쪽 끝은 남은 바닥 밑으로 조금 들어가 틈을 막는다.
-        length = run / math.cos(p) + 0.3
+        # 윗면의 서쪽 끝이 남은 2층 바닥의 끝 (CRACK_X, F2)와 정확히 만나게 놓는다.
+        length = run / math.cos(p)
         along = (math.cos(p), -math.sin(p))
         down = (-math.sin(p) * SLAB / 2, -math.cos(p) * SLAB / 2)
-        middle = length / 2 - 0.3
-        center = (CRACK_X + along[0] * middle + down[0], (y0 + y1) / 2, F2 + along[1] * middle + down[1])
+        center = (CRACK_X + along[0] * length / 2 + down[0], (y0 + y1) / 2, F2 + along[1] * length / 2 + down[1])
         broken_slab(b, center, length, y1 - y0, (0, pitch, 0))
     # 부러진 자리 아래로 휘어져 나온 철근
     for i in range(30):
