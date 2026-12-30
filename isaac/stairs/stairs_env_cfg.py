@@ -6,8 +6,14 @@ Isaac Lab의 Spot 평지 환경을 물려받아 바꿀 것만 적는다.
 import math
 
 import isaaclab.terrains as terrain_gen
+import isaaclab_tasks.manager_based.locomotion.velocity.mdp as mdp
+from isaaclab.managers import ObservationTermCfg, SceneEntityCfg
+from isaaclab.sensors import RayCasterCfg, patterns
 from isaaclab.utils import configclass
-from isaaclab_tasks.manager_based.locomotion.velocity.config.spot.flat_env_cfg import SpotFlatEnvCfg
+from isaaclab_tasks.manager_based.locomotion.velocity.config.spot.flat_env_cfg import (
+    SpotFlatEnvCfg,
+    SpotObservationsCfg,
+)
 
 # 우리 맵의 계단: 한 단의 높이 17.5 cm, 깊이 30 cm
 STEP_HEIGHT = (0.05, 0.20)   # 가장 쉬운 줄과 가장 어려운 줄의 계단 높이 (m)
@@ -39,7 +45,22 @@ STAIRS_TERRAIN = terrain_gen.TerrainGeneratorCfg(
 
 
 @configclass
+class StairsObservationsCfg(SpotObservationsCfg):
+    """원래 입력 48개 뒤에 몸 둘레의 바닥 높이 187개를 붙인다."""
+
+    @configclass
+    class PolicyCfg(SpotObservationsCfg.PolicyCfg):
+        # 몸통 높이 - 바닥 높이 - 0.5 m. 평지에 서 있으면 0에 가깝고, 앞에 높은 단이 있으면 음수다
+        height_scan = ObservationTermCfg(
+            func=mdp.height_scan, params={"sensor_cfg": SceneEntityCfg("height_scanner")}, clip=(-1.0, 1.0))
+
+    policy: PolicyCfg = PolicyCfg()
+
+
+@configclass
 class SpotStairsEnvCfg(SpotFlatEnvCfg):
+    observations: StairsObservationsCfg = StairsObservationsCfg()
+
     def __post_init__(self):
         super().__post_init__()
 
@@ -59,4 +80,15 @@ class SpotStairsEnvCfg(SpotFlatEnvCfg):
         command.ranges.heading = (-math.pi, math.pi)
 
         # 3단계: 발밑 높이 입력
+        # 몸통 둘레 1.6 x 1.0 m를 10 cm 간격으로 내려다본다 (17 x 11 = 187개).
+        # 몸이 기울어도 광선은 똑바로 아래로 쏘고, 방향(yaw)만 몸을 따라간다
+        self.scene.height_scanner = RayCasterCfg(
+            prim_path="{ENV_REGEX_NS}/Robot/body",
+            offset=RayCasterCfg.OffsetCfg(pos=(0.0, 0.0, 20.0)),
+            ray_alignment="yaw",
+            pattern_cfg=patterns.GridPatternCfg(resolution=0.1, size=[1.6, 1.0]),
+            mesh_prim_paths=["/World/ground"],
+            update_period=self.decimation * self.sim.dt,
+        )
+
         # 4단계: 계단에 맞는 보상
