@@ -4,7 +4,9 @@
     source /opt/ros/humble/setup.bash
     python3 bag_to_gif.py <녹화 폴더> <추정 위치.npy> <저장할 파일.gif>
 
-점은 정답이 아니라 LiDAR가 추정한 위치에 놓는다. 안이 보이도록 천장과 앞쪽 벽은 그리지 않는다.
+점은 정답이 아니라 LiDAR가 추정한 위치에 놓는다. 다만 출발할 때의 위치와 자세는 녹화에 있는 정답에
+맞춘다. LiDAR는 출발할 때 몸이 기운 것을 몰라서, 맞추지 않으면 건물 전체가 그만큼 기운다.
+안이 보이도록 천장과 앞쪽 벽은 그리지 않는다.
 """
 
 import argparse
@@ -15,6 +17,7 @@ from pathlib import Path
 import numpy as np
 import rosbag2_py
 from PIL import Image, ImageDraw, ImageFont
+from nav_msgs.msg import Odometry
 from rclpy.serialization import deserialize_message
 from scipy.spatial.transform import Rotation
 from sensor_msgs.msg import PointCloud2
@@ -25,21 +28,29 @@ FPS = 12
 SCANS_PER_FRAME = 7     # 스캔 20개가 1초
 VOXEL = 0.06            # 쌓은 점을 이 간격으로 솎는다 (m)
 LIDAR_HEIGHT = 0.20     # 몸통에서 LiDAR까지 (m)
-SPAWN_HEIGHT = 0.8      # 추정은 바닥보다 이만큼 위에서 시작한다 (m)
+SPAWN_HEIGHT = 0.8      # 녹화의 높이 0은 바닥에서 이만큼 위다 (m)
 TURN, TILT = np.radians(-22), np.radians(38)   # 보는 방향
 CENTER, SCALE = np.array([8.0, 1.5, 1.4]), 46  # 화면 가운데에 둘 곳(m)과 1 m의 화소 수
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
 
 
-def read_scans(bag):
-    """녹화에서 (시각, LiDAR 점)을 차례로 꺼낸다."""
+def read_topic(bag, topic, kind):
+    """녹화에서 한 토픽의 (시각, 메시지)를 차례로 꺼낸다."""
     reader = rosbag2_py.SequentialReader()
     reader.open(rosbag2_py.StorageOptions(uri=str(bag), storage_id="sqlite3"), rosbag2_py.ConverterOptions("cdr", "cdr"))
-    reader.set_filter(rosbag2_py.StorageFilter(topics=["/points"]))
+    reader.set_filter(rosbag2_py.StorageFilter(topics=[topic]))
     while reader.has_next():
-        msg = deserialize_message(reader.read_next()[1], PointCloud2)
-        points = read_points_numpy(msg, ("x", "y", "z")).astype(float)
-        yield msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9, points
+        msg = deserialize_message(reader.read_next()[1], kind)
+        yield msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9, msg
+
+
+def match_start(bag, odom):
+    """추정한 위치와 자세를 옮겨, 출발할 때가 정답과 같아지게 한다. (위치, 자세)를 돌려준다."""
+    pose = min(read_topic(bag, "/ground_truth/odom", Odometry), key=lambda item: abs(item[0] - odom[0, 0]))[1].pose.pose
+    p, q = pose.position, pose.orientation
+    rotation = Rotation.from_quat(odom[:, 4:])
+    align = Rotation.from_quat([q.x, q.y, q.z, q.w]) * rotation[0].inv()
+    return align.apply(odom[:, 1:4] - odom[0, 1:4]) + [p.x, p.y, p.z + SPAWN_HEIGHT], align * rotation
 
 
 def visible(p):
@@ -95,16 +106,18 @@ def main():
     args = parser.parse_args()
 
     odom = np.load(args.odom)   # 시각, 위치 3개, 자세(쿼터니언) 4개
+    positions, rotations = match_start(args.bag, odom)
     font = ImageFont.truetype(FONT, 18, index=1)
     cloud, path, frames = np.empty((0, 3)), [], 0
     with tempfile.TemporaryDirectory() as folder:
-        for seconds, points in read_scans(args.bag):
+        for seconds, msg in read_topic(args.bag, "/points", PointCloud2):
             i = np.abs(odom[:, 0] - seconds).argmin()
             if abs(odom[i, 0] - seconds) > 0.01:   # 위치를 구하지 못한 스캔
                 continue
+            points = read_points_numpy(msg, ("x", "y", "z")).astype(float)
             points = points[np.linalg.norm(points, axis=1) > 0.7]   # Spot의 몸
-            position = odom[i, 1:4] + [0, 0, SPAWN_HEIGHT]
-            world = Rotation.from_quat(odom[i, 4:]).apply(points + [0, 0, LIDAR_HEIGHT]) + position
+            position = positions[i]
+            world = rotations[i].apply(points + [0, 0, LIDAR_HEIGHT]) + position
             world = world[visible(world)]
             path.append(position)
             cloud = np.concatenate([cloud, world])
@@ -113,7 +126,7 @@ def main():
                 draw(cloud, world, np.array(path), seconds, font).save(f"{folder}/{frames:04d}.png")
                 frames += 1
         # 마지막 장면은 2초 머문다. 색을 64개로 줄여 파일을 작게 한다
-        look = f"tpad=stop_mode=clone:stop_duration=2,split[a][b];[a]palettegen=max_colors=64[p];[b][p]paletteuse=dither=none"
+        look = "tpad=stop_mode=clone:stop_duration=2,split[a][b];[a]palettegen=max_colors=64[p];[b][p]paletteuse=dither=none"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{folder}/%04d.png",
                         "-filter_complex", look, str(args.gif)], check=True)
     print(f"{args.gif}: {frames}장, {args.gif.stat().st_size / 1e6:.1f} MB")
