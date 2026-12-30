@@ -29,6 +29,7 @@ from tf2_msgs.msg import TFMessage
 ROOT = Path(__file__).resolve().parent.parent
 SURFACE = ROOT / "data/truth/collapsed_building.npy"
 SLICE = (0.3, 0.9)   # 2D 지도가 담는 높이 (바닥 기준, m). config/slam_2d.yaml과 같다
+SPAWN_HEIGHT = 0.8   # Spot은 바닥보다 이만큼 위에서 시작한다 (m)
 CELL = 0.05          # 지도 한 칸의 크기 (m)
 WAIT = 5.0   # 이만큼 새 위치가 없으면 끝난 것으로 본다 (초)
 
@@ -133,7 +134,10 @@ def check_position(node):
 
     for name, position, rotation in methods:
         flat, full, turn = position_errors(truth, position, rotation)
-        for label, error in ((f"{name} 평면", flat), (f"{name} 3D", full)):
+        scores = [(f"{name} 평면", flat)]
+        if name != "SLAM" or node.cloud is not None:   # 2D SLAM은 높이를 구하지 않는다
+            scores.append((f"{name} 3D", full))
+        for label, error in scores:
             print(f"{label:<16}{error.mean() * 100:8.1f}{error.max() * 100:8.1f}{error[-1] * 100:8.1f}   {turn.mean():.2f}")
     return match_start(truth, *methods[-1][1:])[1]
 
@@ -154,7 +158,8 @@ def check_map(node, to_truth, start):
     surface = np.load(SURFACE)
     low, high = surface[:, :2].min(axis=0), surface[:, :2].max(axis=0)
     inside = lambda p: ((p[:, :2] > low) & (p[:, :2] < high)).all(axis=1)
-    in_slice = lambda p: (p[:, 2] > SLICE[0]) & (p[:, 2] < SLICE[1])
+    floor = start[2] - SPAWN_HEIGHT   # Spot이 있는 층의 바닥 높이
+    in_slice = lambda p: (p[:, 2] > floor + SLICE[0]) & (p[:, 2] < floor + SLICE[1])
     print(f"\n{'지도 오차':<18}{'중앙값(cm)':>6}{'10cm 안(%)':>8}{'20cm 안(%)':>8}")
 
     # rtabmap은 2D 지도도 함께 내보내므로, 3D 지도가 있으면 그것을 채점한다
