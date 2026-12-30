@@ -89,3 +89,4 @@ ros2 bag play ~/rescue_spot/data/bags/floor1 -r 0.5 --start-offset 0.7
 2. [무너진 건물 맵](docs/02_collapsed_building.md)
 3. [SLAM](docs/03_slam.md)
 4. [가스와 온도 센서](docs/04_hazard_sensors.md)
+5. [계단 보행 학습](docs/05_stair_training.md)
