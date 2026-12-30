@@ -17,9 +17,6 @@ cd ~/rescue_spot/isaac/scripts
 
 # 2층에서 바로 시작
 ./run_spot_lidar.sh --env collapsed --demo floor2 --follow-cam
-
-# 실험: 무너진 바닥판을 타고 2층으로 올라가기
-./run_spot_lidar.sh --env collapsed --demo ramp --follow-cam
 ```
 
 먼지 효과를 끄려면 `--no-dust`를 붙인다. 먼지는 화면에만 보이고 LiDAR 점에는 나타나지 않는다.
@@ -32,7 +29,6 @@ cd ~/rescue_spot/isaac/scripts
 
 | 위층으로 가는 길 | 크기 | 용도 |
 |---|---|---|
-| 무너진 바닥판 | 경사 약 15도, 폭 약 2.4 m | 기본 보행 정책으로 올라가 볼 후보 |
 | 계단 | 16단, 한 단 17.5 cm, 폭 1.8 m | 계단용 보행 정책을 학습한 뒤 사용 |
 
 기본 Spot 정책은 평지용이라 두 길 모두 성공이 보장되지 않는다.
@@ -53,7 +49,7 @@ cd ~/rescue_spot/isaac/scripts
 | 이름 | 위치 | 좌표 (x, y) |
 |---|---|---|
 | V1 | 1층 북동쪽 방 | 19.8, 4.4 |
-| V2 | 1층, 무너진 바닥판 아래 | 14.6, -4.6 |
+| V2 | 1층, 기울어진 2층 바닥 아래 | 14.6, -4.6 |
 | V3 | 2층 북동쪽 방, 계단 위에서 걸어서 약 6 m | 19.8, 4.4 |
 | V4 | 2층 서쪽 방 | 5.6, 4.2 |
 

@@ -26,8 +26,8 @@ parser.add_argument("--spawn", type=float, nargs=3, metavar=("X", "Y", "Z"), hel
 parser.add_argument("--start", choices=["entrance", "floor2"], help="collapsed 맵의 시작 위치")
 parser.add_argument("--lidar", default="OS1_REV6_32ch20hz1024res", help="LiDAR 설정 이름 (20Hz 권장)")
 parser.add_argument("--lidar-height", type=float, default=0.20, help="몸통 중심에서 LiDAR까지 높이 [m]")
-parser.add_argument("--demo", nargs="?", const="auto", choices=["auto", "square", "floor1", "floor2", "ramp"],
-                    help="/cmd_vel 대신 자동 보행. ramp는 무너진 바닥판으로 2층에 올라가는 실험")
+parser.add_argument("--demo", nargs="?", const="auto", choices=["auto", "square", "floor1", "floor2"],
+                    help="/cmd_vel 대신 자동 보행")
 parser.add_argument("--follow-cam", action="store_true", help="화면이 Spot을 뒤에서 따라감")
 parser.add_argument("--no-gt-tf", action="store_true", help="정답 odom->base_link TF를 끔 (SLAM이 발행할 때)")
 parser.add_argument("--no-dust", action="store_true", help="collapsed 맵의 먼지(안개) 효과를 끔")
@@ -40,8 +40,8 @@ if args.env == "collapsed" and not args.env_usd:
         parser.error(f"맵 파일이 없습니다: {WORLDS / 'collapsed_building.usda'}")
     args.env_usd = str(WORLDS / "collapsed_building.usda")
     building = json.loads((WORLDS / "collapsed_building.json").read_text(encoding="utf-8"))
-elif args.start or args.demo in ("floor1", "floor2", "ramp"):
-    parser.error("--start와 --demo floor1/floor2/ramp는 --env collapsed에서만 쓸 수 있습니다.")
+elif args.start or args.demo in ("floor1", "floor2"):
+    parser.error("--start와 --demo floor1/floor2는 --env collapsed에서만 쓸 수 있습니다.")
 if args.demo == "auto":
     args.demo = "square" if building is None else ("floor2" if args.start == "floor2" else "floor1")
 if building and not args.start:
