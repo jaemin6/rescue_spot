@@ -72,10 +72,12 @@ def main():
     save("ground", (0.25, 0.23, 0.20), shade)
 
     # 그을음: 가운데가 짙고 바깥은 투명하다. 반투명 대신 고운 점을 뿌려, 렌더러 설정과 상관없이 옅어 보이게 한다.
+    # 가장 짙은 곳도 72%만 덮어 밑의 벽돌 무늬가 비친다.
     radius = np.hypot(x - 0.5, y - 0.5) * 2
     cover = np.exp(-2.4 * (radius * (1 + 0.16 * noise(1.8))) ** 2) * np.clip((1 - radius) * 4, 0, 1)
-    dots = rng.random((N, N)) < np.clip(1.15 * cover + 0.08 * noise(1.3) * cover, 0, 0.97)
-    soot = np.zeros((N, N, 4), np.uint8)
+    cover = np.clip(cover * (0.85 + 0.22 * noise(1.5)), 0, 0.72).repeat(2, 0).repeat(2, 1)  # 점은 두 배 곱게
+    dots = rng.random(cover.shape) < cover
+    soot = np.zeros((*cover.shape, 4), np.uint8)
     soot[..., :3] = 7
     soot[..., 3] = dots * 255
     Image.fromarray(soot).save(OUT / "soot.png", optimize=True)
