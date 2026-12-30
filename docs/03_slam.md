@@ -40,7 +40,51 @@ ros2 launch rescue_bringup lidar_odometry.launch.py
 
 위는 Spot이 착지한 뒤(2초부터)의 값이다. Spot은 공중에서 떨어지며 시작하는데, 이때부터 재면 높이가 약 10 cm 어긋난 채 시작해 평균 오차가 22 cm, 13 cm로 커진다.
 
-## 2. 2D와 3D 비교 (예정)
+## 2. 녹화
+
+2D와 3D를 공정하게 비교하려고, Spot이 한 번 걷는 동안의 LiDAR 데이터를 녹화해 두 SLAM에 똑같이 넣는다. 경유점과 정답 위치는 Spot을 걷게 하는 데만 쓰고 SLAM에는 넣지 않는다.
+
+```bash
+~/rescue_spot/isaac/scripts/record_walk.sh floor1     # data/bags/floor1에 저장 (약 630 MB, git에는 올리지 않음)
+```
+
+## 3. 2D SLAM
+
+3D 점에서 바닥 위 약 0.3~0.9 m만 잘라 2D 스캔으로 바꾸고(`cloud_to_scan.py`), `slam_toolbox`로 평면 지도를 만든다. 자르기 전에 걸으며 기울어진 만큼 되돌린다. 설정은 `config/slam_2d.yaml`에 있다.
+
+```bash
+# 터미널 1
+source ~/rescue_spot/ros2_ws/install/setup.bash
+ros2 launch rescue_bringup slam_2d.launch.py
+
+# 터미널 2: 녹화 재생. 앞의 0.7초(공중에서 떨어지는 구간)는 건너뛴다
+source /opt/ros/humble/setup.bash
+ros2 bag play ~/rescue_spot/data/bags/floor1 -r 0.5 --start-offset 0.7
+
+# 지도 저장 (SLAM을 끄기 전에)
+ros2 run nav2_map_server map_saver_cli -f ~/rescue_spot/maps/floor1_2d
+```
+
+녹화할 때 시뮬레이션이 실제 시간보다 약 3배 빨랐으므로, `-r 0.5`로 재생해도 Spot은 실제보다 빠르게 움직인다.
+
+### 결과
+
+![2D 지도](images/slam_2d.png)
+
+왼쪽은 SLAM이 만든 지도, 오른쪽은 그 벽을 실제 건물(회색, 요구조자 제외)에 겹친 것이다. 초록 선은 Spot이 걸은 길이다. 같은 녹화를 두 번 넣었다.
+
+| | 1회 | 2회 |
+|---|---|---|
+| 평면 위치 오차 평균 / 최대 | 13 / 26 cm | 15 / 30 cm |
+| LiDAR 위치 추정만 썼을 때 | 12 / 22 cm | 12 / 22 cm |
+| 지도의 벽과 실제 물체의 거리 (중앙값) | 4.5 cm | 3.8 cm |
+| 20 cm 안에 있는 벽 칸 | 97% | 94% |
+
+- 이 경로에서는 2D SLAM이 위치 오차를 줄이지 못했다. LiDAR 위치 추정이 이미 정확해서 고칠 것이 적었다.
+- 내려앉은 2층 바닥은 x 17~18의 벽처럼 나온다. 높이가 얼마인지, 밑에 빈틈이 있는지는 지도에 남지 않는다.
+- V1과 V3이 있는 곳은 지도에 나오지 않는다. 3D 점에는 이 자리에 바닥 높이와 2층 바닥 높이의 점이 모두 있다.
+
+## 4. 2D와 3D 비교 (예정)
 
 같은 경로, 같은 위치 추정으로 지도만 다르게 만든다.
 
