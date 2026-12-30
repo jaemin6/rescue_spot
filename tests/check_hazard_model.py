@@ -1,4 +1,4 @@
-"""과제 1, 2, 3의 함수를 채점한다. ROS와 Isaac Sim 없이 돌아간다.
+"""과제 1, 2, 3과 무너진 맵에 맞춘 함수를 채점한다. ROS와 Isaac Sim 없이 돌아간다.
 
 사용법: python3 ~/rescue_spot/tests/check_hazard_model.py
 아직 만들지 않은 함수는 '대기'로 나온다.
@@ -62,6 +62,20 @@ def path_length(f):
     near("벽 너머로 돌아가기", f((9.5, 3.0), (9.5, 0.0)), 5.2, 0.4)
 
 
+def crushed_wall(f):
+    # y=-1.5 벽의 동쪽 끝은 내려앉은 바닥에 막혀 x=17.6 서쪽으로 돌아간다 (실제 최단 거리 4.1 m).
+    near("눌린 벽을 돌아가기", f((19.0, -3.0), (19.0, 0.0)), 4.3, 0.4)
+    near("윗부분만 무너진 벽은 넘어가기", f((10.0, -3.0), (10.0, 0.0)), 3.0, 0.2)
+
+
+def visible(f):
+    flame = (20.4, -4.4)
+    for name, spot, want in [("벽이 뚫린 곳", (16.0, -2.4), True), ("뚫린 곳 너머 복도", (13.5, -0.4), True),
+                             ("부서진 벽에 가린 복도", (9.0, -0.3), False), ("y=1.5 벽 너머", (9.5, 2.8), False)]:
+        if f(spot, flame) is not want:
+            raise AssertionError(f"{name} {spot}: 기대값 {want}")
+
+
 def lag(cls):
     sensor = cls(tau=10.0, initial=0.0)
     for _ in range(100):
@@ -75,5 +89,7 @@ def lag(cls):
 check("과제 1-1 가스 농도", "gas_ppm", gas)
 check("과제 1-2 화재 온도", "fire_temperature", fire)
 check("과제 2 벽을 돌아가는 거리", "path_distance", path_length)
+check("새 맵 1 바닥에 눌린 벽", "path_distance", crushed_wall)
+check("새 맵 2 불이 보이는 곳", "is_visible", visible)
 check("과제 3 센서 반응 지연", "SensorLag", lag)
 sys.exit(1 if failed else 0)

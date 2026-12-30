@@ -110,7 +110,9 @@ WALL_THICKNESS = 0.15
 
 def is_wall(x, y):
     """
-    실제 좌표 (x, y)가 벽 안에 있으면 True 반환
+    실제 좌표 (x, y)가 가스를 막는 벽 안에 있으면 True 반환
+
+    윗부분이 무너져 가스가 넘어가는 벽은 is_low_wall에서 다룬다
     """
 
     # 가로벽: y = 1.5
@@ -137,7 +139,24 @@ def is_wall(x, y):
         if not hole:
             return True
 
+    # 가로벽: y = -1.5의 동쪽 끝. 내려앉은 2층 바닥에 눌려 막혔다
+    if abs(y + 1.5) <= WALL_THICKNESS / 2 and x >= 17.6:
+        return True
+
     return False
+
+
+def is_low_wall(x, y):
+    """
+    실제 좌표 (x, y)가 윗부분만 무너진 벽 안에 있으면 True 반환
+
+    남은 높이가 0.7m 이상이라 가스는 넘어가지만,
+    Spot 높이에서는 불을 가린다
+    """
+
+    # 가로벽: y = -1.5. 서쪽 입구와 x 14.8 ~ 17.2는 뚫려 있다
+    return (abs(y + 1.5) <= WALL_THICKNESS / 2
+            and (7.6 <= x <= 14.8 or x >= 17.2))
 
 # ==========================================
 # 7. 벽 격자 생성
@@ -322,7 +341,7 @@ def is_visible(a, b):
         x = a[0] + (b[0] - a[0]) * t
         y = a[1] + (b[1] - a[1]) * t
 
-        if is_wall(x, y):
+        if is_wall(x, y) or is_low_wall(x, y):
             return False
 
     return True
