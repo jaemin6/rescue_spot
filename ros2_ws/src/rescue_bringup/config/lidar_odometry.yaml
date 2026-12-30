@@ -1,0 +1,27 @@
+# LiDAR 위치 추정(icp_odometry) 설정
+# 새 스캔을 지금까지 쌓은 주변 점들에 맞춰 보며(ICP) 얼마나 움직였는지 구한다
+
+icp_odometry:
+  ros__parameters:
+    use_sim_time: true            # 시뮬레이션 시각(/clock)으로 시간을 잰다
+
+    frame_id: base_link           # 위치를 구할 대상
+    odom_frame_id: odom           # 출발점
+    publish_tf: true              # odom -> base_link TF를 발행한다
+    wait_for_transform: 0.2       # 센서 위치 TF를 기다리는 시간 (초)
+    scan_range_min: 0.7           # 이보다 가까운 점은 Spot의 몸이므로 버린다 (m)
+
+    # RTAB-Map 설정은 숫자도 따옴표로 감싼 문자열로 쓴다
+    Icp/VoxelSize: "0.1"                  # 점을 이 간격으로 솎는다 (m)
+    Icp/PointToPlane: "true"              # 점을 면에 맞춘다. 벽과 바닥이 많은 실내에 잘 맞는다
+    Icp/PointToPlaneK: "20"               # 면의 방향을 구할 때 쓰는 이웃 점 개수
+    Icp/Iterations: "10"                  # 맞추기를 반복하는 횟수
+    Icp/Epsilon: "0.001"                  # 이보다 적게 움직이면 반복을 끝낸다
+    Icp/MaxCorrespondenceDistance: "1.0"  # 짝지을 점 사이의 최대 거리 (m)
+    Icp/MaxTranslation: "1.0"             # 한 번에 이보다 크게 움직이면 틀린 것으로 본다 (m)
+    Icp/CorrespondenceRatio: "0.1"        # 짝지어진 점이 이 비율보다 적으면 실패
+    Icp/OutlierRatio: "0.7"               # 잘 맞는 순서로 이만큼만 쓴다
+
+    Odom/ScanKeyFrameThr: "0.6"           # 겹치는 비율이 이보다 낮으면 새 점을 쌓는다
+    OdomF2M/ScanSubtractRadius: "0.1"     # 이미 점이 있는 자리에는 쌓지 않는다 (m)
+    OdomF2M/ScanMaxSize: "15000"          # 쌓아 두는 점의 최대 개수
