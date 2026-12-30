@@ -12871,7 +12871,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.69164574, -0.5752248, -0.43674082, 0)
-            double3 xformOp:translate = (17.604527701927392, -4.14889797974857, 1.370708413199531)
+            double3 xformOp:translate = (17.604527701927392, -4.14889797974857, 1.511839412921102)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -12886,7 +12886,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.5923658, -0.62029356, -0.5141387, 0)
-            double3 xformOp:translate = (17.472316976537165, -3.980955495399055, 1.3378517068670321)
+            double3 xformOp:translate = (17.472316976537165, -3.980955495399055, 1.4789827065886034)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -12896,12 +12896,12 @@ def Xform "CollapsedBuilding" (
         {
             uniform token axis = "Z"
             float3[] extent = [(-0.009, -0.009, -0.11305405), (0.009, 0.009, 0.11305405)]
-            double height = 0.20810810657993312
+            double height = 0.2081081065799332
             rel material:binding = </CollapsedBuilding/Looks/steel>
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.5561574, -0.7613938, -0.3331192, 0)
-            double3 xformOp:translate = (17.37779834998424, -3.8253132210448557, 1.270769897584827)
+            double3 xformOp:translate = (17.37779834998424, -3.8253132210448557, 1.4119008973063978)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -12916,7 +12916,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.88344574, 0.3912772, 0.257732, -0)
-            double3 xformOp:translate = (18.160065552531734, -4.796861156892264, 1.3055095857725778)
+            double3 xformOp:translate = (18.160065552531734, -4.796861156892264, 1.2255496293912387)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -12931,7 +12931,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.69276685, 0.72086126, 0.020812547, -0)
-            double3 xformOp:translate = (18.2007530685535, -4.932903970080744, 1.3497443459784235)
+            double3 xformOp:translate = (18.2007530685535, -4.932903970080744, 1.2697843895970844)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -12946,7 +12946,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.6110386, 0.7100621, -0.3499195, 0)
-            double3 xformOp:translate = (18.15690349122398, -5.104112718217703, 1.3193237022752373)
+            double3 xformOp:translate = (18.15690349122398, -5.104112718217703, 1.2393637458938982)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -12961,7 +12961,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.37076887, -0.25755182, -0.892299, 0)
-            double3 xformOp:translate = (17.909590858795767, -4.331503964610384, 1.204418139954322)
+            double3 xformOp:translate = (17.909590858795767, -4.331503964610384, 1.3592497988109464)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -12976,7 +12976,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.5530405, -0.49378812, -0.6710585, 0)
-            double3 xformOp:translate = (17.72825779391915, -4.225312033232772, 1.0746751790903053)
+            double3 xformOp:translate = (17.72825779391915, -4.225312033232772, 1.2295068379469298)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -12991,7 +12991,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.57097864, -0.29048526, -0.7678553, 0)
-            double3 xformOp:translate = (17.507118552066068, -4.098599302875167, 0.9717105437306616)
+            double3 xformOp:translate = (17.507118552066068, -4.098599302875167, 1.1265422025872862)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13006,7 +13006,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.4107753, -0.3714889, -0.8326222, 0)
-            double3 xformOp:translate = (16.206046453798457, -3.6437481689460265, 2.013344666132226)
+            double3 xformOp:translate = (16.206046453798457, -3.6437481689460265, 2.1269754115984734)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13021,7 +13021,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.44973955, -0.5320482, -0.7173974, 0)
-            double3 xformOp:translate = (16.078370904492626, -3.565808152665446, 1.8929323092180663)
+            double3 xformOp:translate = (16.078370904492626, -3.565808152665446, 2.006563054684314)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13036,7 +13036,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.39104405, -0.32023817, -0.8628627, 0)
-            double3 xformOp:translate = (15.92885577204216, -3.4840159958325616, 1.7466477404735503)
+            double3 xformOp:translate = (15.92885577204216, -3.4840159958325616, 1.8602784859397978)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13051,7 +13051,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.9727135, -0.23187946, 0.0077734576, 0)
-            double3 xformOp:translate = (16.102864594510443, -3.188573760594616, 2.271336737862364)
+            double3 xformOp:translate = (16.102864594510443, -3.188573760594616, 2.159790444028643)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13066,7 +13066,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.9032764, -0.42714763, 0.04045588, 0)
-            double3 xformOp:translate = (16.113894749113207, -3.024981383141134, 2.4898621326589785)
+            double3 xformOp:translate = (16.113894749113207, -3.024981383141134, 2.378315838825257)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13081,7 +13081,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.8424451, -0.4782101, 0.2481962, 0)
-            double3 xformOp:translate = (16.156730790730577, -2.868349795353101, 2.59842703244721)
+            double3 xformOp:translate = (16.156730790730577, -2.868349795353101, 2.486880738613489)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13096,7 +13096,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.94178116, 0.32516217, -0.085544474, 0)
-            double3 xformOp:translate = (15.685274561449512, -0.6712980735892151, 2.3484013327981863)
+            double3 xformOp:translate = (15.685274561449512, -0.6712980735892151, 2.2942138681550936)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13111,7 +13111,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.7906078, 0.5273379, -0.3112138, 0)
-            double3 xformOp:translate = (15.59229171392581, -0.8772184821833551, 2.494263336545067)
+            double3 xformOp:translate = (15.59229171392581, -0.8772184821833551, 2.440075871901974)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13126,7 +13126,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.7329486, 0.4200643, -0.5351003, 0)
-            double3 xformOp:translate = (15.455600319943997, -1.0482065724735348, 2.5361807953259197)
+            double3 xformOp:translate = (15.455600319943997, -1.0482065724735348, 2.481993330682826)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13141,7 +13141,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.55157095, -0.2518141, -0.7952101, 0)
-            double3 xformOp:translate = (15.5705134347504, -0.7278814320534026, 2.231664388619558)
+            double3 xformOp:translate = (15.5705134347504, -0.7278814320534026, 2.1747577209664213)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13156,7 +13156,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.5091608, -0.4149746, -0.75402343, 0)
-            double3 xformOp:translate = (15.401038275604938, -0.6543529545312745, 2.140657651416887)
+            double3 xformOp:translate = (15.401038275604938, -0.6543529545312745, 2.0837509837637502)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13171,7 +13171,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.40780056, -0.84340525, -0.34980896, 0)
-            double3 xformOp:translate = (15.289890720602328, -0.5445206977058702, 2.0261796693167735)
+            double3 xformOp:translate = (15.289890720602328, -0.5445206977058702, 1.9692730016636366)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13186,7 +13186,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.45225787, -0.84433573, -0.28733245, 0)
-            double3 xformOp:translate = (18.930194087510323, 0.5328059327031738, 0.5442700392411723)
+            double3 xformOp:translate = (18.930194087510323, 0.5328059327031738, 0.47405657233975945)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13201,7 +13201,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.5273494, -0.540363, -0.6556756, 0)
-            double3 xformOp:translate = (18.791635963670462, 0.7184124691026341, 0.4002281152147025)
+            double3 xformOp:translate = (18.791635963670462, 0.7184124691026341, 0.3300146483132895)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13216,7 +13216,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.5849907, -0.46380907, -0.6653323, 0)
-            double3 xformOp:translate = (18.585643880901806, 0.875321071819722, 0.2919525980251538)
+            double3 xformOp:translate = (18.585643880901806, 0.875321071819722, 0.22173913112374083)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13231,7 +13231,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.7297553, -0.43623784, 0.526454, 0)
-            double3 xformOp:translate = (18.665566900254895, 0.6546944291958032, 0.6305792545596136)
+            double3 xformOp:translate = (18.665566900254895, 0.6546944291958032, 0.6193140643618082)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13246,7 +13246,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.6527903, -0.7269768, 0.21300128, 0)
-            double3 xformOp:translate = (18.81665316248384, 0.8814039052089122, 0.6191833752978098)
+            double3 xformOp:translate = (18.81665316248384, 0.8814039052089122, 0.6079181851000044)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13261,7 +13261,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.5447502, -0.831832, -0.106314145, 0)
-            double3 xformOp:translate = (18.846366067743055, 1.090321498320863, 0.5647421751716826)
+            double3 xformOp:translate = (18.846366067743055, 1.090321498320863, 0.5534769849738772)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13276,7 +13276,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.42918006, 0.85446584, 0.29273298, -0)
-            double3 xformOp:translate = (18.93496986009604, 0.19518765215971307, 0.5515746540757225)
+            double3 xformOp:translate = (18.93496986009604, 0.19518765215971307, 0.4665267407646883)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13291,7 +13291,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.5357735, 0.8407959, 0.07751781, -0)
-            double3 xformOp:translate = (18.972880118192993, 0.0065511852726877345, 0.43057212301892367)
+            double3 xformOp:translate = (18.972880118192993, 0.0065511852726877345, 0.34552420970788955)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13306,7 +13306,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.52381915, 0.6788141, 0.5146114, -0)
-            double3 xformOp:translate = (19.059240462190996, -0.20108116623329095, 0.3160902776560867)
+            double3 xformOp:translate = (19.059240462190996, -0.20108116623329095, 0.2310423643450526)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13321,7 +13321,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.62418824, 0.14271028, -0.7681294, 0)
-            double3 xformOp:translate = (18.72991816621507, 0.2491527727824562, 0.5983422934541223)
+            double3 xformOp:translate = (18.72991816621507, 0.2491527727824562, 0.5199399327871356)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13331,12 +13331,12 @@ def Xform "CollapsedBuilding" (
         {
             uniform token axis = "Z"
             float3[] extent = [(-0.009, -0.009, -0.11734577), (0.009, 0.009, 0.11734577)]
-            double height = 0.216691545800171
+            double height = 0.21669154580017097
             rel material:binding = </CollapsedBuilding/Looks/steel>
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.5601535, 0.5517978, -0.617857, 0)
-            double3 xformOp:translate = (18.551781456512852, 0.16301277796087724, 0.5342413578006656)
+            double3 xformOp:translate = (18.551781456512852, 0.16301277796087724, 0.45583899713367904)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13351,7 +13351,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.565173, 0.38867688, -0.72767425, 0)
-            double3 xformOp:translate = (18.376662437666027, 0.042555871308809334, 0.44992455821588345)
+            double3 xformOp:translate = (18.376662437666027, 0.042555871308809334, 0.37152219754889687)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13361,12 +13361,12 @@ def Xform "CollapsedBuilding" (
         {
             uniform token axis = "Z"
             float3[] extent = [(-0.009, -0.009, -0.1691664), (0.009, 0.009, 0.1691664)]
-            double height = 0.3203328014659261
+            double height = 0.32033280146592613
             rel material:binding = </CollapsedBuilding/Looks/steel>
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.9522659, 0.2635909, 0.1539789, -0)
-            double3 xformOp:translate = (17.966664166790714, -0.40164704341326396, 0.9266080992574166)
+            double3 xformOp:translate = (17.966664166790714, -0.40164704341326396, 0.6949923431739767)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13381,7 +13381,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.85355157, 0.2385469, 0.4631901, -0)
-            double3 xformOp:translate = (18.075316550463846, -0.5138202846851839, 1.09258052173498)
+            double3 xformOp:translate = (18.075316550463846, -0.5138202846851839, 0.8609647656515402)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13396,7 +13396,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.6898266, 0.61794007, 0.37721252, -0)
-            double3 xformOp:translate = (18.214076783839737, -0.6718542808652246, 1.1210879016784236)
+            double3 xformOp:translate = (18.214076783839737, -0.6718542808652246, 0.8894721455949839)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13411,7 +13411,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.42384914, 0.8678797, 0.2591077, -0)
-            double3 xformOp:translate = (17.881606337393386, -0.6688853980332365, 0.7603626187067112)
+            double3 xformOp:translate = (17.881606337393386, -0.6688853980332365, 0.48197201154458774)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13426,7 +13426,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.48716742, 0.6732337, 0.55625916, -0)
-            double3 xformOp:translate = (17.956432088045602, -0.7978063090963279, 0.652908823661057)
+            double3 xformOp:translate = (17.956432088045602, -0.7978063090963279, 0.3745182164989336)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -13436,61 +13436,16 @@ def Xform "CollapsedBuilding" (
         {
             uniform token axis = "Z"
             float3[] extent = [(-0.009, -0.009, -0.10504027), (0.009, 0.009, 0.10504027)]
-            double height = 0.19208052735618775
+            double height = 0.19208052735618777
             rel material:binding = </CollapsedBuilding/Looks/steel>
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.5400979, 0.65388757, 0.5298352, -0)
-            double3 xformOp:translate = (18.06829216738537, -0.9344999294903957, 0.5577532641421353)
+            double3 xformOp:translate = (18.06829216738537, -0.9344999294903957, 0.27936265698001195)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
         def Capsule "p040" (
-            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
-        )
-        {
-            uniform token axis = "Z"
-            float3[] extent = [(-0.009, -0.009, -0.17033608), (0.009, 0.009, 0.17033608)]
-            double height = 0.3226721632559174
-            rel material:binding = </CollapsedBuilding/Looks/steel>
-            color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
-            double radius = 0.009
-            quatf xformOp:orient = (0.9523797, 0.106105916, -0.28585732, 0)
-            double3 xformOp:translate = (17.765169463316045, -0.5686886197618795, 0.9515250146740659)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
-        }
-
-        def Capsule "p041" (
-            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
-        )
-        {
-            uniform token axis = "Z"
-            float3[] extent = [(-0.009, -0.009, -0.097193345), (0.009, 0.009, 0.097193345)]
-            double height = 0.17638669602294424
-            rel material:binding = </CollapsedBuilding/Looks/steel>
-            color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
-            double radius = 0.009
-            quatf xformOp:orient = (0.8876098, -0.0011067194, -0.46059492, 0)
-            double3 xformOp:translate = (17.605211754473068, -0.6011223784378743, 1.1336344400366873)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
-        }
-
-        def Capsule "p042" (
-            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
-        )
-        {
-            uniform token axis = "Z"
-            float3[] extent = [(-0.009, -0.009, -0.109862916), (0.009, 0.009, 0.109862916)]
-            double height = 0.20172583437145647
-            rel material:binding = </CollapsedBuilding/Looks/steel>
-            color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
-            double radius = 0.009
-            quatf xformOp:orient = (0.7365412, -0.29659152, -0.6078984, 0)
-            double3 xformOp:translate = (17.442778657946953, -0.5568817176179078, 1.192979471336132)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
-        }
-
-        def Capsule "p043" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13501,11 +13456,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.76171637, 0.13845511, 0.6329442, -0)
-            double3 xformOp:translate = (20.983886655412675, 3.424368812370872, 0.9983276316783449)
+            double3 xformOp:translate = (20.983886655412675, 3.424368812370872, 1.050865694457572)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p044" (
+        def Capsule "p041" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13516,11 +13471,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.6607439, -0.17274536, 0.7304632, 0)
-            double3 xformOp:translate = (21.173333573863225, 3.4254100561928693, 1.0020588294600112)
+            double3 xformOp:translate = (21.173333573863225, 3.4254100561928693, 1.0545968922392384)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p045" (
+        def Capsule "p042" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13531,11 +13486,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.60825086, -0.61039764, 0.507391, 0)
-            double3 xformOp:translate = (21.33534542483759, 3.53011667656021, 0.9608550978343723)
+            double3 xformOp:translate = (21.33534542483759, 3.53011667656021, 1.0133931606135993)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p046" (
+        def Capsule "p043" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13546,11 +13501,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.78618246, -0.020221762, 0.6176635, 0)
-            double3 xformOp:translate = (20.693484218661936, 4.1279431889531235, 1.186558537235244)
+            double3 xformOp:translate = (20.693484218661936, 4.1279431889531235, 1.1948850764250345)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p047" (
+        def Capsule "p044" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13561,11 +13516,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.66971695, 0.14446524, 0.7284291, -0)
-            double3 xformOp:translate = (20.942956177848007, 4.111557544074625, 1.210169990060591)
+            double3 xformOp:translate = (20.942956177848007, 4.111557544074625, 1.2184965292503813)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p048" (
+        def Capsule "p045" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13576,11 +13531,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.5383285, -0.28155744, 0.7943096, 0)
-            double3 xformOp:translate = (21.11085421179115, 4.1123315209962765, 1.168657062177402)
+            double3 xformOp:translate = (21.11085421179115, 4.1123315209962765, 1.1769836013671924)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p049" (
+        def Capsule "p046" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13591,26 +13546,26 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.9304441, -0.06497269, -0.36062762, 0)
-            double3 xformOp:translate = (20.934501463767184, 3.9800629348595136, 1.2331610060696998)
+            double3 xformOp:translate = (20.934501463767184, 3.9800629348595136, 1.3395837786979623)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p050" (
+        def Capsule "p047" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
             uniform token axis = "Z"
             float3[] extent = [(-0.009, -0.009, -0.16779363), (0.009, 0.009, 0.16779363)]
-            double height = 0.31758725024124224
+            double height = 0.3175872502412421
             rel material:binding = </CollapsedBuilding/Looks/steel>
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.8721709, -0.2764289, -0.40361482, 0)
-            double3 xformOp:translate = (20.70573563376204, 4.0777047653623315, 1.4434401415985252)
+            double3 xformOp:translate = (20.70573563376204, 4.0777047653623315, 1.5498629142267872)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p051" (
+        def Capsule "p048" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13621,26 +13576,26 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.8181578, -0.26669234, -0.5094046, 0)
-            double3 xformOp:translate = (20.49000049742272, 4.20868819111249, 1.5684711179226265)
+            double3 xformOp:translate = (20.49000049742272, 4.20868819111249, 1.6748938905508886)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p052" (
+        def Capsule "p049" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
             uniform token axis = "Z"
             float3[] extent = [(-0.009, -0.009, -0.19459146), (0.009, 0.009, 0.19459146)]
-            double height = 0.371182912875347
+            double height = 0.37118291287534694
             rel material:binding = </CollapsedBuilding/Looks/steel>
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.9405201, 0.30087307, 0.15778893, -0)
-            double3 xformOp:translate = (20.930791036836723, 3.372987677682874, 1.1315676007910251)
+            double3 xformOp:translate = (20.930791036836723, 3.372987677682874, 1.1884926238230449)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p053" (
+        def Capsule "p050" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13651,11 +13606,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.75148183, 0.64950955, 0.11581214, -0)
-            double3 xformOp:translate = (21.006638029322062, 3.1515113112178774, 1.2897572041265097)
+            double3 xformOp:translate = (21.006638029322062, 3.1515113112178774, 1.3466822271585293)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p054" (
+        def Capsule "p051" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13666,26 +13621,26 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.67278093, 0.70809656, -0.21439455, 0)
-            double3 xformOp:translate = (20.991484823897625, 2.916451170981686, 1.293404126975038)
+            double3 xformOp:translate = (20.991484823897625, 2.916451170981686, 1.3503291500070576)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p055" (
+        def Capsule "p052" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
             uniform token axis = "Z"
             float3[] extent = [(-0.009, -0.009, -0.13676247), (0.009, 0.009, 0.13676247)]
-            double height = 0.25552494873107423
+            double height = 0.2555249487310744
             rel material:binding = </CollapsedBuilding/Looks/steel>
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.89229274, 0.26295933, 0.3669687, -0)
-            double3 xformOp:translate = (20.604133291372932, 3.640216364208753, 1.1141290439172238)
+            double3 xformOp:translate = (20.604133291372932, 3.640216364208753, 1.1907288987582918)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p056" (
+        def Capsule "p053" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13696,11 +13651,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.72892183, 0.08187352, 0.6796835, -0)
-            double3 xformOp:translate = (20.754234168607425, 3.572258679654933, 1.1940125627724834)
+            double3 xformOp:translate = (20.754234168607425, 3.572258679654933, 1.2706124176135514)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p057" (
+        def Capsule "p054" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13711,56 +13666,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.580417, 0.16993475, 0.7963908, -0)
-            double3 xformOp:translate = (20.883295028728114, 3.5508924751811897, 1.176112036980733)
+            double3 xformOp:translate = (20.883295028728114, 3.5508924751811897, 1.252711891821801)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p058" (
-            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
-        )
-        {
-            uniform token axis = "Z"
-            float3[] extent = [(-0.009, -0.009, -0.17950979), (0.009, 0.009, 0.17950979)]
-            double height = 0.34101956826686497
-            rel material:binding = </CollapsedBuilding/Looks/steel>
-            color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
-            double radius = 0.009
-            quatf xformOp:orient = (0.9283818, 0.27378932, 0.2512899, -0)
-            double3 xformOp:translate = (19.49912147143894, 4.124790960404227, 1.3567934709343432)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
-        }
-
-        def Capsule "p059" (
-            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
-        )
-        {
-            uniform token axis = "Z"
-            float3[] extent = [(-0.009, -0.009, -0.12666579), (0.009, 0.009, 0.12666579)]
-            double height = 0.2353315592595346
-            rel material:binding = </CollapsedBuilding/Looks/steel>
-            color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
-            double radius = 0.009
-            quatf xformOp:orient = (0.82474875, 0.3959118, 0.40378624, -0)
-            double3 xformOp:translate = (19.657049577205967, 3.9612679663835104, 1.522615212484912)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
-        }
-
-        def Capsule "p060" (
-            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
-        )
-        {
-            uniform token axis = "Z"
-            float3[] extent = [(-0.009, -0.009, -0.08936188), (0.009, 0.009, 0.08936188)]
-            double height = 0.16072377294177134
-            rel material:binding = </CollapsedBuilding/Looks/steel>
-            color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
-            double radius = 0.009
-            quatf xformOp:orient = (0.6709999, 0.6441474, 0.36719647, -0)
-            double3 xformOp:translate = (19.77502075103588, 3.814957191908171, 1.5570269574261204)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
-        }
-
-        def Capsule "p061" (
+        def Capsule "p055" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13771,11 +13681,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.7681921, 0.33024725, 0.5484684, -0)
-            double3 xformOp:translate = (20.684649213559762, -4.122566922738882, 1.0684861415428588)
+            double3 xformOp:translate = (20.684649213559762, -4.122566922738882, 1.1865827573621899)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p062" (
+        def Capsule "p056" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13786,11 +13696,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.6773921, 0.34606194, 0.6491387, -0)
-            double3 xformOp:translate = (20.894357517710674, -4.239870066516244, 1.0733922987992415)
+            double3 xformOp:translate = (20.894357517710674, -4.239870066516244, 1.1914889146185723)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p063" (
+        def Capsule "p057" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13801,11 +13711,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.5553637, 0.42188454, 0.71664816, -0)
-            double3 xformOp:translate = (21.085268732719012, -4.345035780207288, 1.0318859937085758)
+            double3 xformOp:translate = (21.085268732719012, -4.345035780207288, 1.1499826095279069)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p064" (
+        def Capsule "p058" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13816,11 +13726,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.74239767, -0.6094207, -0.2783022, 0)
-            double3 xformOp:translate = (20.676083123428214, -3.404866452582831, 0.9987371921195882)
+            double3 xformOp:translate = (20.676083123428214, -3.404866452582831, 0.999736064741177)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p065" (
+        def Capsule "p059" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13831,11 +13741,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.6422688, -0.7638379, 0.06358093, 0)
-            double3 xformOp:translate = (20.628771510942627, -3.1592823734715427, 0.9915088798473656)
+            double3 xformOp:translate = (20.628771510942627, -3.1592823734715427, 0.9925077524689544)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p066" (
+        def Capsule "p060" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13846,11 +13756,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.4863692, -0.8717438, 0.059226118, 0)
-            double3 xformOp:translate = (20.643341334470218, -2.971873318529501, 0.9282646569475055)
+            double3 xformOp:translate = (20.643341334470218, -2.971873318529501, 0.9292635295690943)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p067" (
+        def Capsule "p061" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13861,11 +13771,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.55225754, -0.68524045, 0.4748233, 0)
-            double3 xformOp:translate = (17.99801409635988, -1.165788293448644, 0.7169472973945723)
+            double3 xformOp:translate = (17.99801409635988, -1.165788293448644, 0.6942450235647509)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p068" (
+        def Capsule "p062" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13876,11 +13786,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.40934458, -0.9123296, -0.009574384, 0)
-            double3 xformOp:translate = (18.059285143002306, -1.0140212551411771, 0.615349198873632)
+            double3 xformOp:translate = (18.059285143002306, -1.0140212551411771, 0.5926469250438107)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p069" (
+        def Capsule "p063" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13891,11 +13801,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.5469027, -0.646373, -0.5320709, 0)
-            double3 xformOp:translate = (17.98407311759513, -0.8610485197772719, 0.5083306436592209)
+            double3 xformOp:translate = (17.98407311759513, -0.8610485197772719, 0.4856283698293995)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p070" (
+        def Capsule "p064" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13906,11 +13816,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.7654856, 0.13125442, -0.6299239, 0)
-            double3 xformOp:translate = (17.8173318354727, -1.5874809122665143, 0.8062788860987282)
+            double3 xformOp:translate = (17.8173318354727, -1.5874809122665143, 0.7701779261712307)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p071" (
+        def Capsule "p065" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13921,11 +13831,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.63471955, 0.2788772, -0.7206654, 0)
-            double3 xformOp:translate = (17.67582175699389, -1.6296377419897912, 0.8037951393847778)
+            double3 xformOp:translate = (17.67582175699389, -1.6296377419897912, 0.7676941794572802)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p072" (
+        def Capsule "p066" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13936,11 +13846,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.5514807, 0.63681984, -0.5388224, 0)
-            double3 xformOp:translate = (17.553771349056877, -1.7174925221579769, 0.7550431958086999)
+            double3 xformOp:translate = (17.553771349056877, -1.7174925221579769, 0.7189422358812024)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p073" (
+        def Capsule "p067" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13951,11 +13861,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.84330064, 0.35101393, -0.4069807, 0)
-            double3 xformOp:translate = (19.31609049244219, -4.703475421404787, 1.179841313219)
+            double3 xformOp:translate = (19.31609049244219, -4.703475421404787, 1.138969843218309)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p074" (
+        def Capsule "p068" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13966,11 +13876,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.72453445, 0.5832089, -0.36731073, 0)
-            double3 xformOp:translate = (19.157704985714595, -4.883873295864912, 1.2457996163691754)
+            double3 xformOp:translate = (19.157704985714595, -4.883873295864912, 1.2049281463684844)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p075" (
+        def Capsule "p069" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13981,11 +13891,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.61834675, 0.72786295, -0.29641667, 0)
-            double3 xformOp:translate = (19.062664726951972, -5.064853627933987, 1.2292125700933376)
+            double3 xformOp:translate = (19.062664726951972, -5.064853627933987, 1.1883411000926467)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p076" (
+        def Capsule "p070" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -13996,26 +13906,26 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.5134128, 0.84971255, -0.119983025, 0)
-            double3 xformOp:translate = (19.56582771520634, -4.919999859999665, 1.117806629122747)
+            double3 xformOp:translate = (19.56582771520634, -4.919999859999665, 1.080034251824764)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p077" (
+        def Capsule "p071" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
             uniform token axis = "Z"
             float3[] extent = [(-0.009, -0.009, -0.08639986), (0.009, 0.009, 0.08639986)]
-            double height = 0.1547997161830665
+            double height = 0.15479971618306645
             rel material:binding = </CollapsedBuilding/Looks/steel>
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.49283162, 0.6191213, -0.6113966, 0)
-            double3 xformOp:translate = (19.510086915361995, -5.031658815644478, 1.043092254734514)
+            double3 xformOp:translate = (19.510086915361995, -5.031658815644478, 1.005319877436531)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p078" (
+        def Capsule "p072" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14026,11 +13936,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.50418425, 0.24461927, -0.8282268, 0)
-            double3 xformOp:translate = (19.362489232870715, -5.108708803496848, 0.9438662924961823)
+            double3 xformOp:translate = (19.362489232870715, -5.108708803496848, 0.9060939151981993)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p079" (
+        def Capsule "p073" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14041,11 +13951,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.7820885, -0.2440437, 0.57339364, 0)
-            double3 xformOp:translate = (19.68293573992661, -4.787384392593914, 1.173017121863111)
+            double3 xformOp:translate = (19.68293573992661, -4.787384392593914, 1.1367160339780362)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p080" (
+        def Capsule "p074" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14056,11 +13966,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.5960105, -0.4370192, 0.6736362, 0)
-            double3 xformOp:translate = (19.830982941186086, -4.713041677901387, 1.1789230023355417)
+            double3 xformOp:translate = (19.830982941186086, -4.713041677901387, 1.1426219144504666)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p081" (
+        def Capsule "p075" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14071,11 +13981,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.6075927, -0.32449666, 0.72493654, 0)
-            double3 xformOp:translate = (19.978355222630352, -4.636860538296549, 1.131921643662663)
+            double3 xformOp:translate = (19.978355222630352, -4.636860538296549, 1.095620555777588)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p082" (
+        def Capsule "p076" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14086,11 +13996,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.6689805, 0.6763424, -0.3082629, 0)
-            double3 xformOp:translate = (17.71123396207112, -4.158495802978615, 1.3300967025632824)
+            double3 xformOp:translate = (17.71123396207112, -4.158495802978615, 1.4449321490541347)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p083" (
+        def Capsule "p077" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14101,11 +14011,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.5461282, 0.81202954, -0.20579614, 0)
-            double3 xformOp:translate = (17.669041244324873, -4.278672961971651, 1.295085197592747)
+            double3 xformOp:translate = (17.669041244324873, -4.278672961971651, 1.4099206440835994)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p084" (
+        def Capsule "p078" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14116,11 +14026,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.59223866, 0.7878482, 0.16896352, -0)
-            double3 xformOp:translate = (17.673899413827577, -4.436982351210796, 1.236048786545741)
+            double3 xformOp:translate = (17.673899413827577, -4.436982351210796, 1.3508842330365933)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p085" (
+        def Capsule "p079" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14131,11 +14041,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.89496344, 0.12951834, -0.42692554, 0)
-            double3 xformOp:translate = (17.983507460941563, -3.632184351566253, 1.2131891744075298)
+            double3 xformOp:translate = (17.983507460941563, -3.632184351566253, 1.2424659807777636)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p086" (
+        def Capsule "p080" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14146,11 +14056,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.78432435, 0.28311586, -0.55197895, 0)
-            double3 xformOp:translate = (17.797480760711835, -3.7095243142363334, 1.3076750395360834)
+            double3 xformOp:translate = (17.797480760711835, -3.7095243142363334, 1.3369518459063174)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p087" (
+        def Capsule "p081" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14161,26 +14071,26 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.6794863, 0.46880397, -0.56437683, 0)
-            double3 xformOp:translate = (17.63024137126707, -3.8167432290980385, 1.327474814391251)
+            double3 xformOp:translate = (17.63024137126707, -3.8167432290980385, 1.3567516207614845)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p088" (
+        def Capsule "p082" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
             uniform token axis = "Z"
             float3[] extent = [(-0.009, -0.009, -0.17632571), (0.009, 0.009, 0.17632571)]
-            double height = 0.3346514079946053
+            double height = 0.3346514079946052
             rel material:binding = </CollapsedBuilding/Looks/steel>
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.9434075, -0.025757954, 0.33063397, 0)
-            double3 xformOp:translate = (19.14621524251754, -2.834126234745331, 0.981546837964899)
+            double3 xformOp:translate = (19.14621524251754, -2.834126234745331, 0.6875159018869476)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p089" (
+        def Capsule "p083" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14191,26 +14101,26 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.7544276, -0.23402263, 0.61324745, 0)
-            double3 xformOp:translate = (19.35717932312835, -2.7853223806001055, 1.1279991164636267)
+            double3 xformOp:translate = (19.35717932312835, -2.7853223806001055, 0.8339681803856749)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p090" (
+        def Capsule "p084" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
             uniform token axis = "Z"
             float3[] extent = [(-0.009, -0.009, -0.08962316), (0.009, 0.009, 0.08962316)]
-            double height = 0.16124631669558814
+            double height = 0.16124631669558817
             rel material:binding = </CollapsedBuilding/Looks/steel>
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.6268731, 0.14718206, 0.7650932, -0)
-            double3 xformOp:translate = (19.54109444546967, -2.759527944555724, 1.1266731957677163)
+            double3 xformOp:translate = (19.54109444546967, -2.759527944555724, 0.8326422596897645)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p091" (
+        def Capsule "p085" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14221,11 +14131,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.6839734, -0.15263128, 0.71336114, 0)
-            double3 xformOp:translate = (18.89937436143513, -2.560243588176146, 0.7745698815677186)
+            double3 xformOp:translate = (18.89937436143513, -2.560243588176146, 0.575420177555135)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p092" (
+        def Capsule "p086" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14236,11 +14146,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.63907987, -0.4509582, 0.6230679, 0)
-            double3 xformOp:translate = (19.112882261380875, -2.4551868886111947, 0.7413847361972121)
+            double3 xformOp:translate = (19.112882261380875, -2.4551868886111947, 0.5422350321846285)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p093" (
+        def Capsule "p087" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14251,56 +14161,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.5703346, -0.75638175, 0.32032028, 0)
-            double3 xformOp:translate = (19.26982021403672, -2.2753209980321856, 0.6758919172872959)
+            double3 xformOp:translate = (19.26982021403672, -2.2753209980321856, 0.4767422132747124)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p094" (
-            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
-        )
-        {
-            uniform token axis = "Z"
-            float3[] extent = [(-0.009, -0.009, -0.16613573), (0.009, 0.009, 0.16613573)]
-            double height = 0.3142714706692155
-            rel material:binding = </CollapsedBuilding/Looks/steel>
-            color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
-            double radius = 0.009
-            quatf xformOp:orient = (0.9356047, 0.35233915, -0.022383552, 0)
-            double3 xformOp:translate = (18.94991764140324, -2.4964672273275115, 0.8484428495839793)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
-        }
-
-        def Capsule "p095" (
-            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
-        )
-        {
-            uniform token axis = "Z"
-            float3[] extent = [(-0.009, -0.009, -0.15447514), (0.009, 0.009, 0.15447514)]
-            double height = 0.29095028070701856
-            rel material:binding = </CollapsedBuilding/Looks/steel>
-            color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
-            double radius = 0.009
-            quatf xformOp:orient = (0.880925, 0.40694752, 0.24158818, -0)
-            double3 xformOp:translate = (19.00525646770854, -2.704369705595931, 1.0467172392622448)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
-        }
-
-        def Capsule "p096" (
-            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
-        )
-        {
-            uniform token axis = "Z"
-            float3[] extent = [(-0.009, -0.009, -0.07677789), (0.009, 0.009, 0.07677789)]
-            double height = 0.13555578113156685
-            rel material:binding = </CollapsedBuilding/Looks/steel>
-            color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
-            double radius = 0.009
-            quatf xformOp:orient = (0.7673241, 0.6092368, 0.2001107, -0)
-            double3 xformOp:translate = (19.087991373813473, -2.8720424395258535, 1.1390634029114464)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
-        }
-
-        def Capsule "p097" (
+        def Capsule "p088" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14311,11 +14176,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.850671, 0.48707214, 0.19778682, -0)
-            double3 xformOp:translate = (18.880103421781275, -2.615832229244094, 0.8207556081931712)
+            double3 xformOp:translate = (18.880103421781275, -2.615832229244094, 0.6074733615052778)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p098" (
+        def Capsule "p089" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14326,11 +14191,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.6896083, 0.35233405, 0.6326936, -0)
-            double3 xformOp:translate = (19.02730400952428, -2.7851908855012004, 0.87602818689221)
+            double3 xformOp:translate = (19.02730400952428, -2.7851908855012004, 0.6627459402043165)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p099" (
+        def Capsule "p090" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14341,11 +14206,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.6336987, -0.11526105, 0.76494503, 0)
-            double3 xformOp:translate = (19.26273636333486, -2.821424742637945, 0.8431253938592236)
+            double3 xformOp:translate = (19.26273636333486, -2.821424742637945, 0.6298431471713302)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p100" (
+        def Capsule "p091" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14356,26 +14221,26 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.9277437, 0.37277848, -0.018108033, 0)
-            double3 xformOp:translate = (18.811056668383245, -0.26719923369070764, 0.742511657966263)
+            double3 xformOp:translate = (18.811056668383245, -0.26719923369070764, 0.622428418775029)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p101" (
+        def Capsule "p092" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
             uniform token axis = "Z"
             float3[] extent = [(-0.009, -0.009, -0.10837452), (0.009, 0.009, 0.10837452)]
-            double height = 0.19874904331003185
+            double height = 0.19874904331003196
             rel material:binding = </CollapsedBuilding/Looks/steel>
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.924031, 0.38181683, 0.019558607, -0)
-            double3 xformOp:translate = (18.80864165448415, -0.4609813972330381, 0.9418124595810475)
+            double3 xformOp:translate = (18.80864165448415, -0.4609813972330381, 0.8217292203898136)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p102" (
+        def Capsule "p093" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14386,11 +14251,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.71363604, 0.60468435, -0.3536671, 0)
-            double3 xformOp:translate = (18.75925149321378, -0.6216886217528717, 1.014083825291865)
+            double3 xformOp:translate = (18.75925149321378, -0.6216886217528717, 0.8940005861006309)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p103" (
+        def Capsule "p094" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14401,11 +14266,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.94259775, -0.10041385, 0.31847537, 0)
-            double3 xformOp:translate = (18.719972370083827, 0.1146590843906434, 0.7639039550259626)
+            double3 xformOp:translate = (18.719972370083827, 0.1146590843906434, 0.6864179520082594)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p104" (
+        def Capsule "p095" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14416,11 +14281,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.870738, -0.017788792, 0.49142534, 0)
-            double3 xformOp:translate = (18.901427258255815, 0.15210025957701861, 0.9497982454128131)
+            double3 xformOp:translate = (18.901427258255815, 0.15210025957701861, 0.8723122423951098)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p105" (
+        def Capsule "p096" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14431,11 +14296,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.71908766, 0.3366211, 0.60794663, -0)
-            double3 xformOp:translate = (19.069062607139593, 0.10106773172057047, 0.996323463910548)
+            double3 xformOp:translate = (19.069062607139593, 0.10106773172057047, 0.9188374608928449)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p106" (
+        def Capsule "p097" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14446,11 +14311,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.74961406, -0.006238184, -0.6618458, 0)
-            double3 xformOp:translate = (18.570469414356758, 0.1825665710608573, 0.6383511741622989)
+            double3 xformOp:translate = (18.570469414356758, 0.1825665710608573, 0.5629887190360933)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p107" (
+        def Capsule "p098" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14461,11 +14326,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.6631161, 0.3151416, -0.67894244, 0)
-            double3 xformOp:translate = (18.331135180591257, 0.1380710025963881, 0.6426848175106596)
+            double3 xformOp:translate = (18.331135180591257, 0.1380710025963881, 0.5673223623844541)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p108" (
+        def Capsule "p099" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14476,11 +14341,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.5349763, 0.64519185, -0.5454611, 0)
-            double3 xformOp:translate = (18.190578913128142, 0.04276083044430346, 0.5988135858206833)
+            double3 xformOp:translate = (18.190578913128142, 0.04276083044430346, 0.5234511306944776)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p109" (
+        def Capsule "p100" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14491,11 +14356,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.7112093, -0.4660291, -0.5263062, 0)
-            double3 xformOp:translate = (18.30888687349121, 0.2256347056640649, 0.659439302032517)
+            double3 xformOp:translate = (18.30888687349121, 0.2256347056640649, 0.5829296541211956)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p110" (
+        def Capsule "p101" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14506,11 +14371,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.6349572, -0.45292848, -0.6258476, 0)
-            double3 xformOp:translate = (18.158510786786714, 0.3425876711581631, 0.6358173155112943)
+            double3 xformOp:translate = (18.158510786786714, 0.3425876711581631, 0.5593076675999729)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p111" (
+        def Capsule "p102" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14521,11 +14386,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.5524729, -0.18408407, -0.8129494, 0)
-            double3 xformOp:translate = (17.968583399982684, 0.43539511801472364, 0.572480502908616)
+            double3 xformOp:translate = (17.968583399982684, 0.43539511801472364, 0.4959708549972945)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p112" (
+        def Capsule "p103" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14536,11 +14401,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.84978384, 0.49193403, -0.18938929, 0)
-            double3 xformOp:translate = (18.305015147141706, -0.48079819468468477, 0.7154588746932278)
+            double3 xformOp:translate = (18.305015147141706, -0.48079819468468477, 0.579485345335056)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p113" (
+        def Capsule "p104" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14551,11 +14416,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.7289911, 0.3492001, -0.58875406, 0)
-            double3 xformOp:translate = (18.1701145079262, -0.6547193859609591, 0.7865730583534081)
+            double3 xformOp:translate = (18.1701145079262, -0.6547193859609591, 0.6505995289952364)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p114" (
+        def Capsule "p105" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14566,11 +14431,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.60334486, 0.40631416, -0.68620974, 0)
-            double3 xformOp:translate = (18.01766633606811, -0.7450743854596307, 0.7718697779305661)
+            double3 xformOp:translate = (18.01766633606811, -0.7450743854596307, 0.6358962485723944)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p115" (
+        def Capsule "p106" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14581,11 +14446,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.69174767, 0.65462464, -0.30487978, 0)
-            double3 xformOp:translate = (14.858635589429891, 4.435242960531625, 2.6596770052894563)
+            double3 xformOp:translate = (14.858635589429891, 4.435242960531625, 2.662876679383754)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p116" (
+        def Capsule "p107" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14596,11 +14461,11 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.5891681, 0.48375615, -0.6471947, 0)
-            double3 xformOp:translate = (14.722989201765959, 4.245411703568378, 2.6241876165734808)
+            double3 xformOp:translate = (14.722989201765959, 4.245411703568378, 2.6273872906677784)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
-        def Capsule "p117" (
+        def Capsule "p108" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
@@ -14611,7 +14476,7 @@ def Xform "CollapsedBuilding" (
             color3f[] primvars:displayColor = [(0.25, 0.12, 0.07)]
             double radius = 0.009
             quatf xformOp:orient = (0.5289129, 0.5135103, -0.675691, 0)
-            double3 xformOp:translate = (14.587018718507, 4.1429837434976475, 2.555994758602055)
+            double3 xformOp:translate = (14.587018718507, 4.1429837434976475, 2.559194432696353)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
     }

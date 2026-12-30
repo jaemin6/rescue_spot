@@ -576,8 +576,9 @@ def collapsed_floor(b):
         x0, y0 = r.uniform(CRACK_X, 21), r.uniform(-5.6, 5.6)
         for _ in range(r.randint(1, 5)):
             x, y = x0 + r.uniform(-0.3, 0.3), y0 + r.uniform(-0.4, 0.4)
-            z = floor2_height(x, y) - SLAB / 2
-            held = floor2_top(b, x, y, 0.15) is not None  # 콘크리트에 박혀 있지 않은 철근은 만들지 않는다.
+            top = floor2_top(b, x, y)
+            held = top is not None  # 콘크리트 안에서 시작하지 않는 철근은 만들지 않는다.
+            z = (top if held else F2) - SLAB / 2
             point = (x, y, z)
             side, rise = r.uniform(0, 2 * math.pi), r.uniform(-0.25, 0.3)
             for _ in range(3):
