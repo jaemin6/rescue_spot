@@ -84,6 +84,7 @@ class Builder:
         self.stage.SetDefaultPrim(UsdGeom.Xform.Define(self.stage, ROOT).GetPrim())
         self.count = {}
         self.slabs = []  # 무너진 2층 바닥에서 남은 조각: (꼭짓점, 중심, 기울기)
+        self.profiles = []  # 벽 조각의 윗선: (축, 고정 좌표, 두께, 아래 높이, [(위치, 윗높이), ...])
         self.loose = []  # 무너진 2층에 놓은 잔해: (물체, x, y, 크기)
         self.materials = {name: self.make_material(name, color) for name, color in COLORS.items()}
         for name, (texture, tint, size) in TEXTURES.items():
@@ -242,6 +243,7 @@ class Builder:
                 tops = [min(top, limit(a + (b - a) * i / n)) for i, top in enumerate(tops)]
                 if min(tops) < z0 + 0.05:  # 눌려서 남은 것이 없다.
                     return
+            self.profiles.append((axis, fixed, thick, z0, [(a + (b - a) * i / n, top) for i, top in enumerate(tops)]))
             points, faces = [], []
             for i, top in enumerate(tops):
                 along = a + (b - a) * i / n
@@ -691,12 +693,14 @@ def broken_walls(b):
 def soot_patch(b, place, us, bottom, top, center, radius):
     """벽이나 바닥에 붙이는 그을음 스티커. place(u, v)는 면 위의 좌표를 맵 좌표로 바꾼다.
 
-    u는 us 범위, v는 bottom부터 top(u)까지 덮고, center에서 radius[m]까지 옅어진다. 충돌은 없다.
+    us는 (시작, 끝) 또는 나눌 위치의 목록이다. v는 bottom부터 top(u)까지 덮고, center에서 radius[m]까지 옅어진다. 충돌은 없다.
     """
-    n = max(1, round((us[1] - us[0]) / 0.15))
+    if len(us) == 2:
+        n = max(1, round((us[1] - us[0]) / 0.15))
+        us = [us[0] + (us[1] - us[0]) * i / n for i in range(n + 1)]
+    n = len(us) - 1
     points, uvs = [], []
-    for i in range(n + 1):
-        u = us[0] + (us[1] - us[0]) * i / n
+    for u in us:
         for v in (bottom, max(bottom, top(u))):
             points.append(Gf.Vec3f(*place(u, v)))
             uvs.append(Gf.Vec2f((u - center[0]) / (2 * radius) + 0.5, (v - center[1]) / (2 * radius) + 0.5))
@@ -710,21 +714,31 @@ def soot_patch(b, place, us, bottom, top, center, radius):
     UsdShade.MaterialBindingAPI.Apply(mesh.GetPrim()).Bind(b.soot)
 
 
+def soot_wall(b, axis, fixed, center, radius):
+    """부서진 벽의 양쪽 면과 윗면에 그을음을 붙인다. 벽의 실제 윗선을 그대로 따라간다."""
+    gap = 0.006
+    for a, f, thick, low, line in b.profiles:
+        if (a, f) != (axis, fixed) or line[-1][0] < center[0] - radius or line[0][0] > center[0] + radius:
+            continue
+        us, tops = [u for u, _ in line], dict(line)
+        at = (lambda u, w, z: (u, w, z)) if axis == 0 else (lambda u, w, z: (w, u, z))
+        for w in (fixed - thick / 2 - gap, fixed + thick / 2 + gap):
+            soot_patch(b, lambda u, v: at(u, w, v), us, low, tops.get, center, radius)
+        soot_patch(b, lambda u, v: at(u, v, tops[u] + gap), us, fixed - thick / 2, lambda u: fixed + thick / 2, (center[0], fixed), radius)
+
+
 def fire_marks(b):
     """불이 난 남동쪽의 그을음, 탄 나무, 재. 가까운 조각의 색은 Builder.burnt()가 정한다."""
     r = b.rng
     gap = 0.006  # 면과 겹쳐 깜빡이지 않게 띄우는 거리
-    south = lambda x: min(torn(11)(x + d) for d in (-0.35, -0.2, 0, 0.2, 0.35)) - 0.03
     corridor = lambda x: min(crushed(1.5)(x + d) for d in (-0.35, 0, 0.35)) - 0.03
-    side = T_OUT / 2 + gap
     # 1층 바닥과 천장, 2층 바닥
     soot_patch(b, lambda u, v: (u, v, gap), (15.5, 21.85), -5.85, lambda u: 0.2, FIRE[:2], 4.8)
     soot_patch(b, lambda u, v: (u, v, CEIL - gap), (8.5, CRACK_X), -5.85, lambda u: 1.4, (16.0, -3.2), 7.0)
     soot_patch(b, lambda u, v: (u, v, F2 + gap), (10.5, CRACK_X), -5.85, lambda u: 2.0, (15.8, -3.6), 5.0)
-    # 남쪽 외벽의 안쪽과 바깥쪽. 창문(19.5~20.8)은 비워 둔다.
-    for y in (Y0 + side, Y0 - side):
-        for us, cap in [((14.6, 19.45), CEIL), ((19.45, 20.85), 0.87), ((20.85, 21.9), CEIL)]:
-            soot_patch(b, lambda u, v: (u, y, v), us, 0.0, lambda u: min(cap, south(u)), (20.2, 0.9), 4.6)
+    # 남쪽 외벽과, 밑동만 남은 동쪽 외벽
+    soot_wall(b, 0, Y0, (20.2, 0.9), 4.6)
+    soot_wall(b, 1, X1, (FIRE[1], 0.3), 3.4)
     # 복도 북쪽 벽
     soot_patch(b, lambda u, v: (u, 1.5 - T_IN / 2 - gap, v), (13.05, 16.85), 0.0, corridor, (18.0, 1.8), 4.8)
 
