@@ -37,6 +37,7 @@ cd ~/rescue_spot/isaac/scripts
 
 | 무엇 | 위치 |
 |---|---|
+| 불이 난 곳: 그을음, 탄 나무, 재 | (20.4, -4.4) 둘레. 가까울수록 검다 |
 | 기울어진 기둥 3개 | (10, -1.5), (14, -1.5), (14, 1.5) |
 | 부러진 기둥 2개 (붕괴의 원인) | (18.6, -1.5), (18.6, 1.5) |
 | 무너진 외벽 | 동쪽 벽은 밑동만 남음. 남쪽, 북쪽 벽은 x 14.5부터 점점 낮아짐 |
@@ -68,3 +69,5 @@ V1과 V3은 평면 좌표가 같고 층만 다르다. 2D 지도에서는 같은 
 ```bash
 ~/isaac-sim/python.sh ~/rescue_spot/isaac/scripts/build_collapsed_building.py --seed 8
 ```
+
+콘크리트, 벽돌, 그을음 같은 무늬는 `isaac/worlds/textures/`에 있고, `python3 isaac/scripts/make_textures.py`로 다시 만든다.

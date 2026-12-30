@@ -61,7 +61,7 @@ COLORS = {
     "concrete": (0.48, 0.47, 0.45), "slab": (0.40, 0.40, 0.39), "plaster": (0.66, 0.63, 0.57),
     "brick": (0.42, 0.21, 0.15), "ground": (0.27, 0.26, 0.23), "wood": (0.36, 0.23, 0.12),
     "steel": (0.25, 0.12, 0.07), "shirt": (0.95, 0.32, 0.03), "pants": (0.06, 0.12, 0.35),
-    "skin": (0.72, 0.47, 0.35),
+    "skin": (0.72, 0.47, 0.35), "char": (0.025, 0.023, 0.022), "ash": (0.40, 0.39, 0.38),
 }
 # 무늬를 입히는 재질: (무늬 이름, 색조, 무늬 하나의 크기[m]). 무늬는 make_textures.py로 만든다.
 TEXTURES = {
@@ -69,6 +69,10 @@ TEXTURES = {
     "plaster": ("plaster", (1.0, 1.0, 1.0), 2.8), "brick": ("brick", (1.0, 1.0, 1.0), 1.0),
     "ground": ("ground", (1.0, 1.0, 1.0), 4.0), "wood": ("wood", (1.0, 1.0, 1.0), 1.0),
 }
+# 불이 난 곳. rescue_hazard/config/hazards.yaml의 fire.position과 같다.
+FIRE = (20.4, -4.4, 0.3)
+# 불에서 이 거리[m]보다 가까운 조각은 이만큼 어둡다 (밝기 배율).
+BURNT = [(2.4, 0.13), (3.6, 0.27), (5.0, 0.48), (6.6, 0.74)]
 
 
 class Builder:
@@ -80,6 +84,11 @@ class Builder:
         self.stage.SetDefaultPrim(UsdGeom.Xform.Define(self.stage, ROOT).GetPrim())
         self.count = {}
         self.materials = {name: self.make_material(name, color) for name, color in COLORS.items()}
+        for name, (texture, tint, size) in TEXTURES.items():
+            for level, (_, dark) in enumerate(BURNT):
+                burnt = UsdShade.Material.Define(self.stage, f"{ROOT}/Looks/{name}_burnt{level}")
+                self.materials[f"{name}_burnt{level}"] = self.textured(burnt, texture, [v * dark for v in tint], size)
+        self.soot = self.make_soot()
         friction = UsdShade.Material.Define(self.stage, f"{ROOT}/Looks/friction")
         api = UsdPhysics.MaterialAPI.Apply(friction.GetPrim())
         api.CreateStaticFrictionAttr(1.0)
@@ -118,6 +127,38 @@ class Builder:
             output.ConnectToSource(shader.ConnectableAPI(), "out")
         return material
 
+    def make_soot(self):
+        """그을음 스티커의 재질. 그림의 투명한 곳은 보이지 않는다."""
+        base = f"{ROOT}/Looks/soot"
+        material = UsdShade.Material.Define(self.stage, base)
+        uv = UsdShade.Shader.Define(self.stage, f"{base}/uv")
+        uv.CreateIdAttr("UsdPrimvarReader_float2")
+        uv.CreateInput("varname", Sdf.ValueTypeNames.Token).Set("st")
+        image = UsdShade.Shader.Define(self.stage, f"{base}/image")
+        image.CreateIdAttr("UsdUVTexture")
+        image.CreateInput("file", Sdf.ValueTypeNames.Asset).Set(Sdf.AssetPath("./textures/soot.png"))
+        for wrap in ("wrapS", "wrapT"):
+            image.CreateInput(wrap, Sdf.ValueTypeNames.Token).Set("clamp")
+        image.CreateInput("st", Sdf.ValueTypeNames.Float2).ConnectToSource(uv.ConnectableAPI(), "result")
+        shader = UsdShade.Shader.Define(self.stage, f"{base}/shader")
+        shader.CreateIdAttr("UsdPreviewSurface")
+        shader.CreateInput("diffuseColor", Sdf.ValueTypeNames.Color3f).Set(Gf.Vec3f(0.012, 0.011, 0.01))
+        shader.CreateInput("roughness", Sdf.ValueTypeNames.Float).Set(1.0)
+        shader.CreateInput("opacity", Sdf.ValueTypeNames.Float).ConnectToSource(image.ConnectableAPI(), "a")
+        shader.CreateInput("opacityThreshold", Sdf.ValueTypeNames.Float).Set(0.5)
+        material.CreateSurfaceOutput().ConnectToSource(shader.ConnectableAPI(), "surface")
+        return material
+
+    def burnt(self, material, pos, scale):
+        """불에서 가까운 조각일수록 어두운 재질을 고른다. 큰 물체는 한 색으로 칠하지 않고 그을음 스티커를 붙인다."""
+        if material not in TEXTURES or pos is None or (scale is not None and max(scale) > 4):
+            return material
+        distance = math.dist(pos, FIRE) * (1 + 0.18 * rough(pos[0] * 1.3, 61) + 0.18 * rough(pos[1] * 1.3, 62))
+        for level, (limit, _) in enumerate(BURNT):
+            if distance < limit:
+                return f"{material}_burnt{level}"
+        return material
+
     def path(self, group):
         parent = f"{ROOT}/{group}"
         if not self.stage.GetPrimAtPath(parent):
@@ -135,7 +176,7 @@ class Builder:
             geom.AddScaleOp().Set(Gf.Vec3f(*scale))
         geom.CreateDisplayColorAttr([Gf.Vec3f(*COLORS[material])])
         prim = geom.GetPrim()
-        UsdShade.MaterialBindingAPI.Apply(prim).Bind(self.materials[material])
+        UsdShade.MaterialBindingAPI.Apply(prim).Bind(self.materials[self.burnt(material, pos, scale)])
         if collide:
             UsdPhysics.CollisionAPI.Apply(prim)
         return prim
@@ -591,6 +632,67 @@ def broken_walls(b):
             b.chunk("BrokenWalls", (r.uniform(*xs), r.uniform(*ys), size[2] * 0.35), size, r.choice(["plaster", "plaster", "brick"]))
 
 
+def soot_patch(b, place, us, bottom, top, center, radius):
+    """벽이나 바닥에 붙이는 그을음 스티커. place(u, v)는 면 위의 좌표를 맵 좌표로 바꾼다.
+
+    u는 us 범위, v는 bottom부터 top(u)까지 덮고, center에서 radius[m]까지 옅어진다. 충돌은 없다.
+    """
+    n = max(1, round((us[1] - us[0]) / 0.15))
+    points, uvs = [], []
+    for i in range(n + 1):
+        u = us[0] + (us[1] - us[0]) * i / n
+        for v in (bottom, max(bottom, top(u))):
+            points.append(Gf.Vec3f(*place(u, v)))
+            uvs.append(Gf.Vec2f((u - center[0]) / (2 * radius) + 0.5, (v - center[1]) / (2 * radius) + 0.5))
+    mesh = UsdGeom.Mesh.Define(b.stage, b.path("Soot"))
+    mesh.CreatePointsAttr(points)
+    mesh.CreateFaceVertexCountsAttr([4] * n)
+    mesh.CreateFaceVertexIndicesAttr([k for i in range(n) for k in (2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1)])
+    mesh.CreateSubdivisionSchemeAttr("none")
+    mesh.CreateDoubleSidedAttr(True)
+    UsdGeom.PrimvarsAPI(mesh).CreatePrimvar("st", Sdf.ValueTypeNames.TexCoord2fArray, UsdGeom.Tokens.vertex).Set(uvs)
+    UsdShade.MaterialBindingAPI.Apply(mesh.GetPrim()).Bind(b.soot)
+
+
+def fire_marks(b):
+    """불이 난 남동쪽의 그을음, 탄 나무, 재. 가까운 조각의 색은 Builder.burnt()가 정한다."""
+    r = b.rng
+    gap = 0.006  # 면과 겹쳐 깜빡이지 않게 띄우는 거리
+    south = lambda x: min(torn(11)(x + d) for d in (-0.35, -0.2, 0, 0.2, 0.35)) - 0.03
+    corridor = lambda x: min(crushed(1.5)(x + d) for d in (-0.35, 0, 0.35)) - 0.03
+    side = T_OUT / 2 + gap
+    # 1층 바닥과 천장, 2층 바닥
+    soot_patch(b, lambda u, v: (u, v, gap), (15.5, 21.85), -5.85, lambda u: 0.2, FIRE[:2], 4.8)
+    soot_patch(b, lambda u, v: (u, v, CEIL - gap), (8.5, CRACK_X), -5.85, lambda u: 1.4, (16.0, -3.2), 7.0)
+    soot_patch(b, lambda u, v: (u, v, F2 + gap), (10.5, CRACK_X), -5.85, lambda u: 2.0, (15.8, -3.6), 5.0)
+    # 남쪽 외벽의 안쪽과 바깥쪽. 창문(19.5~20.8)은 비워 둔다.
+    for y in (Y0 + side, Y0 - side):
+        for us, cap in [((14.6, 19.45), CEIL), ((19.45, 20.85), 0.87), ((20.85, 21.9), CEIL)]:
+            soot_patch(b, lambda u, v: (u, y, v), us, 0.0, lambda u: min(cap, south(u)), (20.2, 0.9), 4.6)
+    # 복도 북쪽 벽
+    soot_patch(b, lambda u, v: (u, 1.5 - T_IN / 2 - gap, v), (13.05, 16.85), 0.0, corridor, (18.0, 1.8), 4.8)
+
+    # 타다 남은 각목
+    for _ in range(16):
+        x, y = min(21.6, r.gauss(FIRE[0], 1.0)), max(-5.6, r.gauss(FIRE[1], 0.8))
+        z = floor2_height(x, y) + 0.1 if r.random() < 0.6 else 0.12
+        size = (r.uniform(0.5, 1.9), r.uniform(0.05, 0.12), r.uniform(0.05, 0.12))
+        b.solid("Burnt", (x, y, z), size, (r.uniform(-20, 20), r.uniform(-16, 16), r.uniform(0, 180)), "wood")
+    # 재와 숯 부스러기
+    for name in ("char", "ash"):
+        points, faces = [], []
+        for i in range(1100):
+            x, y = r.gauss(FIRE[0], 1.5), r.gauss(FIRE[1], 1.2)
+            if not (15 < x < 21.8 and -5.85 < y < 2):
+                continue
+            z = floor2_height(x, y) if i % 2 else 0.0
+            size, turn, k = 0.01 + 0.05 * r.random() ** 2, r.uniform(0, 6.28), len(points)
+            points += [(x + size * math.cos(turn + 2.1 * j), y + size * math.sin(turn + 2.1 * j), z) for j in range(3)]
+            points.append((x, y, z + size * r.uniform(0.3, 0.8)))
+            faces += [(k, k + 1, k + 3), (k + 1, k + 2, k + 3), (k + 2, k, k + 3)]
+        b.mesh("Burnt", points, faces, name, None)
+
+
 def furniture(b):
     def table(x, y, z):
         b.box("Furniture", (x - 0.6, y - 0.35, z + 0.7), (x + 0.6, y + 0.35, z + 0.75), "wood")
@@ -665,6 +767,7 @@ def main():
     fallen_walls(b)
     gravel(b)
     fallen_room(b)
+    fire_marks(b)
     b.stage.GetRootLayer().Save()
 
     info = {

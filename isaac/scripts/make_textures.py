@@ -1,6 +1,6 @@
-"""맵에 입힐 무늬(콘크리트, 벽돌, 회벽, 나무, 흙)를 만든다. 사진을 쓰지 않고 난수로 그린다.
+"""맵에 입힐 무늬(콘크리트, 벽돌, 회벽, 나무, 흙, 그을음)를 만든다. 사진을 쓰지 않고 난수로 그린다.
 
-출력: isaac/worlds/textures/*.jpg  (이어 붙여도 경계가 보이지 않는 무늬)
+출력: isaac/worlds/textures/*.jpg  (이어 붙여도 경계가 보이지 않는 무늬), soot.png (가운데가 짙은 그을음)
 사용법: python3 make_textures.py
 """
 
@@ -70,6 +70,15 @@ def main():
     # 흙바닥
     shade = 1 + 0.16 * noise(1.5) + 0.12 * noise(0.5)
     save("ground", (0.25, 0.23, 0.20), shade)
+
+    # 그을음: 가운데가 짙고 바깥은 투명하다. 반투명 대신 고운 점을 뿌려, 렌더러 설정과 상관없이 옅어 보이게 한다.
+    radius = np.hypot(x - 0.5, y - 0.5) * 2
+    cover = np.exp(-2.4 * (radius * (1 + 0.16 * noise(1.8))) ** 2) * np.clip((1 - radius) * 4, 0, 1)
+    dots = rng.random((N, N)) < np.clip(1.15 * cover + 0.08 * noise(1.3) * cover, 0, 0.97)
+    soot = np.zeros((N, N, 4), np.uint8)
+    soot[..., :3] = 7
+    soot[..., 3] = dots * 255
+    Image.fromarray(soot).save(OUT / "soot.png", optimize=True)
     print(f"[rescue_spot] 저장: {OUT}")
 
 
