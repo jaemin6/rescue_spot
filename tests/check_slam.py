@@ -106,7 +106,21 @@ def position_errors(truth, position, rotation):
     return np.hypot(gap[:, 0], gap[:, 1]), np.linalg.norm(gap, axis=1), turn
 
 
-def check_position(node):
+def print_by_floor(truth, position, rotation, start):
+    """계단을 오른 녹화라면 1층, 계단, 2층으로 나누어 오차를 보여 준다. 높이 차이는 +면 추정이 더 높다."""
+    height = truth[:, 3] + start[2]   # 바닥에서 몸통까지. 1층에 서면 약 0.5, 2층에 서면 약 3.3 (m)
+    if np.ptp(height[len(height) // 10:]) < 1.0:
+        return
+    _, to_truth = match_start(truth, position, rotation)
+    gap = to_truth(position) - truth[:, 1:4]
+    full = np.linalg.norm(gap, axis=1)
+    print(f"{'  나누어 보면 (cm)':<18}{'평균':>6}{'최대':>6}   높이 차이 평균")
+    for name, part in (("1층", height < 0.65), ("계단", (height >= 0.65) & (height <= 3.15)), ("2층", height > 3.15)):
+        if part.any():
+            print(f"    {name:<14}{full[part].mean() * 100:8.1f}{full[part].max() * 100:8.1f}{gap[part, 2].mean() * 100:+10.1f}")
+
+
+def check_position(node, start):
     """위치를 채점하고, 지도 좌표를 정답 좌표로 옮기는 함수를 돌려준다."""
     truth, odom = np.array(node.truth), np.array(node.odom)
     fix = np.array(sorted(node.fix)) if node.fix else None
@@ -139,6 +153,8 @@ def check_position(node):
             scores.append((f"{name} 3D", full))
         for label, error in scores:
             print(f"{label:<16}{error.mean() * 100:8.1f}{error.max() * 100:8.1f}{error[-1] * 100:8.1f}   {turn.mean():.2f}")
+        if name != "SLAM" or node.cloud is not None:
+            print_by_floor(truth, position, rotation, start)
     return match_start(truth, *methods[-1][1:])[1]
 
 
@@ -196,8 +212,9 @@ def main():
             rclpy.spin_once(node, timeout_sec=0.2)
     except KeyboardInterrupt:
         pass
-    to_truth = check_position(node)
-    check_map(node, to_truth, np.array(starts[args.start][:3]))
+    start = np.array(starts[args.start][:3])
+    to_truth = check_position(node, start)
+    check_map(node, to_truth, start)
     node.destroy_node()
     rclpy.try_shutdown()
 
