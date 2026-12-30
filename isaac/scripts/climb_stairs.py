@@ -29,6 +29,7 @@ from spot_stairs_policy import SpotStairsPolicy
 PHYSICS_HZ = 500   # Spot 정책이 학습된 물리 주기
 RENDER_HZ = 20
 STAIRS = json.loads((WORLDS / "collapsed_building.json").read_text(encoding="utf-8"))["stairs"]
+START_HEIGHT = 0.8   # 더 낮으면 펴진 다리가 바닥에 박혀 튕겨 오른다 (m)
 BOTTOM, TOP = np.array(STAIRS["bottom"]), np.array(STAIRS["top"])   # 계단 앞과 계단 위
 
 
@@ -37,7 +38,7 @@ class Spot:
 
     def __init__(self, world):
         policy = SpotStairsPolicy if args.policy == "stairs" else SpotFlatTerrainPolicy
-        self.policy = policy(prim_path="/World/Spot", name="Spot", position=BOTTOM + [0, 0, 0.6])
+        self.policy = policy(prim_path="/World/Spot", name="Spot", position=BOTTOM + [0, 0, START_HEIGHT])
         self.command = np.zeros(3)   # 앞(m/s), 왼쪽(m/s), 왼쪽으로 회전(rad/s)
         self.ready = False
         world.reset()
