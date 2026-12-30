@@ -17,79 +17,127 @@ def Xform "CollapsedBuilding" (
     {
         def Material "concrete"
         {
-            token outputs:surface.connect = </CollapsedBuilding/Looks/concrete/shader.outputs:surface>
+            token outputs:mdl:displacement.connect = </CollapsedBuilding/Looks/concrete/shader.outputs:out>
+            token outputs:mdl:surface.connect = </CollapsedBuilding/Looks/concrete/shader.outputs:out>
+            token outputs:mdl:volume.connect = </CollapsedBuilding/Looks/concrete/shader.outputs:out>
 
             def Shader "shader"
             {
-                uniform token info:id = "UsdPreviewSurface"
-                color3f inputs:diffuseColor = (0.48, 0.47, 0.45)
-                float inputs:roughness = 0.9
-                token outputs:surface
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                asset inputs:diffuse_texture = @./textures/concrete.jpg@
+                color3f inputs:diffuse_tint = (1, 1, 1)
+                bool inputs:project_uvw = 1
+                float inputs:reflection_roughness_constant = 0.95
+                float2 inputs:texture_scale = (0.4, 0.4)
+                bool inputs:world_or_object = 1
+                token outputs:out
             }
         }
 
         def Material "slab"
         {
-            token outputs:surface.connect = </CollapsedBuilding/Looks/slab/shader.outputs:surface>
+            token outputs:mdl:displacement.connect = </CollapsedBuilding/Looks/slab/shader.outputs:out>
+            token outputs:mdl:surface.connect = </CollapsedBuilding/Looks/slab/shader.outputs:out>
+            token outputs:mdl:volume.connect = </CollapsedBuilding/Looks/slab/shader.outputs:out>
 
             def Shader "shader"
             {
-                uniform token info:id = "UsdPreviewSurface"
-                color3f inputs:diffuseColor = (0.4, 0.4, 0.39)
-                float inputs:roughness = 0.9
-                token outputs:surface
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                asset inputs:diffuse_texture = @./textures/concrete.jpg@
+                color3f inputs:diffuse_tint = (0.86, 0.87, 0.88)
+                bool inputs:project_uvw = 1
+                float inputs:reflection_roughness_constant = 0.95
+                float2 inputs:texture_scale = (0.3125, 0.3125)
+                bool inputs:world_or_object = 1
+                token outputs:out
             }
         }
 
         def Material "plaster"
         {
-            token outputs:surface.connect = </CollapsedBuilding/Looks/plaster/shader.outputs:surface>
+            token outputs:mdl:displacement.connect = </CollapsedBuilding/Looks/plaster/shader.outputs:out>
+            token outputs:mdl:surface.connect = </CollapsedBuilding/Looks/plaster/shader.outputs:out>
+            token outputs:mdl:volume.connect = </CollapsedBuilding/Looks/plaster/shader.outputs:out>
 
             def Shader "shader"
             {
-                uniform token info:id = "UsdPreviewSurface"
-                color3f inputs:diffuseColor = (0.66, 0.63, 0.57)
-                float inputs:roughness = 0.9
-                token outputs:surface
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                asset inputs:diffuse_texture = @./textures/plaster.jpg@
+                color3f inputs:diffuse_tint = (1, 1, 1)
+                bool inputs:project_uvw = 1
+                float inputs:reflection_roughness_constant = 0.95
+                float2 inputs:texture_scale = (0.35714287, 0.35714287)
+                bool inputs:world_or_object = 1
+                token outputs:out
             }
         }
 
         def Material "brick"
         {
-            token outputs:surface.connect = </CollapsedBuilding/Looks/brick/shader.outputs:surface>
+            token outputs:mdl:displacement.connect = </CollapsedBuilding/Looks/brick/shader.outputs:out>
+            token outputs:mdl:surface.connect = </CollapsedBuilding/Looks/brick/shader.outputs:out>
+            token outputs:mdl:volume.connect = </CollapsedBuilding/Looks/brick/shader.outputs:out>
 
             def Shader "shader"
             {
-                uniform token info:id = "UsdPreviewSurface"
-                color3f inputs:diffuseColor = (0.42, 0.21, 0.15)
-                float inputs:roughness = 0.9
-                token outputs:surface
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                asset inputs:diffuse_texture = @./textures/brick.jpg@
+                color3f inputs:diffuse_tint = (1, 1, 1)
+                bool inputs:project_uvw = 1
+                float inputs:reflection_roughness_constant = 0.95
+                float2 inputs:texture_scale = (1, 1)
+                bool inputs:world_or_object = 1
+                token outputs:out
             }
         }
 
         def Material "ground"
         {
-            token outputs:surface.connect = </CollapsedBuilding/Looks/ground/shader.outputs:surface>
+            token outputs:mdl:displacement.connect = </CollapsedBuilding/Looks/ground/shader.outputs:out>
+            token outputs:mdl:surface.connect = </CollapsedBuilding/Looks/ground/shader.outputs:out>
+            token outputs:mdl:volume.connect = </CollapsedBuilding/Looks/ground/shader.outputs:out>
 
             def Shader "shader"
             {
-                uniform token info:id = "UsdPreviewSurface"
-                color3f inputs:diffuseColor = (0.27, 0.26, 0.23)
-                float inputs:roughness = 0.9
-                token outputs:surface
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                asset inputs:diffuse_texture = @./textures/ground.jpg@
+                color3f inputs:diffuse_tint = (1, 1, 1)
+                bool inputs:project_uvw = 1
+                float inputs:reflection_roughness_constant = 0.95
+                float2 inputs:texture_scale = (0.25, 0.25)
+                bool inputs:world_or_object = 1
+                token outputs:out
             }
         }
 
         def Material "wood"
         {
-            token outputs:surface.connect = </CollapsedBuilding/Looks/wood/shader.outputs:surface>
+            token outputs:mdl:displacement.connect = </CollapsedBuilding/Looks/wood/shader.outputs:out>
+            token outputs:mdl:surface.connect = </CollapsedBuilding/Looks/wood/shader.outputs:out>
+            token outputs:mdl:volume.connect = </CollapsedBuilding/Looks/wood/shader.outputs:out>
 
             def Shader "shader"
             {
-                uniform token info:id = "UsdPreviewSurface"
-                color3f inputs:diffuseColor = (0.36, 0.23, 0.12)
-                float inputs:roughness = 0.9
-                token outputs:surface
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                asset inputs:diffuse_texture = @./textures/wood.jpg@
+                color3f inputs:diffuse_tint = (1, 1, 1)
+                bool inputs:project_uvw = 1
+                float inputs:reflection_roughness_constant = 0.95
+                float2 inputs:texture_scale = (1, 1)
+                bool inputs:world_or_object = 1
+                token outputs:out
             }
         }
 

@@ -63,6 +63,12 @@ COLORS = {
     "steel": (0.25, 0.12, 0.07), "shirt": (0.95, 0.32, 0.03), "pants": (0.06, 0.12, 0.35),
     "skin": (0.72, 0.47, 0.35),
 }
+# 무늬를 입히는 재질: (무늬 이름, 색조, 무늬 하나의 크기[m]). 무늬는 make_textures.py로 만든다.
+TEXTURES = {
+    "concrete": ("concrete", (1.0, 1.0, 1.0), 2.5), "slab": ("concrete", (0.86, 0.87, 0.88), 3.2),
+    "plaster": ("plaster", (1.0, 1.0, 1.0), 2.8), "brick": ("brick", (1.0, 1.0, 1.0), 1.0),
+    "ground": ("ground", (1.0, 1.0, 1.0), 4.0), "wood": ("wood", (1.0, 1.0, 1.0), 1.0),
+}
 
 
 class Builder:
@@ -84,11 +90,32 @@ class Builder:
 
     def make_material(self, name, color):
         material = UsdShade.Material.Define(self.stage, f"{ROOT}/Looks/{name}")
+        if name in TEXTURES:
+            return self.textured(material, *TEXTURES[name])
         shader = UsdShade.Shader.Define(self.stage, f"{ROOT}/Looks/{name}/shader")
         shader.CreateIdAttr("UsdPreviewSurface")
         shader.CreateInput("diffuseColor", Sdf.ValueTypeNames.Color3f).Set(Gf.Vec3f(*color))
         shader.CreateInput("roughness", Sdf.ValueTypeNames.Float).Set(0.9)
         material.CreateSurfaceOutput().ConnectToSource(shader.ConnectableAPI(), "surface")
+        return material
+
+    def textured(self, material, texture, tint, size):
+        """무늬를 입힌 재질. 물체마다 펼친 그림(UV)이 없어도 되도록 맵 좌표에서 세 방향으로 비춘다."""
+        shader = UsdShade.Shader.Define(self.stage, material.GetPath().AppendChild("shader"))
+        shader.CreateImplementationSourceAttr(UsdShade.Tokens.sourceAsset)
+        shader.SetSourceAsset(Sdf.AssetPath("OmniPBR.mdl"), "mdl")
+        shader.SetSourceAssetSubIdentifier("OmniPBR", "mdl")
+        types = Sdf.ValueTypeNames
+        for key, kind, value in [
+            ("diffuse_texture", types.Asset, Sdf.AssetPath(f"./textures/{texture}.jpg")),
+            ("diffuse_tint", types.Color3f, Gf.Vec3f(*tint)),
+            ("reflection_roughness_constant", types.Float, 0.95),
+            ("project_uvw", types.Bool, True), ("world_or_object", types.Bool, True),
+            ("texture_scale", types.Float2, Gf.Vec2f(1 / size, 1 / size)),
+        ]:
+            shader.CreateInput(key, kind).Set(value)
+        for output in (material.CreateSurfaceOutput("mdl"), material.CreateVolumeOutput("mdl"), material.CreateDisplacementOutput("mdl")):
+            output.ConnectToSource(shader.ConnectableAPI(), "out")
         return material
 
     def path(self, group):
