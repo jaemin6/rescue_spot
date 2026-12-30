@@ -1,0 +1,19 @@
+# 3D SLAM(rtabmap) 설정
+
+rtabmap:
+  ros__parameters:
+    use_sim_time: true
+
+    # 좌표
+    frame_id: base_link
+    map_frame_id: map
+
+    # 1. 입력: 기본값인 카메라를 끄고 3D LiDAR 점을 받는다
+    subscribe_rgb: false
+    subscribe_depth: false
+    subscribe_scan_cloud: true
+    approx_sync: false            # 점과 추정 위치의 시각이 똑같으므로 정확히 짝짓는다
+
+    # 2. 맞추는 방법: 사진 특징점(0) 대신 점끼리 맞춘다(1 = ICP)
+    # RTAB-Map 설정은 숫자도 따옴표로 감싼 문자열로 쓴다
+    Reg/Strategy: "1"
