@@ -28,6 +28,7 @@ parser.add_argument("--lidar", default="OS1_REV6_32ch20hz1024res", help="LiDAR �
 parser.add_argument("--lidar-height", type=float, default=0.20, help="몸통 중심에서 LiDAR까지 높이 [m]")
 parser.add_argument("--demo", nargs="?", const="auto", choices=["auto", "square", "floor1", "floor2"],
                     help="/cmd_vel 대신 자동 보행")
+parser.add_argument("--policy", default="flat", choices=["flat", "stairs"], help="걷는 정책 (stairs는 우리가 학습한 계단 정책)")
 parser.add_argument("--follow-cam", action="store_true", help="화면이 Spot을 뒤에서 따라감")
 parser.add_argument("--no-gt-tf", action="store_true", help="정답 odom->base_link TF를 끔 (SLAM이 발행할 때)")
 parser.add_argument("--no-dust", action="store_true", help="collapsed 맵의 먼지(안개) 효과를 끔")
@@ -70,6 +71,8 @@ from isaacsim.core.utils.viewports import set_camera_view
 from isaacsim.robot.policy.examples.robots import SpotFlatTerrainPolicy
 from isaacsim.storage.native import get_assets_root_path
 from pxr import Gf, Usd, UsdGeom, UsdLux, UsdPhysics
+
+from spot_stairs_policy import SpotStairsPolicy
 
 PHYSICS_HZ = 500  # Spot 정책이 학습된 물리 주기
 RENDER_HZ = 20  # LiDAR 회전 속도와 같아야 함
@@ -283,7 +286,8 @@ if assets is None:
     fail("Isaac Sim 에셋 서버에 연결하지 못했습니다. 인터넷 연결을 확인하세요.")
 
 add_reference_to_stage(args.env_usd or assets + ENVS[args.env], "/World/Environment")
-spot = SpotFlatTerrainPolicy(prim_path=SPOT_PATH, name="Spot", position=np.array(args.spawn))
+SpotPolicy = SpotStairsPolicy if args.policy == "stairs" else SpotFlatTerrainPolicy
+spot = SpotPolicy(prim_path=SPOT_PATH, name="Spot", position=np.array(args.spawn))
 simulation_app.update()
 
 stage = get_current_stage()
