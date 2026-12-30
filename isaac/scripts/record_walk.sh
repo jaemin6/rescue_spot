@@ -24,8 +24,8 @@ RECORD=$!
 SIM=$!
 trap 'kill -INT -- -$SIM -$RECORD 2>/dev/null' INT TERM
 
-# 경로를 다 걷거나 시뮬레이터가 꺼질 때까지 기다린다
-while kill -0 $SIM 2>/dev/null && ! grep -q "경로 '$ROUTE' 완료" "$LOG"; do sleep 0.5; done
+# 경로를 다 걷거나, 넘어지거나, 시뮬레이터가 꺼질 때까지 기다린다
+while kill -0 $SIM 2>/dev/null && ! grep -qE "경로 '$ROUTE' 완료|넘어졌습니다" "$LOG"; do sleep 0.5; done
 grep "^\[rescue_spot\]" "$LOG"
 grep -q "경로 '$ROUTE' 완료" "$LOG"
 DONE=$?
