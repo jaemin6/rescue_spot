@@ -476,6 +476,41 @@ def fallen_slab(b):
         rebar((x, PIT_Y0 - 0.02, CEIL + 0.1), (x + r.uniform(-0.15, 0.15), PIT_Y0 + r.uniform(0.35, 0.5), CEIL - r.uniform(0.1, 0.4)))
 
 
+def tipped(b, origin, rot, parts):
+    """상자 여러 개로 된 가구를 통째로 기울여 놓는다. parts는 (가구 기준 중심, 크기) 목록이다."""
+    ax, ay, az = (math.radians(v) for v in rot)
+    for (x, y, z), size in parts:
+        # 중심을 x, y, z축 순서로 돌린다.
+        y, z = y * math.cos(ax) - z * math.sin(ax), y * math.sin(ax) + z * math.cos(ax)
+        x, z = x * math.cos(ay) + z * math.sin(ay), -x * math.sin(ay) + z * math.cos(ay)
+        x, y = x * math.cos(az) - y * math.sin(az), x * math.sin(az) + y * math.cos(az)
+        b.solid("Spilled", (origin[0] + x, origin[1] + y, origin[2] + z), size, rot, "wood")
+
+
+def spilled(b):
+    """2층 구멍(PIT)으로 쏟아진 가구와 잔해. 1층 경로를 막지 않게 모두 구멍 아래에 둔다."""
+    r = b.rng
+    # 옆으로 넘어진 책상: 상판과 다리 4개
+    legs = [((x, y, -0.02), (0.06, 0.06, 0.7)) for x in (-0.5, 0.5) for y in (-0.27, 0.27)]
+    tipped(b, (19.55, -0.2, 0.36), (96, 0, -72), [((0, 0, 0.35), (1.15, 0.68, 0.05))] + legs)
+    # 바닥 조각을 타고 미끄러진 책장: 뒤판, 옆판 2개, 선반 5개 (길이가 x 방향)
+    shelf = [((0, 0, -0.16), (1.9, 0.9, 0.03))]
+    shelf += [((0, y, 0), (1.9, 0.04, 0.34)) for y in (-0.43, 0.43)]
+    shelf += [((x, 0, 0), (0.04, 0.86, 0.34)) for x in (-0.93, -0.47, 0.0, 0.47, 0.93)]
+    tipped(b, (20.04, -0.4, 1.92), (0, 45, 5), shelf)
+
+    # 2층 벽에서 떨어진 큰 조각
+    b.solid("Spilled", (21.5, 0.75, 0.6), (0.14, 1.1, 1.15), (0, -18, 8), "brick")
+    b.solid("Spilled", (19.5, 0.95, 0.22), (0.9, 0.7, 0.13), (10, 16, 25), "plaster")
+    # 콘크리트와 벽돌 덩어리: 구멍 가운데로 갈수록 높이 쌓인다.
+    for _ in range(34):
+        x, y = r.uniform(19.15, 21.65), r.uniform(-1.1, 1.15)
+        size = [r.uniform(0.14, 0.5) for _ in range(3)]
+        near = max(0.0, 1 - math.hypot(x - 20.7, y) / 1.3)
+        z = size[2] * 0.35 + near * r.uniform(0, 0.35)
+        b.chunk("Spilled", (x, y, z), size, r.choice(["concrete", "slab", "brick", "plaster"]))
+
+
 def broken_walls(b):
     """무너진 1층 내벽 둘레의 잔해. 벽의 구멍은 structure()에서 HOLE_Y, HOLE_X로 뚫는다."""
     r = b.rng
@@ -558,6 +593,7 @@ def main():
     pit_edge(b)
     broken_walls(b)
     fallen_slab(b)
+    spilled(b)
     b.stage.GetRootLayer().Save()
 
     info = {
