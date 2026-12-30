@@ -81,7 +81,7 @@ class SpotStairsEnvCfg(SpotFlatEnvCfg):
         # 원래 명령은 계속 돌게 해서 칸 밖으로 걸어 나가지 못한다
         command = self.commands.base_velocity
         command.heading_command = True
-        command.rel_heading_envs = 0.8   # 나머지 20%는 도는 속도를 직접 받는다
+        command.rel_heading_envs = 1.0   # 모두 정해진 방향을 향한다. 계속 도는 명령은 제자리를 맴돌아 승급하지 못한다
         # 승급하려면 20초에 6 m, 곧 0.3 m/s보다 빨리 걸어야 하므로 그보다 느린 명령과 뒤로 걷는 명령은 뺀다
         command.ranges.lin_vel_x = (0.4, 1.2)
         command.ranges.lin_vel_y = (-0.3, 0.3)
