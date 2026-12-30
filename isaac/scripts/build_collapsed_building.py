@@ -54,7 +54,7 @@ STAIRS = {"bottom": [8.3, 5.0, 0.0], "top": [13.9, 5.0, F2]}
 VICTIMS = [
     ("V1", 1, 19.8, 4.4, 80, "1층 북동쪽 방"),
     ("V2", 1, 14.6, -4.6, 15, "1층, 기울어진 2층 바닥이 시작되는 곳 아래"),
-    ("V3", 2, 19.8, 4.4, 80, "2층 북동쪽 방 (V1 바로 위)"),
+    ("V3", 2, 19.8, 4.4, 80, "무너져 내려앉은 2층 바닥 위 (V1 바로 위)"),
     ("V4", 2, 5.6, 4.2, -60, "2층 서쪽 방"),
 ]
 COLORS = {
@@ -281,8 +281,10 @@ def structure(b):
     b.wall("Floor2", (X0, Y1), (CRACK_X, Y1), F2, 2.6, T_OUT, "brick", win(6.0), broken=(1.4, 2.6))
     # 2층 내벽. 뚫린 바닥 둘레는 벽이나 난간으로 막아 추락을 막는다.
     b.wall("Floor2", (7.92, Y0), (7.92, Y1), F2, 2.6, T_IN, "plaster", [(-0.8, 0.8, 0, 2.6)], broken=(1.0, 2.4))
-    b.wall("Floor2", (15.5, 1.5), (15.5, Y1), F2, 2.6, T_IN, "plaster", [(3.95, 5.45, 0, 2.6)], broken=(1.4, 2.5))
-    b.wall("Floor2", (15.5, 1.5), (X1, 1.5), F2, 2.6, T_IN, "plaster", broken=(1.0, 2.4))
+    # 동쪽 방의 벽은 모두 쓰러졌다 (fallen_room()). limit로 아무것도 남기지 않되, 난수 순서를 지켜 붕괴 모양을 유지한다.
+    gone = lambda _: 0.0
+    b.wall("Floor2", (15.5, 1.5), (15.5, Y1), F2, 2.6, T_IN, "plaster", [(3.95, 5.45, 0, 2.6)], broken=(1.4, 2.5), limit=gone)
+    b.wall("Floor2", (15.5, 1.5), (X1, 1.5), F2, 2.6, T_IN, "plaster", broken=(1.0, 2.4), limit=gone)
     b.box("Floor2", (STAIR_X0 - 0.1, STAIR_Y0 - 0.1, F2), (STAIR_X1, STAIR_Y0, F2 + 0.9), "concrete")
     b.box("Floor2", (STAIR_X0 - 0.1, STAIR_Y0, F2), (STAIR_X0, STAIR_Y1, F2 + 0.9), "concrete")
     # 지붕은 서쪽 방 위에만 남았다.
@@ -345,7 +347,6 @@ def rubble(b):
     # 기울어진 판과 쓰러진 보
     b.solid("Rubble1", (15.6, 1.15, 0.8), (1.8, 0.1, 1.7), (-20, 0, 0), "plaster")
     b.solid("Rubble2", (10.6, -2.25, F2 + 0.65), (2.4, 0.15, 1.7), (38, 0, 0), "slab")
-    b.solid("Rubble2", (18.3, 1.95, F2 + 0.7), (2.0, 0.12, 1.5), (-25, 0, 0), "plaster")
     b.solid("Rubble1", (15.2, 2.6, 0.6), (2.2, 0.22, 0.22), (0, 24, 35), "wood")
 
 
@@ -484,6 +485,45 @@ def collapsed_floor(b):
                 point, rise = after, rise * r.uniform(0.2, 0.9) - 0.05
 
 
+def tipped(b, group, origin, rot, parts):
+    """상자 여러 개로 된 가구를 통째로 기울여 놓는다. parts는 (가구 기준 중심, 크기) 목록이다."""
+    ax, ay, az = (math.radians(v) for v in rot)
+    for (x, y, z), size in parts:
+        # 중심을 x, y, z축 순서로 돌린다.
+        y, z = y * math.cos(ax) - z * math.sin(ax), y * math.sin(ax) + z * math.cos(ax)
+        x, z = x * math.cos(ay) + z * math.sin(ay), -x * math.sin(ay) + z * math.cos(ay)
+        x, y = x * math.cos(az) - y * math.sin(az), x * math.sin(az) + y * math.cos(az)
+        b.solid(group, (origin[0] + x, origin[1] + y, origin[2] + z), size, rot, "wood")
+
+
+def fallen_room(b):
+    """무너진 바닥 위로 쏟아진 2층 동쪽 방: 쓰러진 벽, 남은 밑동, 가구."""
+    r = b.rng
+    # 쓰러지며 깨진 벽. 바닥 조각 위에 얹힌다.
+    on_floor = lambda x, y: floor2_height(x, y) + 0.17 + 0.07 * rough(x / 0.8, 41) + 0.07 * rough(y / 0.8, 42)
+    shatter(b, "FallenRoom", (15.8, 21.6), (-0.2, 1.4), 7, 2, on_floor, T_IN, "plaster", keep=lambda x, y: r.random() < 0.6, tilt=0.2)
+    shatter(b, "FallenRoom", (15.7, 17.3), (2.0, 5.7), 2, 5, on_floor, T_IN, "plaster", keep=lambda x, y: r.random() < 0.55, tilt=0.2)
+    # 벽이 서 있던 줄에 군데군데 남은 밑동
+    for a, c in [((15.5, 1.7), (15.5, 5.8)), ((15.7, 1.5), (21.6, 1.5))]:
+        length, t = math.dist(a, c), 0.0
+        while t < length:
+            width, tall = r.uniform(0.3, 0.9), 0.2 + 0.8 * r.random() ** 2
+            if r.random() < 0.55:
+                x, y = (p + (q - p) * min(1.0, (t + width / 2) / length) for p, q in zip(a, c))
+                size = (T_IN, width, tall) if a[0] == c[0] else (width, T_IN, tall)
+                b.solid("FallenRoom", (x, y, floor2_height(x, y) + tall / 2 - 0.08), size, (r.uniform(-14, 14), r.uniform(-14, 14), r.uniform(-6, 6)), "plaster")
+            t += width + r.uniform(0.0, 0.5)
+    # 엎어진 책장: 뒤판, 옆판 2개, 선반 5개 (길이가 x 방향)
+    shelf = [((0, 0, -0.16), (1.8, 0.9, 0.03))]
+    shelf += [((0, y, 0), (1.8, 0.04, 0.34)) for y in (-0.43, 0.43)]
+    shelf += [((x, 0, 0), (0.04, 0.86, 0.34)) for x in (-0.88, -0.44, 0.0, 0.44, 0.88)]
+    tipped(b, "FallenRoom", (20.6, 2.5, floor2_height(20.6, 2.5) + 0.33), (18, 9, 38), shelf)
+    # 뒤집힌 책상: 상판과 다리 (하나는 부러져 떨어졌다)
+    legs = [((x, y, -0.33), (0.06, 0.06, 0.62)) for x, y in [(-0.5, -0.27), (-0.5, 0.27), (0.5, 0.27)]]
+    tipped(b, "FallenRoom", (18.1, 3.3, floor2_height(18.1, 3.3) + 0.2), (166, -9, 27), [((0, 0, 0), (1.15, 0.68, 0.05))] + legs)
+    b.solid("FallenRoom", (18.7, 2.6, floor2_height(18.7, 2.6) + 0.12), (0.62, 0.06, 0.06), (0, 12, 70), "wood")
+
+
 def gravel(b):
     """바닥에 깔린 잔 부스러기. 밟히지 않는 장식이라 충돌은 없고, 재질마다 메시 하나로 묶는다."""
     r = b.rng
@@ -535,13 +575,17 @@ def furniture(b):
     table(21.2, 5.2, 0)
     table(4.9, 1.0, F2)
     b.solid("Furniture", (16.6, 5.6, 0.85), (1.2, 0.4, 1.7), (0, 0, 0), "wood")
-    b.solid("Furniture", (21.55, 5.0, F2 + 0.9), (0.4, 1.3, 1.8), (0, 0, 0), "wood")
 
 
 def victim(b, name, floor, x, y, yaw):
-    z = 0 if floor == 1 else F2
+    ground = (lambda px, py: 0.0) if floor == 1 else floor2_height
     c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
-    at = lambda u, v, h: (x + c * u - s * v, y + s * u + c * v, z + h)
+
+    def at(u, v, h):
+        """몸 기준 위치를 맵 좌표로. 기울어진 바닥에서는 몸도 바닥을 따라 눕는다."""
+        px, py = x + c * u - s * v, y + s * u + c * v
+        return (px, py, ground(px, py) + h)
+
     group = f"Victims/{name}"
     if not b.stage.GetPrimAtPath(f"{ROOT}/Victims"):
         UsdGeom.Xform.Define(b.stage, f"{ROOT}/Victims")
@@ -593,6 +637,7 @@ def main():
     collapsed_floor(b)
     fallen_walls(b)
     gravel(b)
+    fallen_room(b)
     b.stage.GetRootLayer().Save()
 
     info = {
@@ -600,7 +645,7 @@ def main():
         "floor_z": {"1": 0.0, "2": F2},
         "stairs": STAIRS,
         "east_floor2": {"crack_x": CRACK_X},
-        "victims": [{"id": n, "floor": f, "position": [x, y, 0.15 if f == 1 else F2 + 0.15], "place": place}
+        "victims": [{"id": n, "floor": f, "position": [x, y, 0.15 if f == 1 else round(floor2_height(x, y) + 0.15, 2)], "place": place}
                     for n, f, x, y, _, place in VICTIMS],
         "starts": STARTS,
         "routes": {k: [list(p) for p in v] for k, v in ROUTES.items()},
