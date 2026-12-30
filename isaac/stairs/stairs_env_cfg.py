@@ -26,9 +26,9 @@ STAIRS_TERRAIN = terrain_gen.TerrainGeneratorCfg(
     slope_threshold=0.75,
     curriculum=True,
     sub_terrains={
-        # 가운데가 낮다: 어느 쪽으로 걸어도 11단을 올라간다
+        # 가운데가 낮다: 어느 쪽으로 걸어도 13단을 올라간다
         "stairs_up": terrain_gen.MeshInvertedPyramidStairsTerrainCfg(proportion=0.5, **stairs),
-        # 가운데가 높다: 어느 쪽으로 걸어도 내려간다
+        # 가운데가 높다: 어느 쪽으로 걸어도 13단을 내려간다
         "stairs_down": terrain_gen.MeshPyramidStairsTerrainCfg(proportion=0.2, **stairs),
         # 평지와 작은 요철: 원래의 걸음을 잊지 않게 한다
         "flat": terrain_gen.MeshPlaneTerrainCfg(proportion=0.15),
