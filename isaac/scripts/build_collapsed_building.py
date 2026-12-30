@@ -36,17 +36,18 @@ COLUMN = 0.34  # 기둥 굵기
 HOLE_Y = [(11.5, 11.8, 0, 1.3), (11.8, 12.3, 0, 1.95), (12.3, 12.7, 0, 1.75), (12.7, 13.0, 0.3, 1.45)]  # y = 1.5 벽
 HOLE_X = [(3.0, 3.3, 0.9, CEIL), (3.3, 3.8, 0.45, CEIL), (3.8, 4.2, 0.7, CEIL)]  # x = 14 벽
 
-# 동쪽 붕괴: 2층 바닥이 x = CRACK_X에서 부러져 동쪽으로 기울어 내려앉았다.
-CRACK_X, TILT = 14.5, 15.0  # 부러진 위치, 기울기[도]
+# 동쪽 붕괴: 2층 바닥이 x = CRACK_X부터 부서져 내려앉았다. 기둥이 부러진 가운데가 가장 깊다.
+CRACK_X = 14.4
+
 # 계단 (16단, 한 단 0.175m)
 STAIR_X0, STAIR_X1, STAIR_Y0, STAIR_Y1, RISERS = 9.0, 13.5, 4.1, 5.9, 16
 
 STARTS = {"entrance": [0.0, 0.0, 0.8], "floor2": [11.0, -0.3, F2 + 0.8]}
 ROUTES = {
-    "floor1": [(5.5, 0), (6.7, 0.3), (6.7, 2.9), (11.5, 2.8), (6.7, 2.9), (6.7, -0.3), (13, -0.4), (17.7, -0.4),
-               (17.7, 3.4), (17.7, -0.4), (16, -0.4), (16, -2.4), (7.0, -2.4), (6.1, -1.5), (5.5, 0), (0.5, 0)],
-    "floor2": [(14.6, -0.3), (14.6, 4.7), (18.3, 4.7), (14.6, 4.7), (14.6, -0.3), (6.3, 0), (6.2, 2.6),
-               (6.3, 0), (16.6, -0.4), (17.4, -2.2), (20.0, -2.3), (20.0, -4.2)],
+    # 동쪽은 무너져 지나갈 수 없으므로 x = 16에서 돌아온다.
+    "floor1": [(5.5, 0), (6.7, 0.3), (6.7, 2.9), (11.5, 2.8), (6.7, 2.9), (6.7, -0.3), (13, -0.4), (16, -0.4),
+               (16, -2.4), (7.0, -2.4), (6.1, -1.5), (5.5, 0), (0.5, 0)],
+    "floor2": [(13.2, -0.4), (13.2, 2.7), (13.2, -0.4), (6.3, 0), (6.2, 2.6), (6.3, 0), (13.2, -0.6), (13.2, -4.0)],
 }
 STAIRS = {"bottom": [8.3, 5.0, 0.0], "top": [13.9, 5.0, F2]}
 # 이름, 층, x, y, 누운 방향[도]. V1과 V3은 평면 좌표가 같고 층만 다르다.
@@ -122,6 +123,7 @@ class Builder:
         self.finish(cube, material, center, rot, size)
 
     def mesh(self, group, points, faces, material, approximation, pos=None, rot=None):
+        """approximation이 None이면 충돌이 없는 장식이다."""
         mesh = UsdGeom.Mesh.Define(self.stage, self.path(group))
         mesh.CreatePointsAttr([Gf.Vec3f(*p) for p in points])
         mesh.CreateFaceVertexCountsAttr([len(f) for f in faces])
@@ -134,7 +136,9 @@ class Builder:
             normals += [Gf.Cross(b - a, c - a).GetNormalized()] * len(face)
         mesh.CreateNormalsAttr(normals)
         mesh.SetNormalsInterpolation("faceVarying")
-        prim = self.finish(mesh, material, pos, rot)
+        prim = self.finish(mesh, material, pos, rot, collide=approximation is not None)
+        if approximation is None:
+            return
         UsdPhysics.MeshCollisionAPI.Apply(prim).CreateApproximationAttr(approximation)
 
     def chunk(self, group, center, size, material="concrete"):
@@ -215,21 +219,30 @@ class Builder:
         UsdGeom.Xformable(light).AddTranslateOp().Set(Gf.Vec3d(*pos))
 
 
-def floor2_height(x):
-    """2층 바닥 윗면의 높이. 동쪽은 기울어 있다."""
-    return F2 - max(0.0, x - CRACK_X) * math.tan(math.radians(TILT))
+def rough(t, seed):
+    """불규칙하지만 이어지는 값 (-1~1). 같은 seed면 항상 같은 모양이다."""
+    i = math.floor(t)
+    a, c = (random.Random(seed * 1009 + k).uniform(-1, 1) for k in (i, i + 1))
+    f = t - i
+    return a + (c - a) * f * f * (3 - 2 * f)
 
 
-def crushed(x):
-    """1층 내벽이 남을 수 있는 높이: 기울어진 2층 바닥의 바로 아래."""
-    return min(CEIL, floor2_height(x) - SLAB / math.cos(math.radians(TILT)) - 0.02)
+def floor2_height(x, y):
+    """2층 바닥 윗면의 높이. 동쪽은 가운데가 깊게, 남쪽과 북쪽 벽 쪽은 덜 꺼졌다."""
+    depth = 2.2 - 0.7 * (abs(y) / 5.9) ** 1.5 - 0.05 * max(0.0, y) + 0.18 * rough(y / 1.7, 3)
+    s = max(0.0, min(1.0, (x - CRACK_X) / (4.8 + 0.9 * rough(y / 2.1, 5))))
+    return F2 - depth * s * s * (3 - 2 * s)
 
 
-def torn(x):
+def crushed(y):
+    """y에 있는 1층 내벽이 남을 수 있는 높이: 꺼진 2층 바닥의 바로 아래."""
+    return lambda x: min(CEIL, floor2_height(x, y) - SLAB - 0.12)
+
+
+def torn(seed):
     """1층 남쪽, 북쪽 외벽이 남은 높이. 동쪽으로 갈수록 들쭉날쭉하게 낮아진다."""
-    if x <= CRACK_X:
-        return CEIL
-    return min(CEIL, max(0.4, CEIL - 0.27 * (x - CRACK_X) + 0.22 * math.sin(4.7 * x) + 0.13 * math.sin(11.3 * x)))
+    return lambda x: CEIL if x <= CRACK_X else min(
+        CEIL, max(0.25, CEIL - 0.24 * (x - CRACK_X) + 0.55 * rough(x / 1.3, seed) + 0.2 * rough(x / 0.4, seed + 1)))
 
 
 def structure(b):
@@ -239,18 +252,18 @@ def structure(b):
     win = lambda *xs: [(x, x + 1.3, 0.9, 2.0) for x in xs]
     b.wall("Floor1", (X0, Y0), (X0, Y1), 0, CEIL, T_OUT, "brick", [(-1.1, 1.1, 0, 2.3)] + win(-4.6, 3.0))
     b.wall("Floor1", (X1, Y0), (X1, Y1), 0, CEIL, T_OUT, "brick", broken=(0.2, 0.8))  # 동쪽 벽은 밑동만 남았다.
-    b.wall("Floor1", (X0, Y0), (X1, Y0), 0, CEIL, T_OUT, "brick", win(5.2, 10.5, 19.5), limit=torn)
-    b.wall("Floor1", (X0, Y1), (X1, Y1), 0, CEIL, T_OUT, "brick", win(5.6, 15.4, 19.0), limit=torn)
+    b.wall("Floor1", (X0, Y0), (X1, Y0), 0, CEIL, T_OUT, "brick", win(5.2, 10.5, 19.5), limit=torn(11))
+    b.wall("Floor1", (X0, Y1), (X1, Y1), 0, CEIL, T_OUT, "brick", win(5.6, 15.4, 19.0), limit=torn(21))
     # 1층 내벽
     b.wall("Floor1", (X0, 1.5), (X1, 1.5), 0, CEIL, T_IN, "plaster",
-           [(5.9, 7.5, 0, 2.2), (16.9, 18.5, 0, 2.2)] + HOLE_Y, limit=crushed)
+           [(5.9, 7.5, 0, 2.2), (16.9, 18.5, 0, 2.2)] + HOLE_Y, limit=crushed(1.5))
     b.wall("Floor1", (14.0, 1.5), (14.0, Y1), 0, CEIL, T_IN, "plaster", HOLE_X)
     b.wall("Floor1", (X0, -1.5), (X1, -1.5), 0, CEIL, T_IN, "plaster",
-           [(X0 + 0.3, 7.6, 0, CEIL), (14.8, 17.2, 0, CEIL)], broken=(0.7, 2.4), limit=crushed)
+           [(X0 + 0.3, 7.6, 0, CEIL), (14.8, 17.2, 0, CEIL)], broken=(0.7, 2.4), limit=crushed(-1.5))
     # 멀쩡한 기둥은 하나뿐이다. 나머지는 damaged_columns()에서 만든다.
     b.box("Floor1", (10.0 - COLUMN / 2, 1.5 - COLUMN / 2, 0), (10.0 + COLUMN / 2, 1.5 + COLUMN / 2, CEIL), "concrete")
 
-    # 2층 바닥판: 서쪽만 제자리에 남았고 계단 자리가 뚫려 있다. 동쪽은 tilted_floor()에서 만든다.
+    # 2층 바닥판: 서쪽만 제자리에 남았고 계단 자리가 뚫려 있다. 동쪽은 collapsed_floor()에서 만든다.
     for x0, x1, y0, y1 in [(X0, CRACK_X, Y0, STAIR_Y0), (X0, STAIR_X0, STAIR_Y0, Y1), (STAIR_X1, CRACK_X, STAIR_Y0, Y1)]:
         b.box("Slab2", (x0, y0, CEIL), (x1, y1, F2), "slab")
     # 계단 자리의 외벽 띠
@@ -325,12 +338,11 @@ def rubble(b):
                 was_outside = not (X0 < cx < X1 and Y0 < cy < Y1)
                 if outside == was_outside and not on_wall and is_clear(x, y, radius, floor):
                     near = math.hypot(x - cx, y - cy) / spread
-                    ground = 0 if floor == 1 else floor2_height(x)
+                    ground = 0 if floor == 1 else floor2_height(x, y)
                     lift = max(0.0, 0.5 - near) * biggest * r.uniform(0, 1.2)
                     b.chunk(f"Rubble{floor}", (x, y, ground + size[2] * 0.35 + lift), size, r.choice(["concrete", "concrete", "slab", "brick"]))
                     break
     # 기울어진 판과 쓰러진 보
-    b.solid("Rubble1", (19.9, -2.2, 0.5), (1.6, 0.12, 1.0), (32, 0, 0), "slab")
     b.solid("Rubble1", (15.6, 1.15, 0.8), (1.8, 0.1, 1.7), (-20, 0, 0), "plaster")
     b.solid("Rubble2", (10.6, -2.25, F2 + 0.65), (2.4, 0.15, 1.7), (38, 0, 0), "slab")
     b.solid("Rubble2", (18.3, 1.95, F2 + 0.7), (2.0, 0.12, 1.5), (-25, 0, 0), "plaster")
@@ -348,19 +360,19 @@ def tilted_column(b, x, y, lean_x, lean_y):
 
 
 def broken_column(b, x, y, stump, yaw):
-    """부러진 기둥: 밑동만 남고, 윗부분은 밑동에 걸쳐 yaw[도] 방향으로 쓰러졌다."""
+    """부러진 기둥: 밑동만 남고, 윗부분은 yaw[도] 방향으로 쓰러져 무너진 바닥에 깔렸다."""
     r = b.rng
     b.box("Columns", (x - COLUMN / 2, y - COLUMN / 2, 0), (x + COLUMN / 2, y + COLUMN / 2, stump), "concrete")
     b.chunk("Columns", (x, y, stump), (0.36, 0.36, 0.3))
-    length, pitch = 1.9, 20
+    length, pitch = 1.7, 3
     p, w = math.radians(pitch), math.radians(yaw)
     along = (math.cos(p) * math.cos(w), math.cos(p) * math.sin(w), -math.sin(p))
-    top = (x + 0.22 * math.cos(w), y + 0.22 * math.sin(w), stump + 0.2)  # 쓰러진 기둥의 위쪽 끝
+    top = (x + 0.35 * math.cos(w), y + 0.35 * math.sin(w), 0.24)  # 쓰러진 기둥의 위쪽 끝
     b.solid("Columns", [t + a * length / 2 for t, a in zip(top, along)], (length, COLUMN, COLUMN), (0, pitch, yaw), "concrete")
     # 부러진 자리에서 튀어나온 철근
     for dx in (-0.11, 0.11):
         for dy in (-0.11, 0.11):
-            end = (x + dx + r.uniform(-0.12, 0.12), y + dy + r.uniform(-0.12, 0.12), stump + r.uniform(0.3, 0.5))
+            end = (x + dx + r.uniform(-0.12, 0.12), y + dy + r.uniform(-0.12, 0.12), stump + r.uniform(0.15, 0.35))
             b.capsule("Columns", (x + dx, y + dy, stump - 0.1), end, 0.012, "steel")
 
 
@@ -371,8 +383,8 @@ def damaged_columns(b):
     tilted_column(b, 10.0, -1.5, -5, 12)
     tilted_column(b, 14.0, -1.5, 16, 4)
     tilted_column(b, 14.0, 1.5, 13, -3)
-    broken_column(b, 18.6, -1.5, 0.7, 14)
-    broken_column(b, 18.6, 1.5, 0.6, 52)
+    broken_column(b, 18.6, -1.5, 0.35, 24)
+    broken_column(b, 18.6, 1.5, 0.45, 67)
     # 기둥에서 떨어진 조각
     for cx, cy in [(10.0, -1.5), (14.0, -1.5), (18.9, -1.8), (14.2, 1.3), (18.9, 1.9)]:
         for _ in range(4):
@@ -381,67 +393,121 @@ def damaged_columns(b):
 
 
 def fallen_walls(b):
-    """건물 밖으로 넘어진 동쪽 외벽과 벽돌 더미."""
+    """건물 밖으로 쏟아진 외벽. 큰 판은 제각각 깨지고, 벽에서 멀수록 조각이 드물다."""
     r = b.rng
-    # 바깥으로 넘어진 큰 벽 조각: 중심 y, 폭, 길이, 기울기[도], 방향[도]
-    for y, width, length, pitch, yaw in [(-4.3, 2.2, 1.9, 14, 6), (-1.2, 2.6, 2.3, 10, -5), (2.0, 1.9, 1.7, 17, 9), (4.6, 2.0, 2.2, 12, -8)]:
-        z = length / 2 * math.sin(math.radians(pitch)) + 0.08
-        b.solid("FallenWalls", (X1 + 0.35 + length / 2, y, z), (length, width, T_OUT), (0, pitch, yaw), "brick")
-    # 동쪽 벽을 따라 쌓인 더미와, 낮아진 남쪽, 북쪽 벽 바깥의 더미: x 범위, y 범위, 개수
-    for xs, ys, n in [((22.3, 25.0), (-6.5, 6.5), 60), ((17.0, 22.5), (-7.6, -6.4), 26), ((17.0, 22.5), (6.4, 7.6), 26)]:
+    # 바깥으로 넘어지며 깨진 동쪽 벽
+    lean = lambda x, y: 0.42 - 0.13 * (x - X1) + 0.16 * rough(y / 1.1, 31) + 0.1 * rough(x / 0.7, 32)
+    shatter(b, "FallenWalls", (X1 + 0.25, 25.2), (-6.3, 6.4), 4, 11, lean, T_OUT, "brick",
+            keep=lambda x, y: r.random() < 0.85 - 0.22 * (x - X1), tilt=0.22)
+    # 무너진 벽을 따라 쌓인 덩어리: 시작점, 끝점, 바깥 방향, 개수
+    for a, c, out, n in [((22.2, -6), (22.2, 6), (1, 0), 85), ((16.0, -6.2), (22, -6.2), (0, -1), 48), ((16.5, 6.2), (22, 6.2), (0, 1), 40)]:
         for _ in range(n):
-            size = [r.uniform(0.15, 0.6), r.uniform(0.15, 0.5), r.uniform(0.12, 0.35)]
-            x, y = r.uniform(*xs), r.uniform(*ys)
-            b.chunk("FallenWalls", (x, y, size[2] * 0.35 + r.uniform(0, 0.12)), size, r.choice(["brick", "brick", "brick", "concrete"]))
+            t, away = r.random(), min(3.5, r.expovariate(1.1))
+            size = 0.1 + 0.55 * r.random() ** 3  # 작은 조각이 많고 큰 조각은 드물다.
+            x, y = (p + (q - p) * t + o * away for p, q, o in zip(a, c, out))
+            pile = max(0.0, 0.45 - 0.3 * away) * r.random()
+            b.chunk("FallenWalls", (x, y, size * 0.2 + pile), (size, size * r.uniform(0.5, 1), size * r.uniform(0.35, 0.8)),
+                    r.choice(["brick", "brick", "brick", "concrete", "plaster"]))
 
 
-def broken_slab(b, center, length, width, rot):
-    """동쪽 끝이 들쭉날쭉하게 부러진 바닥판 조각. 회전하기 전에는 길이가 x, 폭이 y 방향이다."""
-    n = max(2, round(width / 0.25))
-    points, faces = [], []
-    for i in range(n + 1):
-        y = width * (i / n - 0.5)
-        x0 = -length / 2
-        x1 = length / 2 - b.rng.uniform(0, 0.25)
-        points += [(x0, y, -SLAB / 2), (x1, y, -SLAB / 2), (x1, y, SLAB / 2), (x0, y, SLAB / 2)]
-    for i in range(n):
-        p, q = 4 * i, 4 * (i + 1)
-        faces += [(p, q, q + 1, p + 1), (p + 3, p + 2, q + 2, q + 3), (p + 1, q + 1, q + 2, p + 2), (p, p + 3, q + 3, q)]
-    e = 4 * n
-    faces += [(0, 1, 2, 3), (e + 3, e + 2, e + 1, e)]
-    b.mesh("TiltedFloor", points, faces, "slab", "none", center, rot)
+def shatter(b, group, xs, ys, nx, ny, height, thick, material, keep, tilt, calm=()):
+    """xs × ys 넓이의 판을 불규칙한 조각으로 깨서 height(x, y) 높이에 내려놓는다.
 
-
-def tilted_floor(b):
-    """동쪽 2층 바닥. 세 조각으로 갈라진 채 서쪽은 부러진 자리에 걸리고 동쪽은 주저앉았다."""
+    keep(x, y)가 False인 조각은 떨어져 나간다. calm에 있는 점을 덮는 조각은 흔들지 않는다.
+    """
     r = b.rng
-    run = X1 - T_OUT / 2 - 0.1 - CRACK_X
-    for y0, y1, pitch in [(-5.88, -2.1, TILT + 0.5), (-2.06, 1.4, TILT - 0.5), (1.44, 5.88, TILT)]:
-        p = math.radians(pitch)
-        # 윗면의 서쪽 끝이 남은 2층 바닥의 끝 (CRACK_X, F2)와 정확히 만나게 놓는다.
-        length = run / math.cos(p)
-        along = (math.cos(p), -math.sin(p))
-        down = (-math.sin(p) * SLAB / 2, -math.cos(p) * SLAB / 2)
-        center = (CRACK_X + along[0] * length / 2 + down[0], (y0 + y1) / 2, F2 + along[1] * length / 2 + down[1])
-        broken_slab(b, center, length, y1 - y0, (0, pitch, 0))
-    # 부러진 자리 아래로 휘어져 나온 철근
-    for i in range(30):
-        y = -5.6 + i * 0.385
-        middle = (CRACK_X + r.uniform(0.05, 0.2), y + r.uniform(-0.08, 0.08), CEIL - r.uniform(0.1, 0.2))
-        end = (middle[0] + r.uniform(-0.1, 0.25), middle[1] + r.uniform(-0.1, 0.1), middle[2] - r.uniform(0.1, 0.3))
-        b.capsule("Rebar", (CRACK_X - 0.1, y, CEIL + 0.05), middle, 0.012, "steel")
-        b.capsule("Rebar", middle, end, 0.012, "steel")
+    dx, dy = (xs[1] - xs[0]) / nx, (ys[1] - ys[0]) / ny
+    # 꼭짓점을 흔든 격자. 바깥 둘레는 제자리에 둔다.
+    grid = [[(xs[0] + dx * (i + (r.uniform(-0.38, 0.38) if 0 < i < nx else 0)),
+              ys[0] + dy * (j + (r.uniform(-0.38, 0.38) if 0 < j < ny else 0))) for j in range(ny + 1)] for i in range(nx + 1)]
+    pieces = []
+    for i in range(nx):
+        for j in range(ny):
+            quad = [grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]]
+            if r.random() < 0.4:  # 일부는 대각선으로 한 번 더 갈라진다.
+                k = r.randrange(2)
+                pieces += [[quad[k], quad[k + 1], quad[k + 2]], [quad[k + 2], quad[(k + 3) % 4], quad[k]]]
+            else:
+                pieces.append(quad)
+    for corners in pieces:
+        cx, cy = (sum(p[k] for p in corners) / len(corners) for k in (0, 1))
+        still = any(math.hypot(cx - x, cy - y) < 1.3 for x, y in calm)
+        if not still and not keep(cx, cy):
+            continue
+        # 조각이 놓이는 평면: 주변 높이를 따라가되 조금씩 어긋난다.
+        loose = 0.0 if still else min(1.0, abs(height(cx, cy) - height(xs[0], cy)) + 0.15)
+        z = height(cx, cy) + r.uniform(-0.12, 0.07) * loose
+        gx = (height(cx + 0.4, cy) - height(cx - 0.4, cy)) / 0.8 + r.uniform(-tilt, tilt) * loose
+        gy = (height(cx, cy + 0.4) - height(cx, cy - 0.4)) / 0.8 + r.uniform(-tilt, tilt) * loose
+        # 부러진 가장자리는 곧지 않다.
+        shrink = r.uniform(0.95, 0.995)
+        ring = []
+        for (x0, y0), (x1, y1) in zip(corners, corners[1:] + corners[:1]):
+            n = max(1, round(math.hypot(x1 - x0, y1 - y0) / 0.3))
+            for k in range(n):
+                wobble = 0.0 if k == 0 else r.uniform(-0.05, 0.05)
+                x, y = x0 + (x1 - x0) * k / n - cx, y0 + (y1 - y0) * k / n - cy
+                size = shrink + wobble / max(0.3, math.hypot(x, y))
+                ring.append((x * size, y * size))
+        m = len(ring)
+        points = [(0, 0, 0), (0, 0, -thick)]
+        for x, y in ring:
+            e = r.uniform(-0.03, 0.03)
+            points += [(x, y, gx * x + gy * y), (x * (1 + e), y * (1 + e), gx * x + gy * y - thick)]
+        faces = []
+        for k in range(m):
+            p, q = 2 + 2 * k, 2 + 2 * ((k + 1) % m)
+            faces += [(0, p, q), (1, q + 1, p + 1), (p, p + 1, q + 1), (p, q + 1, q)]
+        b.mesh(group, points, faces, material, "none", (cx, cy, z))
 
 
-def tipped(b, origin, rot, parts):
-    """상자 여러 개로 된 가구를 통째로 기울여 놓는다. parts는 (가구 기준 중심, 크기) 목록이다."""
-    ax, ay, az = (math.radians(v) for v in rot)
-    for (x, y, z), size in parts:
-        # 중심을 x, y, z축 순서로 돌린다.
-        y, z = y * math.cos(ax) - z * math.sin(ax), y * math.sin(ax) + z * math.cos(ax)
-        x, z = x * math.cos(ay) + z * math.sin(ay), -x * math.sin(ay) + z * math.cos(ay)
-        x, y = x * math.cos(az) - y * math.sin(az), x * math.sin(az) + y * math.cos(az)
-        b.solid("Spilled", (origin[0] + x, origin[1] + y, origin[2] + z), size, rot, "wood")
+def collapsed_floor(b):
+    """무너진 동쪽 2층 바닥과, 부러진 자리에 엉킨 철근."""
+    r = b.rng
+    # 동쪽 끝과 가운데에서 몇 조각은 떨어져 나갔다. 요구조자가 있는 곳은 남긴다.
+    keep = lambda x, y: r.random() < (0.93 if x < 19.5 else 0.72)
+    spots = [(v[2], v[3]) for v in VICTIMS if v[1] == 2 and v[2] > CRACK_X]
+    shatter(b, "CollapsedFloor", (CRACK_X, X1 - T_OUT / 2), (-5.88, 5.88), 5, 7, floor2_height, SLAB, "slab", keep, 0.13, spots)
+    # 철근은 드문드문 뭉쳐서 나오고 휘어진 정도도 다르다.
+    for _ in range(14):
+        x0, y0 = r.uniform(CRACK_X, 21), r.uniform(-5.6, 5.6)
+        for _ in range(r.randint(1, 5)):
+            x, y = x0 + r.uniform(-0.3, 0.3), y0 + r.uniform(-0.4, 0.4)
+            z = floor2_height(x, y) - SLAB / 2
+            point = (x, y, z)
+            side, rise = r.uniform(0, 2 * math.pi), r.uniform(-0.25, 0.3)
+            for _ in range(3):
+                step = r.uniform(0.12, 0.3)
+                side += r.uniform(-0.7, 0.7)
+                after = (point[0] + step * math.cos(side), point[1] + step * math.sin(side), max(0.05, point[2] + rise))
+                b.capsule("Rebar", point, after, 0.009, "steel")
+                point, rise = after, rise * r.uniform(0.2, 0.9) - 0.05
+
+
+def gravel(b):
+    """바닥에 깔린 잔 부스러기. 밟히지 않는 장식이라 충돌은 없고, 재질마다 메시 하나로 묶는다."""
+    r = b.rng
+    parts = {name: ([], []) for name in ("concrete", "brick", "plaster")}
+    # 시작점, 퍼진 정도, 개수, 높이 함수
+    ground, upper = (lambda x, y: 0.0), floor2_height
+    heaps = [((r.uniform(15, 21.5), r.uniform(-5.5, 5.5)), r.uniform(0.4, 1.3), 45, ground) for _ in range(14)]
+    heaps += [((r.uniform(14.2, 21.5), r.uniform(-5.5, 5.5)), r.uniform(0.3, 1.0), 40, upper) for _ in range(14)]
+    heaps += [((r.uniform(22.3, 24.5), r.uniform(-6.5, 6.5)), r.uniform(0.5, 1.4), 50, ground) for _ in range(12)]
+    heaps += [((r.uniform(5, 14), r.choice([-1.2, 1.2])), r.uniform(0.3, 0.8), 30, ground) for _ in range(8)]
+    for (cx, cy), spread, n, height in heaps:
+        for _ in range(n):
+            x, y, size = r.gauss(cx, spread), r.gauss(cy, spread), 0.015 + 0.06 * r.random() ** 2
+            if height is upper and not (CRACK_X - 2 < x < X1 - 0.3 and abs(y) < 5.7):
+                continue
+            points, faces = parts[r.choice(["concrete", "concrete", "brick", "plaster"])]
+            k, turn = len(points), r.uniform(0, 6.28)
+            z = height(x, y)
+            for i in range(3):
+                points.append((x + size * math.cos(turn + 2.1 * i), y + size * math.sin(turn + 2.1 * i), z - 0.005))
+            points.append((x, y, z + size * r.uniform(0.6, 1.3)))
+            faces += [(k, k + 1, k + 3), (k + 1, k + 2, k + 3), (k + 2, k, k + 3)]
+    for name, (points, faces) in parts.items():
+        b.mesh("Gravel", points, faces, name, None)
 
 
 def broken_walls(b):
@@ -468,7 +534,7 @@ def furniture(b):
     table(9.3, 1.98, F2)
     table(21.2, 5.2, 0)
     table(4.9, 1.0, F2)
-    b.solid("Furniture", (16.6, 5.6, 0.95), (1.2, 0.4, 1.9), (0, 0, 0), "wood")
+    b.solid("Furniture", (16.6, 5.6, 0.85), (1.2, 0.4, 1.7), (0, 0, 0), "wood")
     b.solid("Furniture", (21.55, 5.0, F2 + 0.9), (0.4, 1.3, 1.8), (0, 0, 0), "wood")
 
 
@@ -524,15 +590,16 @@ def main():
     # 난수를 쓰는 추가 구조물은 마지막에 차례로 둔다. 앞의 잔해 배치가 바뀌지 않는다.
     damaged_columns(b)
     broken_walls(b)
-    tilted_floor(b)
+    collapsed_floor(b)
     fallen_walls(b)
+    gravel(b)
     b.stage.GetRootLayer().Save()
 
     info = {
         "frame": "world: +x는 건물 안쪽, 단위 m, 1층 바닥 z=0",
         "floor_z": {"1": 0.0, "2": F2},
         "stairs": STAIRS,
-        "east_floor2": {"crack_x": CRACK_X, "tilt_deg": TILT},
+        "east_floor2": {"crack_x": CRACK_X},
         "victims": [{"id": n, "floor": f, "position": [x, y, 0.15 if f == 1 else F2 + 0.15], "place": place}
                     for n, f, x, y, _, place in VICTIMS],
         "starts": STARTS,
