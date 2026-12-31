@@ -7,7 +7,7 @@ import math
 
 import isaaclab.terrains as terrain_gen
 import isaaclab_tasks.manager_based.locomotion.velocity.mdp as mdp
-from isaaclab.managers import CurriculumTermCfg, ObservationTermCfg, SceneEntityCfg
+from isaaclab.managers import CurriculumTermCfg, ObservationTermCfg, RewardTermCfg, SceneEntityCfg
 from isaaclab.sensors import RayCasterCfg, patterns
 from isaaclab.utils import configclass
 from isaaclab_tasks.manager_based.locomotion.velocity.config.spot.flat_env_cfg import (
@@ -15,7 +15,7 @@ from isaaclab_tasks.manager_based.locomotion.velocity.config.spot.flat_env_cfg i
     SpotObservationsCfg,
 )
 
-from stairs_mdp import stair_height_level
+from stairs_mdp import feet_together_penalty, stair_height_level
 
 # 우리 맵의 계단: 한 단의 높이 17.5 cm, 깊이 30 cm
 STEP_HEIGHT = (0.05, 0.20)   # 가장 쉬운 줄과 가장 어려운 줄의 계단 높이 (m)
@@ -100,4 +100,8 @@ class SpotStairsEnvCfg(SpotFlatEnvCfg):
             update_period=self.decimation * self.sim.dt,
         )
 
-        # 4단계: 계단에 맞는 보상
+        # 4단계: 걸음새 보상
+        # 네 발로 통통 뛰어도 원래 걸음새 보상을 10점 중 8점 받는다. 뛰는 만큼 벌점을 주어 걷는 쪽이 확실히 유리하게 한다
+        self.rewards.feet_together = RewardTermCfg(
+            func=feet_together_penalty, weight=-5.0,
+            params={"sensor_cfg": SceneEntityCfg("contact_forces", body_names=".*_foot")})
