@@ -134,7 +134,9 @@ def add_lidar(stage, body_path):
 
 def add_imu(body_path):
     """몸통 한가운데의 관성 센서(IMU). 가속도, 회전 속도, 몸의 기울기를 잰다. 잡음은 넣지 않았다."""
-    _, sensor = omni.kit.commands.execute("IsaacSensorCreateImuSensor", path="/imu", parent=body_path)
+    # 발이 닿는 순간의 충격만 골라 읽지 않도록, 가속도는 한 프레임(0.05초) 동안 평균한다
+    _, sensor = omni.kit.commands.execute("IsaacSensorCreateImuSensor", path="/imu", parent=body_path,
+                                          linear_acceleration_filter_size=PHYSICS_HZ // RENDER_HZ)
     if sensor is None:
         fail("IMU를 만들지 못했습니다.")
     return str(sensor.GetPath())
