@@ -33,3 +33,15 @@ def mirror_observation(obs: torch.Tensor, names: list[str]) -> torch.Tensor:
         mirror_joints(action, names),
         scan.unflatten(-1, (SCAN_ROWS, SCAN_COLS)).flip(-2).flatten(-2),   # 오른쪽 줄과 왼쪽 줄을 바꾼다
     ], dim=-1)
+
+
+def add_mirrored(env, obs=None, actions=None):
+    """경험 뒤에 거울에 비친 경험을 붙여 두 배로 만든다. 학습 라이브러리(rsl_rl)가 신경망을 고칠 때마다 부른다."""
+    names = env.unwrapped.scene["robot"].joint_names
+    if obs is not None:
+        count = obs.batch_size[0]
+        obs = obs.repeat(2)
+        obs["policy"][count:] = mirror_observation(obs["policy"][:count], names)
+    if actions is not None:
+        actions = torch.cat([actions, mirror_joints(actions, names)])
+    return obs, actions
