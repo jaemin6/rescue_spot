@@ -90,7 +90,8 @@ ENVS = {
 CMD_MIN = np.array([-1.0, -0.5, -1.0])
 CMD_MAX = np.array([1.5, 0.5, 1.0])
 # 방향이 많이 틀어졌을 때 앞으로 가는 속도. 계단 정책은 제자리에서 잘 돌지 못해 천천히 걸으며 돈다 (m/s)
-TURN_SPEED = 0.3 if args.policy == "stairs" else 0.0
+TURN_SPEED = 0.2 if args.policy == "stairs" else 0.0
+TURN_SIDE = 0.3 if args.policy == "stairs" else 0.0   # 도는 쪽으로 옆걸음을 섞으면 더 좁게 돈다 (m/s)
 
 
 def fail(message):
@@ -298,8 +299,8 @@ def route_command(position, yaw, index):
         return np.zeros(3), index
     heading = math.atan2(route[index][1] - position[1], route[index][0] - position[0])
     error = math.atan2(math.sin(heading - yaw), math.cos(heading - yaw))
-    forward = 0.6 if abs(error) < 0.35 else TURN_SPEED
-    return np.array([forward, 0.0, float(np.clip(1.5 * error, -0.8, 0.8))]), index
+    forward, side = (0.6, 0.0) if abs(error) < 0.35 else (TURN_SPEED, math.copysign(TURN_SIDE, error))
+    return np.array([forward, side, float(np.clip(1.5 * error, -0.8, 0.8))]), index
 
 
 if not enable_extension("isaacsim.ros2.bridge"):
