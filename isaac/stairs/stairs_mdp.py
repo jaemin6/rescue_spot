@@ -1,6 +1,31 @@
 """계단 학습에 쓰는 우리 함수들. Isaac Lab에 없는 것만 둔다."""
 
 import torch
+from isaaclab.envs.mdp import UniformVelocityCommand
+
+SLOW_EVERY = 5   # 다섯 마리 중 한 마리는 느린 명령만 받는다
+
+
+def is_slow(env_ids: torch.Tensor) -> torch.Tensor:
+    """느린 명령을 받는 Spot인지. 번호로 정해서 모든 지형에 고르게 섞인다."""
+    return env_ids % SLOW_EVERY == 0
+
+
+class MixedVelocityCommand(UniformVelocityCommand):
+    """대부분은 원래 명령을 받고, 일부는 제자리에서 돌거나 느리게 걷는 명령을 받는다.
+
+    한 Spot에게 두 가지를 섞어 주면 멀리 가지 못해 계단 승급이 막히므로, 느린 Spot을 따로 정해 둔다.
+    도는 빠르기는 원래처럼 목표 방향과의 차이에서 계산된다.
+    """
+
+    def _resample_command(self, env_ids):
+        super()._resample_command(env_ids)
+        ids = torch.as_tensor(env_ids, device=self.device)
+        slow = ids[is_slow(ids)]
+        random = lambda low, high: torch.empty(len(slow), device=self.device).uniform_(low, high)
+        walking = random(0, 1) < 0.5   # 절반은 제자리에서 돌고, 절반은 느리게 걷는다
+        self.vel_command_b[slow, 0] = random(0.0, 0.4) * walking
+        self.vel_command_b[slow, 1] = random(-0.3, 0.3) * walking
 
 
 def stair_height_level(env, env_ids, up: bool, step_height: tuple[float, float]) -> torch.Tensor:

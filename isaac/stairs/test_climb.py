@@ -32,6 +32,7 @@ import importlib.metadata
 
 import torch
 from isaaclab.envs import ManagerBasedRLEnv
+from isaaclab.envs.mdp import UniformVelocityCommand
 from isaaclab_rl.rsl_rl import RslRlVecEnvWrapper, handle_deprecated_rsl_rl_cfg
 from rsl_rl.runners import OnPolicyRunner
 
@@ -59,6 +60,7 @@ def exam_env_cfg() -> SpotStairsEnvCfg:
 
     # 모두 같은 속도로 똑바로 걷는다. 도중에 명령이 바뀌지 않는다
     command = cfg.commands.base_velocity
+    command.class_type = UniformVelocityCommand   # 느린 명령을 받는 Spot 없이 모두 같은 명령
     command.rel_standing_envs = 0.0
     command.rel_heading_envs = 1.0
     command.resampling_time_range = (1e6, 1e6)

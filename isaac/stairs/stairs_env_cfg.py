@@ -15,7 +15,7 @@ from isaaclab_tasks.manager_based.locomotion.velocity.config.spot.flat_env_cfg i
     SpotObservationsCfg,
 )
 
-from stairs_mdp import feet_together_penalty, stair_height_level
+from stairs_mdp import MixedVelocityCommand, feet_together_penalty, stair_height_level
 
 # 우리 맵의 계단: 한 단의 높이 17.5 cm, 깊이 30 cm
 STEP_HEIGHT = (0.05, 0.20)   # 가장 쉬운 줄과 가장 어려운 줄의 계단 높이 (m)
@@ -80,6 +80,7 @@ class SpotStairsEnvCfg(SpotFlatEnvCfg):
         # 명령: 우리 경로 추종과 비슷한 속도로, 정해진 방향을 향해 곧게 걷는다.
         # 원래 명령은 계속 돌게 해서 칸 밖으로 걸어 나가지 못한다
         command = self.commands.base_velocity
+        command.class_type = MixedVelocityCommand   # 다섯 마리 중 한 마리는 제자리 회전과 느린 걸음을 연습한다
         command.heading_command = True
         command.rel_heading_envs = 1.0   # 모두 정해진 방향을 향한다. 계속 도는 명령은 제자리를 맴돌아 승급하지 못한다
         # 승급하려면 20초에 6 m, 곧 0.3 m/s보다 빨리 걸어야 하므로 그보다 느린 명령과 뒤로 걷는 명령은 뺀다
