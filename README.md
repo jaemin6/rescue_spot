@@ -15,7 +15,7 @@
 | 1 | Spot 보행, 3D LiDAR, ROS 2 연결 | 완료 |
 | 2 | 1층 기둥이 부러져 한쪽이 내려앉은 2층 건물 맵 | 완료 |
 | 3 | LiDAR 위치 추정, 2D SLAM, 3D SLAM, 비교 (1층, 2층 각각) | 완료 |
-| 3 | 두 층을 지도 하나로 만들기 | 진행 중 |
+| 3 | 두 층을 지도 하나로 만들고 IMU로 수평 맞추기 | 완료 |
 | 4 | 가스와 온도 가상 센서, 멈춰서 재는 경보 | 완료 |
 | 4 | 위험 지도, 누출점 위치 추정 | 예정 |
 | - | 스스로 탐색 (Nav2, 프론티어 탐색) | 예정 |
@@ -60,8 +60,8 @@ cd ~/rescue_spot/ros2_ws && colcon build
 3D 지도 만들기:
 
 ```bash
-# 1) 한 번 걸으며 LiDAR 녹화 (처음 한 번만, 약 630 MB)
-~/rescue_spot/isaac/scripts/record_walk.sh floor1
+# 1) 입구에서 2층까지 걸으며 LiDAR와 IMU 녹화 (처음 한 번만, 약 280 MB)
+~/rescue_spot/isaac/scripts/record_walk.sh upstairs
 
 # 2) 3D SLAM과 RViz. 2D는 slam_2d.launch.py
 source ~/rescue_spot/ros2_ws/install/setup.bash
@@ -69,7 +69,7 @@ ros2 launch rescue_bringup slam_3d.launch.py
 
 # 3) 다른 터미널에서 녹화 재생
 source /opt/ros/humble/setup.bash
-ros2 bag play ~/rescue_spot/data/bags/floor1 -r 0.5 --start-offset 0.7
+ros2 bag play ~/rescue_spot/data/bags/upstairs -r 0.25 --start-offset 0.7
 ```
 
 ## 폴더
