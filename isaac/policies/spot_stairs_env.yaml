@@ -1831,7 +1831,7 @@ terminations:
     time_out: true
 curriculum:
   terrain_levels:
-    func: isaaclab_tasks.manager_based.locomotion.velocity.mdp.curriculums:terrain_levels_vel
+    func: stairs_mdp:mixed_terrain_levels
     params: {}
   stairs_up_height:
     func: stairs_mdp:stair_height_level
@@ -1849,7 +1849,7 @@ curriculum:
       - 0.2
 commands:
   base_velocity:
-    class_type: isaaclab.envs.mdp.commands.velocity_command:UniformVelocityCommand
+    class_type: stairs_mdp:MixedVelocityCommand
     resampling_time_range: !!python/tuple
     - 10.0
     - 10.0
