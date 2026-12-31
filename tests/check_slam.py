@@ -190,19 +190,21 @@ def check_map(node, to_truth, start):
     inside = lambda p: ((p[:, :2] > low) & (p[:, :2] < high)).all(axis=1)
     floor = start[2] - SPAWN_HEIGHT   # Spot이 있는 층의 바닥 높이
     in_slice = lambda p: (p[:, 2] > floor + SLICE[0]) & (p[:, 2] < floor + SLICE[1])
-    print(f"\n{'지도 오차':<18}{'중앙값(cm)':>6}{'10cm 안(%)':>8}{'20cm 안(%)':>8}")
+    header = f"\n{'지도 오차':<18}{'중앙값(cm)':>6}{'10cm 안(%)':>8}{'20cm 안(%)':>8}"
 
     # rtabmap은 2D 지도도 함께 내보내므로, 3D 지도가 있으면 그것을 채점한다
     if node.cloud is not None:
         raw = read_points_numpy(node.cloud, ("x", "y", "z")).astype(float)
         points = to_truth(raw) + start
         print_tilt(raw, points)
+        print(header)
         points = points[inside(points)]
         print_map_error("3D 지도 전체", cKDTree(surface).query(points, workers=-1)[0])
         # 2D 지도와 같은 높이만 잘라 같은 크기의 칸으로 만든다
         flat = np.unique(np.round(points[in_slice(points)][:, :2] / CELL), axis=0) * CELL
         name = "3D 지도 (2D 높이만)"
     else:
+        print(header)
         info = node.grid.info
         grid = np.array(node.grid.data).reshape(info.height, info.width)
         gy, gx = np.nonzero(grid > 50)
