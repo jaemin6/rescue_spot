@@ -15,7 +15,7 @@ from isaaclab_tasks.manager_based.locomotion.velocity.config.spot.flat_env_cfg i
     SpotObservationsCfg,
 )
 
-from stairs_mdp import MixedVelocityCommand, feet_together_penalty, stair_height_level
+from stairs_mdp import MixedVelocityCommand, feet_together_penalty, mixed_terrain_levels, stair_height_level
 
 # 우리 맵의 계단: 한 단의 높이 17.5 cm, 깊이 30 cm
 STEP_HEIGHT = (0.05, 0.20)   # 가장 쉬운 줄과 가장 어려운 줄의 계단 높이 (m)
@@ -70,6 +70,8 @@ class SpotStairsEnvCfg(SpotFlatEnvCfg):
         # 칸의 절반(6 m) 넘게 걸어 나가면 다음 줄로 올라가고, 못 걸으면 쉬운 줄로 내려간다
         self.scene.terrain.terrain_generator = STAIRS_TERRAIN
         self.scene.terrain.max_init_terrain_level = 2   # 처음에는 쉬운 0~2번 줄에서 시작
+
+        self.curriculum.terrain_levels = CurriculumTermCfg(func=mixed_terrain_levels)
 
         # 기록: 몇 cm 계단까지 올라갔는지 오르기와 내려가기를 나누어 본다
         self.curriculum.stairs_up_height = CurriculumTermCfg(

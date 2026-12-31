@@ -2,6 +2,7 @@
 
 import torch
 from isaaclab.envs.mdp import UniformVelocityCommand
+from isaaclab_tasks.manager_based.locomotion.velocity.mdp import terrain_levels_vel
 
 SLOW_EVERY = 5   # 다섯 마리 중 한 마리는 느린 명령만 받는다
 
@@ -26,6 +27,23 @@ class MixedVelocityCommand(UniformVelocityCommand):
         walking = random(0, 1) < 0.5   # 절반은 제자리에서 돌고, 절반은 느리게 걷는다
         self.vel_command_b[slow, 0] = random(0.0, 0.4) * walking
         self.vel_command_b[slow, 1] = random(-0.3, 0.3) * walking
+
+
+def mixed_terrain_levels(env, env_ids) -> torch.Tensor:
+    """승급을 정한다. 보통 Spot은 원래처럼 걸은 거리로, 느린 Spot은 보통 Spot 하나를 골라 그와 같은 줄로 간다.
+
+    느린 Spot은 멀리 가지 못해 승급할 수 없다. 그대로 두면 낮은 계단에서만 도는 연습을 하게 된다.
+    """
+    terrain = env.scene.terrain
+    ids = torch.as_tensor(env_ids, device=env.device)
+    slow, normal = ids[is_slow(ids)], ids[~is_slow(ids)]
+    if len(normal):
+        terrain_levels_vel(env, normal)
+    everyone = torch.arange(env.num_envs, device=env.device)
+    others = everyone[~is_slow(everyone)]
+    terrain.terrain_levels[slow] = terrain.terrain_levels[others[torch.randint(len(others), (len(slow),), device=env.device)]]
+    terrain.env_origins[slow] = terrain.terrain_origins[terrain.terrain_levels[slow], terrain.terrain_types[slow]]
+    return terrain.terrain_levels.float().mean()
 
 
 def stair_height_level(env, env_ids, up: bool, step_height: tuple[float, float]) -> torch.Tensor:
