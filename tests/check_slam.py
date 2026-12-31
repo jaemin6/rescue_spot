@@ -28,6 +28,8 @@ from tf2_msgs.msg import TFMessage
 
 ROOT = Path(__file__).resolve().parent.parent
 SURFACE = ROOT / "data/truth/collapsed_building.npy"
+VICTIMS = ROOT / "data/truth/victims.npz"
+BODY = 0.05          # 더미의 겉면에서 이 안에 있는 점을 몸으로 센다 (m)
 SLICE = (0.3, 0.9)   # 2D 지도가 담는 높이 (바닥 기준, m). config/slam_2d.yaml과 같다
 SPAWN_HEIGHT = 0.8   # Spot은 바닥보다 이만큼 위에서 시작한다 (m)
 CELL = 0.05          # 지도 한 칸의 크기 (m)
@@ -190,6 +192,26 @@ def print_tilt(points, world):
     print(f"지도의 1층 바닥 기울기 {tilt:.1f}도 (10 m에 {1000 * np.tan(np.radians(tilt)):.0f} cm)")
 
 
+def print_victims(points, surface):
+    """요구조자 더미마다 몸에 해당하는 지도 점을 센다. 누운 바닥의 점은 몸보다 바닥에 더 가까우므로 빠진다."""
+    if not VICTIMS.is_file():
+        print(f"더미의 정답 점이 없습니다. export_map_surface.py를 다시 실행하세요: {VICTIMS}")
+        return
+    print("\n요구조자 더미에 해당하는 지도 점")
+    for name, body in sorted(np.load(VICTIMS).items()):
+        low, high = body.min(axis=0) - 0.3, body.max(axis=0) + 0.3
+        around = lambda p: p[((p > low) & (p < high)).all(axis=1)]
+        nearby, others = around(points), around(surface)
+        body_tree = cKDTree(body)
+        others = others[body_tree.query(others)[0] > 0.001]   # 정답 점에서 몸을 뺀 나머지 (바닥, 잔해)
+        found = nearby[:0]
+        if len(nearby):
+            to_body = body_tree.query(nearby)[0]
+            found = nearby[(to_body < BODY) & (to_body < cKDTree(others).query(nearby)[0])]
+        height = f", 높이 {found[:, 2].min():.2f}~{found[:, 2].max():.2f} m" if len(found) else ""
+        print(f"  {name}: {len(found):4d}개{height} (실제 몸 {body[:, 2].min():.2f}~{body[:, 2].max():.2f} m, 둘레의 지도 점 {len(nearby)}개)")
+
+
 def print_map_error(name, distance):
     near = [100 * (distance < limit).mean() for limit in (0.1, 0.2)]
     print(f"{name:<20}{np.median(distance) * 100:8.1f}{near[0]:9.0f}{near[1]:9.0f}   ({len(distance)}개)")
@@ -235,6 +257,8 @@ def check_map(node, to_truth, start):
         flat = flat[inside(flat)][:, :2]
         name = "2D 지도"
     print_map_error(name, cKDTree(surface[in_slice(surface)][:, :2]).query(flat, workers=-1)[0])
+    if node.cloud is not None:
+        print_victims(level, surface)
 
 
 def main():
