@@ -13,3 +13,23 @@ def mirror_joints(values: torch.Tensor, names: list[str]) -> torch.Tensor:
     partner = [names.index(name[0] + other[name[1]] + name[2:]) for name in names]
     sign = torch.tensor([-1.0 if name.endswith("hx") else 1.0 for name in names], device=values.device)
     return values[..., partner] * sign
+
+
+# 바닥 높이를 재는 격자: 뒤에서 앞으로 17개씩, 오른쪽에서 왼쪽으로 11줄 (stairs_env_cfg.py의 height_scanner)
+SCAN_ROWS, SCAN_COLS = 11, 17
+
+
+def mirror_observation(obs: torch.Tensor, names: list[str]) -> torch.Tensor:
+    """정책의 입력 235개를 거울에 비친 상황의 입력으로 바꾼다. 순서는 StairsObservationsCfg와 같다."""
+    velocity, spin, gravity, command, position, speed, action, scan = obs.split([3, 3, 3, 3, 12, 12, 12, 187], dim=-1)
+    sign = lambda *signs: torch.tensor(signs, device=obs.device)
+    return torch.cat([
+        velocity * sign(1.0, -1.0, 1.0),   # 왼쪽으로 가는 속도만 반대가 된다
+        spin * sign(-1.0, 1.0, -1.0),      # 옆으로 구르기와 좌우로 돌기가 반대가 된다. 앞뒤로 끄덕이기는 그대로다
+        gravity * sign(1.0, -1.0, 1.0),
+        command * sign(1.0, -1.0, -1.0),   # 앞 속도, 왼쪽 속도, 왼쪽으로 돌기
+        mirror_joints(position, names),
+        mirror_joints(speed, names),
+        mirror_joints(action, names),
+        scan.unflatten(-1, (SCAN_ROWS, SCAN_COLS)).flip(-2).flatten(-2),   # 오른쪽 줄과 왼쪽 줄을 바꾼다
+    ], dim=-1)
