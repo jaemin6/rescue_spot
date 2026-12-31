@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Spot이 정해진 경로를 한 번 걷는 동안 LiDAR 데이터를 녹화한다 (rosbag).
+# Spot이 정해진 경로를 한 번 걷는 동안 LiDAR와 IMU 데이터를 녹화한다 (rosbag).
 # 같은 녹화를 2D SLAM과 3D SLAM에 똑같이 넣어 비교하는 데 쓴다.
 # 사용법: ./record_walk.sh [floor1|floor2|upstairs]     저장: data/bags/<경로>
 ROUTE="${1:-floor1}"
@@ -18,7 +18,7 @@ source /opt/ros/humble/setup.bash
 export RMW_IMPLEMENTATION="${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}"
 
 set -m   # 프로그램마다 따로 종료 신호를 보낼 수 있게 한다
-ros2 bag record -o "$BAG" /clock /points /tf /ground_truth/odom </dev/null &
+ros2 bag record -o "$BAG" /clock /points /imu /tf /ground_truth/odom </dev/null &
 RECORD=$!
 "$HERE/run_spot_lidar.sh" --env collapsed --headless --no-gt-tf --demo "$ROUTE" --policy "$POLICY" >"$LOG" 2>&1 </dev/null &
 SIM=$!
