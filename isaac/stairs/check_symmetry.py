@@ -4,6 +4,7 @@
 
 계단 연습장에 Spot을 두 마리씩 짝지어, 서로 거울에 비친 자세와 속도로 세운다.
 한 마리의 입력을 뒤집었을 때 짝의 입력과 같아야 한다.
+몸이 계단에 닿으면 튕기거나 처음 자리로 돌아가 짝이 어긋나므로, 닿은 짝은 뺀다.
 """
 
 import argparse
@@ -75,8 +76,12 @@ def main():
     command.heading_target[:] = both(heading, -heading)
 
     obs = env.step(both(action, mirror_joints(action, names)))[0]["policy"]
-    error = (mirror_observation(obs[:PAIRS], names) - obs[PAIRS:]).abs()
-    plain = (obs[:PAIRS] - obs[PAIRS:]).abs()   # 뒤집지 않으면 얼마나 다른지
+    force = env.scene["contact_forces"].data.net_forces_w_history.norm(dim=-1).amax(dim=(1, 2))
+    free = (force[:PAIRS] == 0) & (force[PAIRS:] == 0)
+    print(f"[대칭] {PAIRS}쌍 중 계단에 닿지 않은 {int(free.sum())}쌍을 비교한다", flush=True)
+    one, two = obs[:PAIRS][free], obs[PAIRS:][free]
+    error = (mirror_observation(one, names) - two).abs()
+    plain = (one - two).abs()   # 뒤집지 않으면 얼마나 다른지
     for (name, size), e, p in zip(PARTS.items(), error.split(list(PARTS.values()), 1), plain.split(list(PARTS.values()), 1)):
         print(f"[대칭] {name:6s} {size:3d}개: 차이 평균 {e.mean():.4f}, 최대 {e.max():.4f}, 0.02 넘는 값 {(e > 0.02).float().mean() * 100:.1f}%"
               f"  (뒤집지 않으면 평균 {p.mean():.4f})", flush=True)
