@@ -91,7 +91,6 @@ CMD_MIN = np.array([-1.0, -0.5, -1.0])
 CMD_MAX = np.array([1.5, 0.5, 1.0])
 # 방향이 많이 틀어졌을 때 앞으로 가는 속도. 계단 정책은 제자리에서 잘 돌지 못해 천천히 걸으며 돈다 (m/s)
 TURN_SPEED = 0.2 if args.policy == "stairs" else 0.0
-TURN_SIDE = 0.3 if args.policy == "stairs" else 0.0   # 도는 쪽으로 옆걸음을 섞으면 더 좁게 돈다 (m/s)
 
 
 def fail(message):
@@ -299,8 +298,30 @@ def route_command(position, yaw, index):
         return np.zeros(3), index
     heading = math.atan2(route[index][1] - position[1], route[index][0] - position[0])
     error = math.atan2(math.sin(heading - yaw), math.cos(heading - yaw))
-    forward, side = (0.6, 0.0) if abs(error) < 0.35 else (TURN_SPEED, math.copysign(TURN_SIDE, error))
-    return np.array([forward, side, float(np.clip(1.5 * error, -0.8, 0.8))]), index
+    forward = 0.6 if abs(error) < 0.35 else TURN_SPEED
+    return np.array([forward, 0.0, float(np.clip(1.5 * error, -0.8, 0.8))]), index
+
+
+def line_command(position, yaw, index):
+    """route_command()와 같지만, 앞뒤 경유점을 잇는 선 위에 몸을 유지한다. 계단 위처럼 좁은 곳을 지날 때 쓴다.
+
+    몸은 선의 방향으로 돌리고, 이동은 선 위의 0.6 m 앞을 향한다. 몸이 덜 돌았으면 옆걸음으로 간다.
+    """
+    _, index = route_command(position, yaw, index)
+    if index == len(route):
+        return np.zeros(3), index
+    here, end = np.array(position[:2]), np.array(route[index])
+    start = np.array(route[index - 1] if index else args.spawn[:2])
+    length = np.linalg.norm(end - start)
+    along = (end - start) / length
+    aim = start + along * min(float((here - start) @ along) + 0.6, length)
+    error = math.atan2(along[1], along[0]) - yaw
+    error = math.atan2(math.sin(error), math.cos(error))
+    speed = 0.6 if abs(error) < 0.35 else 0.3
+    x, y = speed * (aim - here) / max(np.linalg.norm(aim - here), 1e-6)
+    forward, side = math.cos(yaw) * x + math.sin(yaw) * y, math.cos(yaw) * y - math.sin(yaw) * x
+    # 앞으로 0.2 m/s는 가야 돌 수 있고, 옆걸음은 0.3 m/s까지만 배웠다
+    return np.array([max(forward, TURN_SPEED), np.clip(side, -0.3, 0.3), np.clip(1.5 * error, -0.8, 0.8)]), index
 
 
 if not enable_extension("isaacsim.ros2.bridge"):
@@ -380,7 +401,8 @@ while simulation_app.is_running():
             target = demo_command(walk_time - 2.0)
         elif args.demo:
             before = route_index
-            target, route_index = route_command(position, yaw_of(q), route_index)
+            follow = line_command if args.policy == "stairs" else route_command
+            target, route_index = follow(position, yaw_of(q), route_index)
             if args.demo in CLIMBING and before < route_index:
                 print(f"[rescue_spot] 경유점 {route_index}/{len(route)} 도착: {walk_time - 2.0:.1f}초, "
                       f"위치 {np.round(position, 2)}", flush=True)
