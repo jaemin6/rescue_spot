@@ -59,7 +59,7 @@ ros2 launch rescue_bringup slam_2d.launch.py
 
 # 터미널 2: 녹화 재생. 앞의 0.7초(공중에서 떨어지는 구간)는 건너뛴다
 source /opt/ros/humble/setup.bash
-ros2 bag play ~/rescue_spot/data/bags/floor1 -r 0.5 --start-offset 0.7
+ros2 bag play ~/rescue_spot/data/bags/floor1 -r 0.5 --start-offset 0.7   # IMU가 없는 녹화라 터미널 1에 imu:=false를 붙인다
 
 # 지도 저장 (SLAM을 끄기 전에)
 ros2 run nav2_map_server map_saver_cli -f ~/rescue_spot/maps/floor1_2d
@@ -198,7 +198,7 @@ python3 ~/rescue_spot/tests/check_slam.py --start floor2
 | 3 | 지금 설정 그대로 3D 지도를 만들고 채점 | 완료 |
 | 4 | Spot에 IMU를 달고 값 확인 | 완료 |
 | 5 | IMU까지 다시 녹화 | 완료 |
-| 6 | SLAM에 IMU를 넣어 지도를 바르게 세우기 | 예정 |
+| 6 | SLAM에 IMU를 넣어 지도를 바르게 세우기 | 완료 |
 | 7 | V1과 V3이 위아래로 나뉘어 보이는지 확인 | 예정 |
 
 ### 녹화
@@ -306,3 +306,27 @@ python3 ~/rescue_spot/tests/check_imu.py
 - **결과:** 한 번에 2층까지 걸었다. LiDAR 스캔 967개, IMU 값 972개이고 빠진 것이 없다. 모든 스캔에 시각이 똑같은 IMU 값이 있다.
 - **확인:** 녹화를 재생해 `check_imu.py`로 다시 비교했다. 기울기 차이 최대 0.07도, 중력 9.81 m/s²로 직접 걸을 때와 같았다.
 - `floor1`과 `floor2` 녹화에는 IMU가 없다. 필요해지면 다시 녹화한다.
+
+### SLAM에 IMU 넣기
+
+- **바꾼 것:** 위치 추정(`icp_odometry`)이 첫 IMU 값으로 몸의 기울기를 안 뒤 시작한다. 3D SLAM(`rtabmap`)도 IMU로 위쪽 방향을 지킨다. launch의 `imu:=true/false`로 둘을 함께 켜고 끈다. 기본은 켜짐이고, IMU가 없는 `floor1`, `floor2` 녹화에는 `imu:=false`를 붙인다.
+
+```bash
+ros2 launch rescue_bringup slam_3d.launch.py                                          # 터미널 1
+ros2 bag play ~/rescue_spot/data/bags/upstairs -r 0.25 --start-offset 0.7   # 터미널 2
+```
+
+- **헤맨 것 1:** 비교 기준으로 위치 추정의 IMU만 끄고 돌렸더니 위치 오차가 평균 26 cm로 크게 나빠졌다. `rtabmap`은 설정하지 않아도 `/imu`를 받고 있어서, 기운 위치와 바로 선 위쪽 방향이 부딪친 것이었다. 그래서 스위치 하나로 묶었다.
+- **헤맨 것 2:** `check_slam.py`의 점수로는 `rtabmap`까지 IMU를 쓰는 것이 더 나빠 보였다(3D 위치 평균 6.3 → 8.0 cm). 이 점수는 출발 자세를 정답에 맞추고 재므로, 출발 자세가 조금만 달라도 멀리서 크게 벌어진다. 그래서 수평 방향의 회전과 이동만 맞추고, 기울기와 높이는 지도에서 그대로 읽어 다시 비교했다(임시 스크립트).
+
+| 같은 녹화 | IMU 없음 | 출발할 때만 | **둘 다 (지금 설정)** | 정답 |
+|---|---|---|---|---|
+| 1층 바닥 기울기 | 2.2도 | 0.3도 | **0.0도** | 0 |
+| 1층 바닥에서 2층 바닥까지의 높이 | 2.79 m | 2.79 m | **2.80 m** | 2.80 m |
+| 1층 바닥 높이, 입구 쪽 / 안쪽 | +21 / -14 cm | +4 / -1 cm | **+1 / 0 cm** | 0 |
+| 지도 오차 중앙값 (기울기를 맞추지 않음) | 4.0 cm | 2.0 cm | **1.6 cm** | 0 |
+| 10 cm 안에 있는 점 | 79% | 100% | **100%** | |
+
+- **결과:** 기울기가 2.2도에서 0.0도로 줄었고, 정답 없이도 지도에서 높이를 바로 읽을 수 있다. 옛 녹화도 `imu:=false`로 전과 같이 동작한다(`floor2` 3D 위치 평균 4.1 cm).
+- **예상과 비교:** 기울기가 0.5도 아래로 준다는 예상은 맞았다. 위치 오차가 그대로라는 예상은 채점 방식에 따라 달라졌다. `check_slam.py` 점수로는 나빠졌고, 지도를 직접 재면 좋아졌다.
+- **한계:** IMU가 이상적이라 0.0도까지 나온 것이다. 실제 센서라면 이보다 나쁠 것이다. 2층 바닥은 아직 0.8도쯤 기울어 있다.
