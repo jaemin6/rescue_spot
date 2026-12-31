@@ -2,7 +2,7 @@
 
 실행은 같은 폴더의 run_spot_lidar.sh 로 합니다.
 
-발행: /points (PointCloud2, lidar_link), /ground_truth/odom, /tf, /clock
+발행: /points (PointCloud2, lidar_link), /imu (Imu, base_link), /ground_truth/odom, /tf, /clock
 구독: /cmd_vel (Twist: linear.x, linear.y, angular.z), /hazard/stop (Bool: true인 동안 정지)
 TF  : odom -> base_link -> lidar_link
 
@@ -132,6 +132,14 @@ def add_lidar(stage, body_path):
     return str(sensor.GetPath())
 
 
+def add_imu(body_path):
+    """몸통 한가운데의 관성 센서(IMU). 가속도, 회전 속도, 몸의 기울기를 잰다. 잡음은 넣지 않았다."""
+    _, sensor = omni.kit.commands.execute("IsaacSensorCreateImuSensor", path="/imu", parent=body_path)
+    if sensor is None:
+        fail("IMU를 만들지 못했습니다.")
+    return str(sensor.GetPath())
+
+
 def add_headlight(stage, body_path):
     """어두운 건물에서 앞을 비추는 조명. 몸통에 붙어 함께 움직인다."""
     light = UsdLux.SphereLight.Define(stage, f"{body_path}/headlight")
@@ -162,7 +170,7 @@ def add_dust():
     settings.set(fog + "fogHeightDensity", 0.0)  # 높이에 따른 안개는 쓰지 않는다
 
 
-def build_ros_graph(body_path, lidar_path):
+def build_ros_graph(body_path, lidar_path, imu_path):
     keys = og.Controller.Keys
     ros = "isaacsim.ros2.bridge."
     core = "isaacsim.core.nodes."
@@ -177,6 +185,8 @@ def build_ros_graph(body_path, lidar_path):
         ("Odom", core + "IsaacComputeOdometry"),
         ("PubOdom", ros + "ROS2PublishOdometry"),
         ("TfLidar", ros + "ROS2PublishRawTransformTree"),
+        ("ReadImu", "isaacsim.sensors.physics.IsaacReadIMU"),
+        ("PubImu", ros + "ROS2PublishImu"),
         ("RunOnce", core + "OgnIsaacRunOneSimulationFrame"),
         ("RenderProduct", core + "IsaacCreateRenderProduct"),
         ("Lidar", ros + "ROS2RtxLidarHelper"),
@@ -188,6 +198,11 @@ def build_ros_graph(body_path, lidar_path):
         ("Tick.outputs:tick", "Odom.inputs:execIn"),
         ("Odom.outputs:execOut", "PubOdom.inputs:execIn"),
         ("Tick.outputs:tick", "TfLidar.inputs:execIn"),
+        ("Tick.outputs:tick", "ReadImu.inputs:execIn"),
+        ("ReadImu.outputs:execOut", "PubImu.inputs:execIn"),
+        ("ReadImu.outputs:orientation", "PubImu.inputs:orientation"),
+        ("ReadImu.outputs:angVel", "PubImu.inputs:angularVelocity"),
+        ("ReadImu.outputs:linAcc", "PubImu.inputs:linearAcceleration"),
         ("Tick.outputs:tick", "RunOnce.inputs:execIn"),
         ("RunOnce.outputs:step", "RenderProduct.inputs:execIn"),
         ("RenderProduct.outputs:execOut", "Lidar.inputs:execIn"),
@@ -209,6 +224,10 @@ def build_ros_graph(body_path, lidar_path):
         ("TfLidar.inputs:parentFrameId", "base_link"),
         ("TfLidar.inputs:childFrameId", "lidar_link"),
         ("TfLidar.inputs:translation", [0.0, 0.0, args.lidar_height]),
+        ("ReadImu.inputs:imuPrim", [usdrt.Sdf.Path(imu_path)]),
+        ("ReadImu.inputs:readGravity", True),  # 실제 IMU처럼 가만히 있어도 위쪽으로 9.81 m/s^2가 나온다
+        ("PubImu.inputs:topicName", "imu"),
+        ("PubImu.inputs:frameId", "base_link"),
         ("RenderProduct.inputs:cameraPrim", [usdrt.Sdf.Path(lidar_path)]),
         ("RenderProduct.inputs:width", 1),
         ("RenderProduct.inputs:height", 1),
@@ -218,8 +237,8 @@ def build_ros_graph(body_path, lidar_path):
         # 한 프레임이 곧 한 바퀴이므로 fullScan 버퍼(번짐의 원인)를 쓰지 않는다.
         ("Lidar.inputs:fullScan", False),
     ]
-    stamped = ["Clock", "PubOdom", "TfLidar"]
-    with_context = ["Clock", "Twist", "Stop", "PubOdom", "TfLidar", "Lidar"]
+    stamped = ["Clock", "PubOdom", "TfLidar", "PubImu"]
+    with_context = ["Clock", "Twist", "Stop", "PubOdom", "TfLidar", "PubImu", "Lidar"]
 
     if not args.no_gt_tf:
         nodes.append(("TfOdom", ros + "ROS2PublishRawTransformTree"))
@@ -299,11 +318,12 @@ body = find_body(stage)
 if body is None:
     fail("Spot 몸통 링크를 찾지 못했습니다.")
 lidar = add_lidar(stage, body)
+imu = add_imu(body)
 if building:
     add_headlight(stage, body)
     if not args.no_dust:
         add_dust()
-build_ros_graph(body, lidar)
+build_ros_graph(body, lidar, imu)
 
 command = np.zeros(3)
 first_step = True
