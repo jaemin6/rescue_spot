@@ -38,6 +38,7 @@ from spot_stairs_policy import SpotStairsPolicy
 WORLDS = Path(__file__).resolve().parent.parent / "worlds"
 PHYSICS_HZ, RENDER_HZ = 500, 20
 FEET = ["fl", "fr", "hl", "hr"]
+PHOTO_TIME = (5.0, 6.6)   # 사진을 찍는 구간 (s). 그리는 것이 느려서 이때만 그린다
 CONTACT = 1.0   # 이보다 큰 힘이 걸리면 발이 닿은 것으로 본다 (N)
 
 
@@ -83,15 +84,18 @@ def main():
             position, q = policy.robot.get_world_pose()
             yaw = math.atan2(2 * (q[0] * q[3] + q[1] * q[2]), 1 - 2 * (q[2] ** 2 + q[3] ** 2))
             command[:] = [args.speed, 0.0, np.clip(1.5 * (math.atan2(goal_y - position[1], 1.5) - yaw), -0.8, 0.8)]
-        if photo:
+        shooting = photo is not None and PHOTO_TIME[0] <= tick / RENDER_HZ < PHOTO_TIME[1]
+        if shooting:
+            # 계단은 옆이 벽이라 비스듬히 뒤에서, 평지는 바로 옆에서 찍는다
+            back, side = (1.5, 0.6) if args.where == "stairs" else (0.0, 1.8)
             x, y, z = policy.robot.get_world_pose()[0]
             with camera:
-                rep.modify.pose(position=(float(x), float(y) - 1.4, float(z) + 0.1), look_at=(float(x), float(y), float(z) - 0.15))
-        world.step(render=bool(photo) or not args.headless)
-        if not (photo or not args.headless):
+                rep.modify.pose(position=(float(x) - back, float(y) - side, float(z) + 0.2), look_at=(float(x), float(y), float(z) - 0.15))
+        world.step(render=shooting or not args.headless)
+        if args.headless and not shooting:
             for _ in range(PHYSICS_HZ // RENDER_HZ - 1):
                 world.step(render=False)
-        if photo and tick >= 5 * RENDER_HZ and len(photo.get_data()):
+        if shooting and len(photo.get_data()):
             Image.fromarray(photo.get_data()[:, :, :3]).save(args.photos / f"{tick:04d}.png")
 
     report(np.array(rows), list(policy.robot.dof_names))
