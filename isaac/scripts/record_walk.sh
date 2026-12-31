@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Spot이 정해진 경로를 한 번 걷는 동안 LiDAR와 IMU 데이터를 녹화한다 (rosbag).
 # 같은 녹화를 2D SLAM과 3D SLAM에 똑같이 넣어 비교하는 데 쓴다.
-# 사용법: ./record_walk.sh [floor1|floor2|upstairs]     저장: data/bags/<경로>
+# 사용법: ./record_walk.sh [floor1|floor2|upstairs|victims]     저장: data/bags/<경로>
 ROUTE="${1:-floor1}"
 POLICY=flat
-[ "$ROUTE" = upstairs ] && POLICY=stairs   # 입구에서 2층까지는 계단 정책으로 걷는다
+[[ "$ROUTE" = upstairs || "$ROUTE" = victims ]] && POLICY=stairs   # 계단을 오르는 경로는 계단 정책으로 걷는다
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BAG="$HERE/../../data/bags/$ROUTE"
 LOG="$(mktemp)"
