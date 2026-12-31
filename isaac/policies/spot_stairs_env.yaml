@@ -1739,6 +1739,33 @@ rewards:
         - null
         preserve_order: false
     weight: -0.01
+  feet_together:
+    func: stairs_mdp:feet_together_penalty
+    params:
+      sensor_cfg:
+        name: contact_forces
+        joint_names: null
+        joint_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        fixed_tendon_names: null
+        fixed_tendon_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        body_names: .*_foot
+        body_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        object_collection_names: null
+        object_collection_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        preserve_order: false
+    weight: -5.0
 terminations:
   time_out:
     func: isaaclab.envs.mdp.terminations:time_out
