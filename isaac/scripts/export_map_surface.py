@@ -1,6 +1,7 @@
 """맵에 있는 물체의 겉면을 점으로 뽑아 저장한다. SLAM 지도를 채점할 때 쓰는 정답이다.
 
 출력: data/truth/collapsed_building.npy  (N x 3, 맵 좌표, m)
+      data/truth/victims.npz  (요구조자 더미 V1~V4의 겉면만 이름별로)
 사용법: ~/isaac-sim/python.sh export_map_surface.py   (맵을 바꾸면 다시 실행한다)
 """
 
@@ -16,6 +17,7 @@ from pxr import Usd, UsdGeom
 ROOT = Path(__file__).resolve().parent.parent.parent
 MAP = ROOT / "isaac/worlds/collapsed_building.usda"
 OUT = ROOT / "data/truth/collapsed_building.npy"
+VICTIMS = ROOT / "data/truth/victims.npz"
 DENSITY = 2000                           # 1제곱미터에 찍는 점 개수 (약 2 cm 간격)
 LOW, HIGH = (-6, -12), (28, 12)          # 이 범위의 점만 남긴다 (x, y)
 SKIP = ("Soot", "Lights", "Looks")       # 그을음은 벽에 붙인 그림이라 뺀다
@@ -52,6 +54,7 @@ def triangles(prim):
 def main():
     rng = np.random.default_rng(0)
     stage, cache, parts = Usd.Stage.Open(str(MAP)), UsdGeom.XformCache(), []
+    victims = {}
     for prim in stage.Traverse():
         if any(f"/{name}" in str(prim.GetPath()) for name in SKIP):
             continue
@@ -59,6 +62,9 @@ def main():
         to_world = lambda p: (np.c_[p, np.ones(len(p))] @ matrix)[:, :3]
         if prim.IsA(UsdGeom.Capsule):
             parts.append(to_world(capsule_points(prim, rng)))
+            if "/Victims/" in str(prim.GetPath()):
+                name = str(prim.GetPath()).split("/Victims/")[1].split("/")[0]
+                victims.setdefault(name, []).append(parts[-1])
         elif prim.IsA(UsdGeom.Mesh) or prim.IsA(UsdGeom.Cube):
             points, index = triangles(prim)
             a, b, c = (to_world(points)[index[:, k]] for k in range(3))
@@ -72,6 +78,8 @@ def main():
     points = points[((points[:, :2] > LOW) & (points[:, :2] < HIGH)).all(axis=1) & (points[:, 2] > -0.05)]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     np.save(OUT, points.astype(np.float32))
+    np.savez(VICTIMS, **{name: np.concatenate(p).astype(np.float32) for name, p in victims.items()})
+    print(f"[rescue_spot] 저장: {VICTIMS} ({', '.join(sorted(victims))})", flush=True)
     print(f"[rescue_spot] 저장: {OUT} (점 {len(points)}개)", flush=True)
 
 
