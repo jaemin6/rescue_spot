@@ -158,6 +158,24 @@ def check_position(node, start):
     return match_start(truth, *methods[-1][1:])[1]
 
 
+def fit_level(points, world, surface):
+    """지도를 정답에 겹친다. 수평 방향의 회전과 이동만 허용하므로 지도의 기울기는 그대로 남는다.
+
+    출발 자세에 맞추면 그때의 작은 각도 차이가 먼 곳에서 수 cm로 커진다. 이 함수는 지도 전체를 보고 맞춘다.
+    world(출발 자세로 맞춘 것)는 처음에 짝을 지을 때만 쓴다.
+    """
+    moved = world
+    for limit in (0.6, 0.4, 0.25, 0.15, 0.15, 0.15):   # 가까운 점끼리 짝짓고 맞추기를 되풀이한다 (m)
+        distance, index = surface.query(moved, workers=-1)
+        near = distance < limit
+        a, b = points[near], surface.data[index[near]]
+        a_mid, b_mid = a.mean(axis=0), b.mean(axis=0)
+        cross = (a - a_mid)[:, :2].T @ (b - b_mid)[:, :2]
+        turn = Rotation.from_euler("z", np.arctan2(cross[0, 1] - cross[1, 0], cross[0, 0] + cross[1, 1]))
+        moved = turn.apply(points - a_mid) + b_mid
+    return moved
+
+
 def print_tilt(points, world):
     """1층 바닥이 지도에서 얼마나 기울었는지 잰다. 채점은 출발 자세를 정답에 맞추므로 기울기가 점수에 나타나지 않는다.
 
@@ -198,8 +216,11 @@ def check_map(node, to_truth, start):
         points = to_truth(raw) + start
         print_tilt(raw, points)
         print(header)
-        points = points[inside(points)]
-        print_map_error("3D 지도 전체", cKDTree(surface).query(points, workers=-1)[0])
+        raw, points = raw[inside(points)], points[inside(points)]
+        tree = cKDTree(surface)
+        print_map_error("3D 지도 전체", tree.query(points, workers=-1)[0])
+        level = fit_level(raw, points, tree)
+        print_map_error("3D 지도 (기울기 그대로)", tree.query(level, workers=-1)[0])
         # 2D 지도와 같은 높이만 잘라 같은 크기의 칸으로 만든다
         flat = np.unique(np.round(points[in_slice(points)][:, :2] / CELL), axis=0) * CELL
         name = "3D 지도 (2D 높이만)"
