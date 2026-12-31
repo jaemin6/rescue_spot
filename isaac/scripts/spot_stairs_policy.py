@@ -19,6 +19,9 @@ GRID = np.stack([GRID_X.ravel(), GRID_Y.ravel()], axis=1)
 # 몸통보다 이만큼 위에서 아래로 쏜다 (m). 학습할 때는 20 m 위였지만, 건물에서는 위층 바닥에 먼저 맞는다
 RAY_ABOVE = 0.5
 RAY_LENGTH = 5.0
+# 몸통보다 이만큼 위까지만 바닥으로 본다 (m). 난간이나 벽처럼 더 높은 것은 건너뛰고 그 아래 바닥을 잰다.
+# 학습할 때 20 cm보다 높은 단을 본 적이 없어서, 난간이 입력에 들어오면 명령과 다르게 움직인다
+GROUND_ABOVE = 0.05
 
 
 class SpotStairsPolicy(SpotFlatTerrainPolicy):
@@ -29,11 +32,12 @@ class SpotStairsPolicy(SpotFlatTerrainPolicy):
         self.load_policy(str(POLICIES / "spot_stairs_policy.pt"), str(POLICIES / "spot_stairs_env.yaml"))
 
     def _ground_height(self, x, y, top):
-        """(x, y)를 top 높이에서 내려다볼 때 처음 만나는 바닥의 높이. Spot 자신의 몸은 건너뛴다."""
+        """(x, y)를 top 높이에서 내려다볼 때 처음 만나는 바닥의 높이. Spot 자신의 몸과 난간, 벽은 건너뛴다."""
         heights = []
 
         def on_hit(hit):
-            if not hit.rigid_body.startswith(self._prim_path + "/"):
+            own = hit.rigid_body.startswith(self._prim_path + "/")
+            if not own and hit.position[2] < top - RAY_ABOVE + GROUND_ABOVE:
                 heights.append(hit.position[2])
             return True   # 계속 찾는다
 
