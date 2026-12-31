@@ -28,7 +28,7 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p speed:=0.6 -p
 | 항목 | 값 |
 |---|---|
 | LiDAR | Ouster OS1, 32채널, 20Hz, 수직 ±22.5° |
-| 토픽 | `/points`, `/ground_truth/odom`, `/tf`, `/clock`, `/cmd_vel` |
+| 토픽 | `/points`, `/imu`, `/ground_truth/odom`, `/tf`, `/clock`, `/cmd_vel` |
 | TF | `odom → base_link → lidar_link` |
 
 - `/ground_truth/odom`과 `odom → base_link` TF는 시뮬레이터의 **정답 위치**다. SLAM이 이 TF를 발행할 때는 `--no-gt-tf`로 끄고, 정답은 오차 비교에만 쓴다.
