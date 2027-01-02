@@ -90,6 +90,7 @@ ENVS = {
 CMD_MIN = np.array([-1.0, -0.5, -1.0])
 CMD_MAX = np.array([1.5, 0.5, 1.0])
 TURN_ERROR = 0.35  # 방향이 이보다 많이 틀어졌으면 멈춰서 제자리에서 돈다 (rad, 약 20도)
+HOLD_SPEED = 0.3  # 도는 동안 밀려난 자리에서 되돌아오는 최고 속도 (m/s)
 
 
 def fail(message):
@@ -301,10 +302,16 @@ def route_command(position, yaw, index):
     return np.array([forward, 0.0, float(np.clip(1.5 * error, -0.8, 0.8))]), index
 
 
+def to_body(x, y, yaw):
+    """맵 기준 속도를 몸 기준 (앞, 왼쪽) 속도로 바꾼다."""
+    return math.cos(yaw) * x + math.sin(yaw) * y, math.cos(yaw) * y - math.sin(yaw) * x
+
+
 def line_command(position, yaw, index):
     """route_command()와 같지만, 앞뒤 경유점을 잇는 선 위에 몸을 유지한다. 계단 위처럼 좁은 곳을 지날 때 쓴다.
 
     먼저 제자리에서 선의 방향으로 돈 다음, 선 위의 0.6 m 앞을 향해 걷는다. 선에서 벗어난 만큼은 옆걸음으로 돌아온다.
+    도는 동안에는 선에서 가장 가까운 자리를 지킨다. 그냥 돌면 몸이 옆으로 밀려 벽에 걸린다.
     """
     _, index = route_command(position, yaw, index)
     if index == len(route):
@@ -313,14 +320,17 @@ def line_command(position, yaw, index):
     start = np.array(route[index - 1] if index else args.spawn[:2])
     length = np.linalg.norm(end - start)
     along = (end - start) / length
-    aim = start + along * min(float((here - start) @ along) + 0.6, length)
+    done = float((here - start) @ along)   # 선을 따라 온 거리
+    aim = start + along * min(done + 0.6, length)
     error = math.atan2(along[1], along[0]) - yaw
     error = math.atan2(math.sin(error), math.cos(error))
     turn = np.clip(1.5 * error, -0.8, 0.8)
     if abs(error) > TURN_ERROR:
-        return np.array([0.0, 0.0, turn]), index
+        x, y = start + along * np.clip(done, 0.0, length) - here   # 1 m 벗어나면 1 m/s로 돌아온다
+        forward, side = to_body(x, y, yaw)
+        return np.array([np.clip(forward, -HOLD_SPEED, HOLD_SPEED), np.clip(side, -HOLD_SPEED, HOLD_SPEED), turn]), index
     x, y = 0.6 * (aim - here) / max(np.linalg.norm(aim - here), 1e-6)
-    forward, side = math.cos(yaw) * x + math.sin(yaw) * y, math.cos(yaw) * y - math.sin(yaw) * x
+    forward, side = to_body(x, y, yaw)
     return np.array([max(forward, 0.0), np.clip(side, -0.3, 0.3), turn]), index   # 옆걸음은 0.3 m/s까지만 배웠다
 
 
