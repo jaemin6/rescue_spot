@@ -26,15 +26,16 @@ parser.add_argument("--spawn", type=float, nargs=3, metavar=("X", "Y", "Z"), hel
 parser.add_argument("--start", choices=["entrance", "floor2"], help="collapsed 맵의 시작 위치")
 parser.add_argument("--lidar", default="OS1_REV6_32ch20hz1024res", help="LiDAR 설정 이름 (20Hz 권장)")
 parser.add_argument("--lidar-height", type=float, default=0.20, help="몸통 중심에서 LiDAR까지 높이 [m]")
-parser.add_argument("--demo", nargs="?", const="auto", choices=["auto", "square", "floor1", "floor2", "upstairs", "victims"],
-                    help="/cmd_vel 대신 자동 보행 (upstairs는 입구에서 2층까지, victims는 더미 넷을 지나 2층까지. 둘 다 --policy stairs 필요)")
+parser.add_argument("--demo", nargs="?", const="auto", choices=["auto", "square", "floor1", "floor2", "upstairs", "downstairs", "victims"],
+                    help="/cmd_vel 대신 자동 보행 (upstairs는 입구에서 2층까지, downstairs는 2층에서 입구까지, victims는 더미 넷을 지나 2층까지. 셋 다 --policy stairs 필요)")
 parser.add_argument("--policy", default="flat", choices=["flat", "stairs"], help="걷는 정책 (stairs는 우리가 학습한 계단 정책)")
 parser.add_argument("--follow-cam", action="store_true", help="화면이 Spot을 뒤에서 따라감")
 parser.add_argument("--no-gt-tf", action="store_true", help="정답 odom->base_link TF를 끔 (SLAM이 발행할 때)")
 parser.add_argument("--no-dust", action="store_true", help="collapsed 맵의 먼지(안개) 효과를 끔")
 parser.add_argument("--headless", action="store_true")
 args, _ = parser.parse_known_args()
-CLIMBING = ("upstairs", "victims")   # 계단을 오르는 경로
+CLIMBING = ("upstairs", "downstairs", "victims")   # 계단을 지나는 경로
+FROM_FLOOR2 = ("floor2", "downstairs")   # 2층에서 시작하는 경로
 
 building = None
 if args.env == "collapsed" and not args.env_usd:
@@ -43,17 +44,17 @@ if args.env == "collapsed" and not args.env_usd:
     args.env_usd = str(WORLDS / "collapsed_building.usda")
     building = json.loads((WORLDS / "collapsed_building.json").read_text(encoding="utf-8"))
 elif args.start or args.demo in ("floor1", "floor2", *CLIMBING):
-    parser.error("--start와 --demo floor1/floor2/upstairs/victims는 --env collapsed에서만 쓸 수 있습니다.")
+    parser.error("--start와 --demo floor1/floor2/upstairs/downstairs/victims는 --env collapsed에서만 쓸 수 있습니다.")
 if args.demo == "auto":
     args.demo = "square" if building is None else ("floor2" if args.start == "floor2" else "floor1")
 if building and not args.start:
-    args.start = "floor2" if args.demo == "floor2" else "entrance"
-if building and args.demo in building["routes"] and (args.demo == "floor2") != (args.start == "floor2"):
+    args.start = "floor2" if args.demo in FROM_FLOOR2 else "entrance"
+if building and args.demo in building["routes"] and (args.demo in FROM_FLOOR2) != (args.start == "floor2"):
     parser.error(f"--demo {args.demo}는 --start {args.start}에서 시작할 수 없습니다.")
 if args.spawn is None:
     args.spawn = building["starts"][args.start] if building else [0.0, 0.0, 0.8]
 if args.demo in CLIMBING and args.policy != "stairs":
-    parser.error(f"--demo {args.demo}는 --policy stairs와 함께 쓰세요. 평지 정책은 계단을 오르지 못합니다.")
+    parser.error(f"--demo {args.demo}는 --policy stairs와 함께 쓰세요. 평지 정책은 계단을 지나지 못합니다.")
 route = building["routes"].get(args.demo, []) if building else []
 
 from isaacsim import SimulationApp
