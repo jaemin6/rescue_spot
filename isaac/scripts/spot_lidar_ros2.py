@@ -91,6 +91,7 @@ ENVS = {
 CMD_MIN = np.array([-1.0, -0.5, -1.0])
 CMD_MAX = np.array([1.5, 0.5, 1.0])
 TURN_ERROR = 0.35  # 방향이 이보다 많이 틀어졌으면 멈춰서 제자리에서 돈다 (rad, 약 20도)
+TURN_SPEED = 0.8  # 제자리에서 도는 속도. 명령을 줄이면 계단 정책은 훨씬 더 느리게 돌아 좁은 곳에서 멈춘다 (rad/s)
 HOLD_SPEED = 0.3  # 도는 동안 밀려난 자리에서 되돌아오는 최고 속도 (m/s)
 
 
@@ -329,7 +330,8 @@ def line_command(position, yaw, index):
     if abs(error) > TURN_ERROR:
         x, y = start + along * np.clip(done, 0.0, length) - here   # 1 m 벗어나면 1 m/s로 돌아온다
         forward, side = to_body(x, y, yaw)
-        return np.array([np.clip(forward, -HOLD_SPEED, HOLD_SPEED), np.clip(side, -HOLD_SPEED, HOLD_SPEED), turn]), index
+        return np.array([np.clip(forward, -HOLD_SPEED, HOLD_SPEED), np.clip(side, -HOLD_SPEED, HOLD_SPEED),
+                         math.copysign(TURN_SPEED, error)]), index
     x, y = 0.6 * (aim - here) / max(np.linalg.norm(aim - here), 1e-6)
     forward, side = to_body(x, y, yaw)
     return np.array([max(forward, 0.0), np.clip(side, -0.3, 0.3), turn]), index   # 옆걸음은 0.3 m/s까지만 배웠다
