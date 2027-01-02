@@ -89,8 +89,7 @@ ENVS = {
 # 정책 학습 범위(-2~3, +-1.5, +-2)보다 좁게 제한
 CMD_MIN = np.array([-1.0, -0.5, -1.0])
 CMD_MAX = np.array([1.5, 0.5, 1.0])
-# 방향이 많이 틀어졌을 때 앞으로 가는 속도. 계단 정책은 제자리에서 잘 돌지 못해 천천히 걸으며 돈다 (m/s)
-TURN_SPEED = 0.2 if args.policy == "stairs" else 0.0
+TURN_ERROR = 0.35  # 방향이 이보다 많이 틀어졌으면 멈춰서 제자리에서 돈다 (rad, 약 20도)
 
 
 def fail(message):
@@ -298,14 +297,14 @@ def route_command(position, yaw, index):
         return np.zeros(3), index
     heading = math.atan2(route[index][1] - position[1], route[index][0] - position[0])
     error = math.atan2(math.sin(heading - yaw), math.cos(heading - yaw))
-    forward = 0.6 if abs(error) < 0.35 else TURN_SPEED
+    forward = 0.6 if abs(error) < TURN_ERROR else 0.0
     return np.array([forward, 0.0, float(np.clip(1.5 * error, -0.8, 0.8))]), index
 
 
 def line_command(position, yaw, index):
     """route_command()와 같지만, 앞뒤 경유점을 잇는 선 위에 몸을 유지한다. 계단 위처럼 좁은 곳을 지날 때 쓴다.
 
-    몸은 선의 방향으로 돌리고, 이동은 선 위의 0.6 m 앞을 향한다. 몸이 덜 돌았으면 옆걸음으로 간다.
+    먼저 제자리에서 선의 방향으로 돈 다음, 선 위의 0.6 m 앞을 향해 걷는다. 선에서 벗어난 만큼은 옆걸음으로 돌아온다.
     """
     _, index = route_command(position, yaw, index)
     if index == len(route):
@@ -317,11 +316,12 @@ def line_command(position, yaw, index):
     aim = start + along * min(float((here - start) @ along) + 0.6, length)
     error = math.atan2(along[1], along[0]) - yaw
     error = math.atan2(math.sin(error), math.cos(error))
-    speed = 0.6 if abs(error) < 0.35 else 0.3
-    x, y = speed * (aim - here) / max(np.linalg.norm(aim - here), 1e-6)
+    turn = np.clip(1.5 * error, -0.8, 0.8)
+    if abs(error) > TURN_ERROR:
+        return np.array([0.0, 0.0, turn]), index
+    x, y = 0.6 * (aim - here) / max(np.linalg.norm(aim - here), 1e-6)
     forward, side = math.cos(yaw) * x + math.sin(yaw) * y, math.cos(yaw) * y - math.sin(yaw) * x
-    # 앞으로 0.2 m/s는 가야 돌 수 있고, 옆걸음은 0.3 m/s까지만 배웠다
-    return np.array([max(forward, TURN_SPEED), np.clip(side, -0.3, 0.3), np.clip(1.5 * error, -0.8, 0.8)]), index
+    return np.array([max(forward, 0.0), np.clip(side, -0.3, 0.3), turn]), index   # 옆걸음은 0.3 m/s까지만 배웠다
 
 
 if not enable_extension("isaacsim.ros2.bridge"):
