@@ -41,3 +41,4 @@ rtabmap:
     Grid/CellSize: "0.05"                 # 지도 한 칸의 크기 (m). 2D SLAM과 같다
     Grid/RangeMin: "0.7"                  # 이보다 가까운 점은 Spot의 몸이다 (m)
     Grid/RangeMax: "20.0"                 # 지도에 그릴 최대 거리 (m). 기본값은 5m
+    Grid/MinClusterSize: "5"              # 이보다 적게 모인 점은 잡음으로 보고 버린다. 기본값 10은 멀리 누운 사람까지 지운다
